@@ -1463,7 +1463,7 @@ $('wrapb').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-b]
 /* ---------- QUÁN ĂN ---------- */
 const CK_ING={bun:['🍞','Bánh burger'],lettuce:['🥬','Rau xà lách'],cheese:['🧀','Phô mai'],cup:['🥤','Ly nhựa'],tea:['🍵','Trà'],milk:['🥛','Sữa'],pearl:['🟤','Trân châu'],bread:['🥖','Bánh mì'],cucumber:['🥒','Dưa leo'],chili:['🌶️','Ớt'],bowl:['🥣','Tô'],noodle:['🍝','Bánh phở'],herb:['🌿','Rau thơm'],egg:['🥚','Trứng'],meat:['🍖','Thịt chín']};
 const CK_REC={burger:{n:'Burger',i:'🍔',p:14,need:['bun','meat','lettuce','cheese']},tea:{n:'Trà sữa',i:'🧋',p:10,need:['cup','tea','milk','pearl']},bm:{n:'Bánh mì',i:'🥖',p:12,need:['bread','meat','cucumber','chili']},pho:{n:'Phở bò',i:'🍜',p:18,need:['bowl','noodle','meat','herb']},salad:{n:'Salad trứng',i:'🥗',p:11,need:['bowl','lettuce','cucumber','egg']}};
-const CK={on:false,day:lsGet('ckDay',1),money:0,t:0,cust:[null,null,null],plate:[],grill:[null,null,null],timer:null,spawn:0,served:0,lost:0};
+const CK={on:false,day:lsGet('ckDay',1),money:0,t:90,cust:[null,null,null],plate:[],grill:[null,null,null],timer:null,spawn:0,served:0,lost:0};
 const ckRecs=d=>['burger','tea',...(d>=2?['bm']:[]),...(d>=3?['pho']:[]),...(d>=4?['salad']:[])];
 const ckGoal=d=>60+30*(d-1);
 const ckPat=d=>Math.max(14,30-d*1.6);
