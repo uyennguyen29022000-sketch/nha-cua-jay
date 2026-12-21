@@ -74,6 +74,25 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 #ckMenu .ckr *{color:inherit}#ckMenu .ckr em{color:#ffd54d}
 @keyframes plIn{from{transform:translateY(-24px) scale(.6);opacity:0}}
 #ckMenu .ckr>div{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.kit{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
+.app-art{aspect-ratio:320/220}
+#ckGrill{inset:26% 8% 22%}
+#ckFry{inset:35% 9% 21%;gap:7%}
+#ckMac{inset:70% 18% 1%;gap:20%}
+.slots button{aspect-ratio:auto;height:100%;border-radius:14px}
+.slots button img{width:auto;height:100%;max-width:100%}
+#ckMac button img{height:115%}
+.app-name{font-size:16px}
+.rs-row .ckbtn{min-height:54px;font-size:14px}.ckbtn img{width:38px!important;height:38px!important}
+.ckbtn.lock{background:#8a7a72}
+.app.locked .app-art{filter:grayscale(.85) brightness(.9)}.app.locked .app-name::after{content:" · chưa mở";color:#a8321e;font-size:12px}
+.flm{animation:flk .25s ease-in-out infinite alternate;transform-origin:center bottom}@keyframes flk{to{transform:scaleY(1.08);opacity:.75}}
+.drip{stroke-dasharray:3 4;animation:drp .6s linear infinite}@keyframes drp{to{stroke-dashoffset:-14}}
+.dish img{width:66px!important;height:66px!important}.dish small{font-size:12px!important}
+.ckings{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))!important}.ckings button{min-height:120px!important;font-size:13.5px!important}.ckings button img{width:70px;height:70px}
+.plate img{width:76px;height:76px}
+.ckr .mi{width:30px!important;height:30px!important}.rci{width:64px!important;height:64px!important}
+@media(max-width:560px){.kit{gap:8px;padding:8px}.app{padding:6px}.app-name{font-size:13px}.rs-row{flex-direction:column}.rs-row .ckbtn{min-height:44px;font-size:12.5px}.ckbtn img{width:30px!important;height:30px!important}.ckings{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ckings button{min-height:100px!important}.ckings button img{width:56px;height:56px}.dish img{width:52px!important;height:52px!important}.plate img{width:58px;height:58px}}
 </style>
 <style>
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
@@ -932,19 +951,59 @@ input[type=date],input[type=time],input[type=number]{font-size:16px;background:v
         </div>
         <div class="kit">
           <div class="app" data-app="g"><div class="app-art">
-            <svg viewBox="0 0 240 150" preserveAspectRatio="none"><defs><linearGradient id="grB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a52"/><stop offset="1" stop-color="#1e1e24"/></linearGradient><radialGradient id="grC" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#e2401c"/><stop offset="1" stop-color="#5a1408"/></radialGradient></defs><rect x="6" y="20" width="228" height="120" rx="18" fill="url(#grB)"/><rect x="18" y="32" width="204" height="96" rx="10" fill="url(#grC)" class="coal"/><g stroke="#55555e" stroke-width="4" stroke-linecap="round"><path d="M24 44H216M24 60H216M24 76H216M24 92H216M24 108H216M24 124H216"/></g><rect x="90" y="4" width="60" height="18" rx="6" fill="#2a2a30"/><circle cx="210" cy="12" r="6" fill="#e2401c"/></svg>
+            <svg viewBox="0 0 320 220"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3f46"/><stop offset="1" stop-color="#15161a"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c818b"/><stop offset=".5" stop-color="#e9ecf1"/><stop offset="1" stop-color="#6c717b"/></linearGradient><radialGradient id="gC" cx=".5" cy=".55" r=".65"><stop offset="0" stop-color="#ffd37a"/><stop offset=".35" stop-color="#ff7a2a"/><stop offset=".75" stop-color="#b8260f"/><stop offset="1" stop-color="#3a0a04"/></radialGradient><radialGradient id="gK" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#b9bec7"/><stop offset="1" stop-color="#4b4f57"/></radialGradient><filter id="gBl"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<ellipse cx="160" cy="212" rx="140" ry="7" fill="#0003"/><rect x="30" y="196" width="14" height="16" rx="3" fill="#222"/><rect x="276" y="196" width="14" height="16" rx="3" fill="#222"/>
+<rect x="8" y="38" width="304" height="164" rx="22" fill="url(#gB)"/><rect x="8" y="38" width="304" height="14" rx="7" fill="url(#gS)"/>
+<rect x="22" y="56" width="276" height="114" rx="12" fill="#120705"/><rect x="26" y="60" width="268" height="106" rx="10" fill="url(#gC)" class="coal"/>
+<g fill="#ffb347" opacity=".9" filter="url(#gBl)" class="flm"><ellipse cx="70" cy="150" rx="14" ry="22"/><ellipse cx="130" cy="146" rx="12" ry="26"/><ellipse cx="190" cy="150" rx="14" ry="22"/><ellipse cx="250" cy="148" rx="12" ry="24"/></g>
+<g fill="#2b0d06" opacity=".55"><circle cx="50" cy="140" r="7"/><circle cx="96" cy="152" r="8"/><circle cx="160" cy="140" r="6"/><circle cx="220" cy="154" r="8"/><circle cx="272" cy="140" r="7"/></g>
+<g stroke="url(#gS)" stroke-width="5" stroke-linecap="round"><path d="M30 70H290M30 86H290M30 102H290M30 118H290M30 134H290M30 150H290"/></g><g stroke="#0006" stroke-width="2"><path d="M30 73H290M30 89H290M30 105H290M30 121H290M30 137H290M30 153H290"/></g>
+<rect x="8" y="172" width="304" height="30" rx="0" fill="#24262b"/><rect x="8" y="172" width="304" height="3" fill="#555a63"/>
+<g><circle cx="70" cy="187" r="10" fill="url(#gK)"/><circle cx="160" cy="187" r="10" fill="url(#gK)"/><circle cx="250" cy="187" r="10" fill="url(#gK)"/><path d="M70 179v6M160 179v6M250 179v6" stroke="#222" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="292" cy="45" r="4" fill="#ff4d2e"/><rect x="120" y="22" width="80" height="18" rx="8" fill="url(#gS)"/></svg>
             <div class="slots" id="ckGrill"></div></div>
             <div class="app-name">Bếp nướng than</div><div class="rs-row"><button class="ckbtn" data-cook="meat"></button><button class="ckbtn" data-cook="sausage"></button></div></div>
           <div class="app" data-app="f"><div class="app-art">
-            <svg viewBox="0 0 240 150" preserveAspectRatio="none"><defs><linearGradient id="frS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8bec8"/><stop offset=".5" stop-color="#f4f6fa"/><stop offset="1" stop-color="#9aa0aa"/></linearGradient><radialGradient id="frO" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#ffe7a0"/><stop offset="1" stop-color="#d99a2b"/></radialGradient></defs><rect x="6" y="14" width="228" height="130" rx="16" fill="url(#frS)"/><rect x="18" y="28" width="204" height="90" rx="12" fill="url(#frO)"/><g class="bubbles" fill="#fff6d0" opacity=".8"><circle cx="40" cy="96" r="4"/><circle cx="80" cy="104" r="3"/><circle cx="130" cy="92" r="5"/><circle cx="170" cy="106" r="3"/><circle cx="200" cy="96" r="4"/></g><rect x="26" y="34" width="88" height="78" rx="8" fill="none" stroke="#777" stroke-width="3" stroke-dasharray="4 3"/><rect x="126" y="34" width="88" height="78" rx="8" fill="none" stroke="#777" stroke-width="3" stroke-dasharray="4 3"/><rect x="60" y="122" width="120" height="14" rx="7" fill="#2a2a30"/><circle cx="74" cy="129" r="4" fill="#5cff8a"/></svg>
+            <svg viewBox="0 0 320 220"><defs><linearGradient id="fS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f959f"/><stop offset=".25" stop-color="#eef1f5"/><stop offset=".5" stop-color="#b9bec7"/><stop offset=".75" stop-color="#f4f6f9"/><stop offset="1" stop-color="#868c96"/></linearGradient><radialGradient id="fO" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#ffefb0"/><stop offset=".6" stop-color="#f0b43c"/><stop offset="1" stop-color="#a8650f"/></radialGradient><pattern id="fM" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#5b5f66" stroke-width="1.2" opacity=".7"/></pattern></defs>
+<ellipse cx="160" cy="214" rx="146" ry="6" fill="#0003"/>
+<rect x="10" y="52" width="300" height="160" rx="18" fill="url(#fS)"/><rect x="10" y="52" width="300" height="10" rx="5" fill="#fff" opacity=".6"/>
+<rect x="24" y="70" width="130" height="102" rx="12" fill="#6a6f78"/><rect x="166" y="70" width="130" height="102" rx="12" fill="#6a6f78"/>
+<rect x="28" y="74" width="122" height="94" rx="10" fill="url(#fO)"/><rect x="170" y="74" width="122" height="94" rx="10" fill="url(#fO)"/>
+<g class="bubbles" fill="#fff8d8"><circle cx="46" cy="150" r="4"/><circle cx="80" cy="158" r="3"/><circle cx="120" cy="148" r="5"/><circle cx="190" cy="156" r="4"/><circle cx="230" cy="146" r="3"/><circle cx="270" cy="156" r="5"/></g>
+<rect x="34" y="80" width="110" height="82" rx="8" fill="url(#fM)" stroke="#4a4e55" stroke-width="3"/><rect x="176" y="80" width="110" height="82" rx="8" fill="url(#fM)" stroke="#4a4e55" stroke-width="3"/>
+<path d="M89 80V30h-10" stroke="#3a3d42" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="62" y="22" width="30" height="12" rx="6" fill="#d23a2a"/><path d="M231 80V30h-10" stroke="#3a3d42" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="204" y="22" width="30" height="12" rx="6" fill="#d23a2a"/>
+<rect x="24" y="180" width="272" height="24" rx="8" fill="#2a2c31"/><rect x="128" y="184" width="64" height="16" rx="4" fill="#0b1a10"/><text x="160" y="197" text-anchor="middle" font-size="13" fill="#5cff8a" font-family="monospace" font-weight="700">180°C</text>
+<circle cx="50" cy="192" r="8" fill="#d8dce2"/><circle cx="270" cy="192" r="8" fill="#d8dce2"/><circle cx="96" cy="192" r="4" fill="#5cff8a"/><circle cx="224" cy="192" r="4" fill="#ff7a2a"/></svg>
             <div class="slots two" id="ckFry"></div></div>
             <div class="app-name">Nồi chiên ngập dầu</div><div class="rs-row"><button class="ckbtn" data-cook="fries"></button><button class="ckbtn" data-cook="chicken"></button></div></div>
           <div class="app" data-app="m"><div class="app-art">
-            <svg viewBox="0 0 240 150" preserveAspectRatio="none"><defs><linearGradient id="cmB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a1f12"/><stop offset=".5" stop-color="#d1432c"/><stop offset="1" stop-color="#7a1a0f"/></linearGradient><linearGradient id="cmC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa0aa"/><stop offset=".5" stop-color="#fafbfd"/><stop offset="1" stop-color="#8a909a"/></linearGradient></defs><rect x="10" y="6" width="220" height="44" rx="10" fill="url(#cmB)"/><rect x="10" y="44" width="220" height="16" fill="url(#cmC)"/><rect x="58" y="60" width="26" height="18" rx="4" fill="url(#cmC)"/><rect x="156" y="60" width="26" height="18" rx="4" fill="url(#cmC)"/><circle cx="40" cy="28" r="9" fill="url(#cmC)"/><circle cx="200" cy="28" r="9" fill="url(#cmC)"/><rect x="96" y="16" width="48" height="22" rx="4" fill="#1a1a1a"/><text x="120" y="32" text-anchor="middle" font-size="11" fill="#5cff8a" font-family="monospace">ESPRESSO</text><rect x="10" y="130" width="220" height="14" rx="4" fill="url(#cmC)"/><g fill="#444"><rect x="20" y="132" width="200" height="3"/></g></svg>
+            <svg viewBox="0 0 320 220"><defs><linearGradient id="mB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d160c"/><stop offset=".2" stop-color="#d8412a"/><stop offset=".55" stop-color="#ef6248"/><stop offset="1" stop-color="#6e130a"/></linearGradient><linearGradient id="mC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#868c96"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#7a808a"/></linearGradient><linearGradient id="mCv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#8a909a"/></linearGradient><radialGradient id="mG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e9ecf0"/><stop offset="1" stop-color="#9aa0aa"/></radialGradient></defs>
+<ellipse cx="160" cy="214" rx="146" ry="6" fill="#0003"/>
+<g transform="translate(84 2)"><rect x="0" y="8" width="26" height="22" rx="3" fill="#fff"/><rect x="2" y="8" width="22" height="5" fill="#7a4a2a"/><rect x="40" y="6" width="26" height="24" rx="3" fill="#fff"/><rect x="42" y="6" width="22" height="5" fill="#7a4a2a"/><rect x="100" y="8" width="26" height="22" rx="3" fill="#fff"/><rect x="102" y="8" width="22" height="5" fill="#7a4a2a"/></g>
+<rect x="14" y="30" width="292" height="10" rx="4" fill="url(#mC)"/>
+<rect x="16" y="40" width="288" height="104" rx="14" fill="url(#mB)"/><rect x="16" y="40" width="288" height="8" fill="#fff" opacity=".25"/>
+<circle cx="64" cy="82" r="22" fill="url(#mC)"/><circle cx="64" cy="82" r="17" fill="url(#mG)"/><path d="M64 82L74 72" stroke="#d23a2a" stroke-width="3" stroke-linecap="round"/><g stroke="#333" stroke-width="1.5"><path d="M52 82h4M72 82h4M64 70v4"/></g>
+<circle cx="256" cy="82" r="22" fill="url(#mC)"/><circle cx="256" cy="82" r="17" fill="url(#mG)"/><path d="M256 82L246 72" stroke="#d23a2a" stroke-width="3" stroke-linecap="round"/>
+<rect x="116" y="60" width="88" height="40" rx="8" fill="#111"/><text x="160" y="78" text-anchor="middle" font-size="11" fill="#5cff8a" font-family="monospace" font-weight="700">JAY CAFÉ</text><text x="160" y="93" text-anchor="middle" font-size="10" fill="#5cff8a" font-family="monospace">93°C  9 bar</text>
+<g fill="url(#mC)"><circle cx="136" cy="122" r="7"/><circle cx="160" cy="122" r="7"/><circle cx="184" cy="122" r="7"/></g>
+<rect x="16" y="140" width="288" height="12" fill="url(#mCv)"/>
+<rect x="80" y="150" width="32" height="18" rx="6" fill="url(#mC)"/><rect x="208" y="150" width="32" height="18" rx="6" fill="url(#mC)"/>
+<path d="M112 160h42" stroke="#1d1d1d" stroke-width="9" stroke-linecap="round"/><path d="M208 160h-42" stroke="#1d1d1d" stroke-width="9" stroke-linecap="round"/>
+<g stroke="#6b3a1f" stroke-width="3" opacity=".85" class="drip"><path d="M92 168v10M100 168v10"/><path d="M220 168v10M228 168v10"/></g>
+<path d="M290 150 q8 30 -6 44" stroke="url(#mC)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="20" y="200" width="280" height="12" rx="4" fill="url(#mCv)"/><g stroke="#555" stroke-width="2"><path d="M30 204h260"/></g></svg>
             <div class="slots two m" id="ckMac"></div></div>
             <div class="app-name">Máy pha cà phê</div><div class="rs-row"><button class="ckbtn" data-cook="coffee"></button><button class="ckbtn" data-cook="tea"></button></div></div>
-          <div class="app" data-app="p"><div class="app-art pot">
-            <svg viewBox="0 0 240 150" preserveAspectRatio="none"><defs><linearGradient id="ptS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d939c"/><stop offset=".45" stop-color="#f6f7f9"/><stop offset="1" stop-color="#7d838c"/></linearGradient><radialGradient id="ptB" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#d9a75a"/><stop offset="1" stop-color="#8a5a24"/></radialGradient></defs><g class="steam" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"><path d="M90 34 q-10 -14 0 -28"/><path d="M120 30 q-10 -14 0 -26"/><path d="M150 34 q-10 -14 0 -28"/></g><rect x="22" y="58" width="22" height="12" rx="6" fill="#5a5f66"/><rect x="196" y="58" width="22" height="12" rx="6" fill="#5a5f66"/><path d="M40 50 H200 V128 Q200 144 184 144 H56 Q40 144 40 128Z" fill="url(#ptS)"/><ellipse cx="120" cy="50" rx="80" ry="14" fill="url(#ptB)"/><ellipse cx="100" cy="48" rx="14" ry="4" fill="#ffe0a0" opacity=".7"/><path d="M150 46 L176 10" stroke="#6a5040" stroke-width="7" stroke-linecap="round"/></svg>
+          <div class="app" data-app="p"><div class="app-art">
+            <svg viewBox="0 0 320 220"><defs><linearGradient id="pS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d838c"/><stop offset=".3" stop-color="#f6f7f9"/><stop offset=".55" stop-color="#c3c8cf"/><stop offset=".8" stop-color="#eef0f3"/><stop offset="1" stop-color="#6d737c"/></linearGradient><radialGradient id="pB" cx=".45" cy=".45" r=".65"><stop offset="0" stop-color="#e8b86a"/><stop offset=".7" stop-color="#b9772d"/><stop offset="1" stop-color="#7a4a18"/></radialGradient><filter id="pBl"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<g class="steam" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".75" filter="url(#pBl)"><path d="M120 50 q-14 -18 0 -40"/><path d="M160 44 q-14 -18 0 -38"/><path d="M200 50 q-14 -18 0 -40"/></g>
+<rect x="40" y="196" width="240" height="18" rx="6" fill="#2a2c31"/><g class="flm" fill="#4da3ff" opacity=".9"><path d="M70 196q6 -14 12 0zM110 196q6 -16 12 0zM150 196q6 -14 12 0zM190 196q6 -16 12 0zM230 196q6 -14 12 0z"/></g>
+<rect x="22" y="80" width="34" height="14" rx="7" fill="#4a4e55"/><rect x="264" y="80" width="34" height="14" rx="7" fill="#4a4e55"/>
+<path d="M50 66H270V172Q270 194 248 194H72Q50 194 50 172Z" fill="url(#pS)"/>
+<path d="M50 120H270" stroke="#0002" stroke-width="2"/><ellipse cx="160" cy="66" rx="112" ry="20" fill="#8a9098"/><ellipse cx="160" cy="68" rx="104" ry="16" fill="url(#pB)"/>
+<g fill="#fff3c8" opacity=".7"><ellipse cx="118" cy="64" rx="14" ry="4"/><ellipse cx="196" cy="70" rx="10" ry="3"/></g>
+<g transform="translate(140 62)" fill="#6b3418"><path d="M0 -8L3 -2L9 0L3 2L0 8L-3 2L-9 0L-3 -2Z"/></g><circle cx="182" cy="62" r="5" fill="#f2e6c8"/><circle cx="100" cy="72" r="4" fill="#5b8a3a"/>
+<path d="M210 64 L250 6" stroke="#7a5638" stroke-width="9" stroke-linecap="round"/><ellipse cx="206" cy="68" rx="16" ry="6" fill="#7a5638"/></svg>
             </div>
             <div class="app-name">Nồi nước dùng phở</div><div class="rs-row"><button class="ckbtn" id="ckBroth"></button></div></div>
         </div>
@@ -1629,7 +1688,9 @@ function ckRender(){
 function ckSetup(){const recs=ckRecs(CK.day);const ings=[...new Set(recs.flatMap(r=>CK_REC[r].need))].filter(k=>!CK_COOK[k]&&k!=='broth');
   $('ckIngs').innerHTML=ings.map(k=>`<button data-i="${k}">${FI(k)}${CK_ING[k][1]}</button>`).join('');
   $('ckMenu').innerHTML='<b>Thực đơn hôm nay</b>'+recs.map(r=>`<div class="ckr">${FI(CK_REC[r].im,'rci')}<div><strong>${CK_REC[r].n}</strong><em>${CK_REC[r].p} xu</em><span>${CK_REC[r].need.map(k=>FI(k,'mi')).join('')}</span></div></div>`).join('');
-  document.querySelectorAll('[data-cook]').forEach(b=>{b.hidden=!recs.some(r=>CK_REC[r].need.includes(b.dataset.cook))});$('ckBroth').hidden=!recs.some(r=>CK_REC[r].need.includes('broth'));document.querySelectorAll('#gp-cook .app').forEach(a=>{a.hidden=![...a.querySelectorAll('.ckbtn')].some(b=>!b.hidden)});
+  const unl=k=>Math.min(...Object.values(CK_REC).filter(r=>r.need.includes(k)).map(r=>r.d));
+  [...document.querySelectorAll('[data-cook]'),$('ckBroth')].forEach(b=>{const k=b.dataset.cook||'broth',d=unl(k),lock=d>CK.day;b.disabled=lock;b.classList.toggle('lock',lock);const lb=k==='broth'?'Múc nước dùng':CK_COOK[k].lb;b.innerHTML=FI(k==='broth'?'broth':CK_COOK[k].raw)+(lock?`🔒 Ngày ${d}`:lb)});
+  document.querySelectorAll('#gp-cook .app').forEach(a=>{a.classList.toggle('locked',[...a.querySelectorAll('.ckbtn')].every(b=>b.disabled))});
   ckRender()}
 function ckNewGuest(){const recs=ckRecs(CK.day);const n=CK.day>=3&&Math.random()<Math.min(.45,.12*CK.day)?2:1;const orders=[];for(let i=0;i<n;i++)orders.push({r:recs[Math.random()*recs.length|0],done:false});const mx=ckPat(CK.day)*(n===2?1.6:1);
   return{id:uid(),orders,pat:mx,max:mx,sk:Math.random()*5|0,hc:Math.random()*7|0,hs:Math.random()*6|0,sc:Math.random()*8|0,gl:Math.random()<.25}}
