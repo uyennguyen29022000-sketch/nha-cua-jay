@@ -120,14 +120,14 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 .deck.dropin .vinyl{animation:dropin .6s cubic-bezier(.3,1.4,.5,1)}
 @keyframes dropin{from{opacity:0;transform:translateY(-40px) scale(.85)}}
 .now{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;position:relative}
-.nowt{flex:1;min-width:0;display:grid}
+.nowt{flex:1 1 200px;min-width:0;display:grid}
 .nowt small{font-size:13px;font-weight:700;color:#ffb3c1}
 .nowt b{font-family:var(--disp);font-size:26px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dctl{display:flex;gap:6px}
 .dctl button,.dctl a{width:44px;height:44px;border-radius:50%;background:#ffffff1c;color:#fff;display:grid;place-items:center}
 .dctl button:hover,.dctl a:hover{background:#ffffff33}
 .dctl svg{width:19px;height:19px}
-.deck:not(.on) .dctl{opacity:.4;pointer-events:none}
+.deck:not(.on) .dctl{display:none}
 .dock{margin-top:14px;border-radius:16px;transition:height .3s}
 .dhint{font-size:12px;color:#ffffff99;margin:10px 0 0}
 .deck:not(.on) .dhint{display:none}
