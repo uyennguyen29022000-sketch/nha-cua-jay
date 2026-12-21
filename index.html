@@ -105,6 +105,53 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 .yt.playing .ytc>svg{animation:spin 4s linear infinite}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 </style>
+<style>
+.room2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:980px){.room2{grid-template-columns:1fr}}
+.deck{position:relative;background:radial-gradient(circle at 30% 0%,#4a2f55,#22172a 70%);border-radius:28px;padding:26px 22px 20px;color:#fff;overflow:hidden;box-shadow:0 20px 50px #2a1b2440}
+.lamp{position:absolute;left:-60px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#ffd59a55,#ffd59a00 70%);pointer-events:none}
+.tt{width:100%;display:block;position:relative;filter:drop-shadow(0 18px 24px #0006)}
+.vinyl{transform-box:fill-box;transform-origin:center;animation:spin 2.2s linear infinite;animation-play-state:paused;transition:opacity .4s}
+.deck.spin .vinyl{animation-play-state:running}
+.deck:not(.on) .vinyl{opacity:.35}
+.arm{transform-box:view-box;transform-origin:350px 62px;transform:rotate(-6deg);transition:transform 1.1s cubic-bezier(.4,1.4,.5,1)}
+.deck.on .arm{transform:rotate(26deg)}
+.deck.on #led{fill:#ff5d73;filter:drop-shadow(0 0 6px #ff5d73)}
+.deck.dropin .vinyl{animation:dropin .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes dropin{from{opacity:0;transform:translateY(-40px) scale(.85)}}
+.now{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;position:relative}
+.nowt{flex:1;min-width:0;display:grid}
+.nowt small{font-size:13px;font-weight:700;color:#ffb3c1}
+.nowt b{font-family:var(--disp);font-size:26px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dctl{display:flex;gap:6px}
+.dctl button,.dctl a{width:44px;height:44px;border-radius:50%;background:#ffffff1c;color:#fff;display:grid;place-items:center}
+.dctl button:hover,.dctl a:hover{background:#ffffff33}
+.dctl svg{width:19px;height:19px}
+.deck:not(.on) .dctl{opacity:.4;pointer-events:none}
+.dock{margin-top:14px;border-radius:16px;transition:height .3s}
+.dhint{font-size:12px;color:#ffffff99;margin:10px 0 0}
+.deck:not(.on) .dhint{display:none}
+#lp.docked{border:0;border-radius:16px;box-shadow:none;z-index:10;background:transparent}
+#lp.docked .lph{display:none}
+.shelfw{background:linear-gradient(#8a4f2f,#6e3c22);border-radius:22px;padding:0 14px 14px;box-shadow:0 20px 50px #2a1b2433, inset 0 0 0 4px #00000018}
+.shelftop{display:flex;align-items:flex-end;justify-content:space-between;padding:14px 4px 6px}
+.sign{background:#fff4e6;color:#6e3c22;font-family:var(--disp);font-weight:800;font-size:20px;padding:4px 14px;border-radius:10px;transform:rotate(-2deg);box-shadow:0 3px 0 #00000025}
+.plant{width:52px;height:60px}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;gap:0 6px;padding:0 12px;min-height:460px;border-radius:12px;background:repeating-linear-gradient(to bottom,#3a2418 0 212px,#c98a5a 212px 216px,#a8693f 216px 230px),#3a2418;box-shadow:inset 0 10px 20px #0005}
+.slot{height:230px;display:flex;align-items:flex-end;padding-bottom:14px}
+.sp{position:relative;width:var(--w);height:var(--ht);border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,hsl(var(--h) 55% 42%),hsl(var(--h) 65% 58%) 30%,hsl(var(--h) 60% 50%) 70%,hsl(var(--h) 55% 38%));box-shadow:inset 0 0 0 1px #0002,2px 0 4px #0004;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 8px;color:#fff;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s;cursor:pointer}
+.sp:hover{transform:translateY(-12px)}
+.sp.on{transform:translateY(-26px);box-shadow:0 0 0 3px #fff,0 0 24px hsl(var(--h) 90% 65%)}
+.sp .tag{writing-mode:vertical-rl;transform:rotate(180deg);background:#fff8ef;color:#2a1b24;font-weight:700;font-size:13px;padding:10px 4px;border-radius:4px;max-height:calc(var(--ht) - 48px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 0 #0002}
+.sp .ring{width:14px;height:14px;border-radius:50%;border:2px solid #ffffffaa}
+.sp .src{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff8}
+.sp.on::after{content:"♪";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:20px;color:#fff;animation:bob 1.2s ease-in-out infinite}
+.sp.add{background:repeating-linear-gradient(45deg,#ffffff14 0 6px,#ffffff08 6px 12px);border:2px dashed #ffffff66;box-shadow:none;justify-content:center;color:#ffffffcc;font-size:26px}
+.sp.add span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;margin-top:8px}
+@media(max-width:860px){.mhead,.ph,.libhead,.pethead{padding-top:72px!important}}
+@media(max-width:600px){.nowt{flex-basis:100%}}
+.shelfhint{color:#ffe6cf;font-size:13px;padding:10px 4px 0}
+</style>
 </head>
 <body>
 
@@ -453,9 +500,58 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 </style>
 <section class="view" id="v-music">
   <div class="wrap">
-    <div class="mhead"><div><h1>Playlist của Jay</h1><p class="meta" style="margin:6px 0 0">Nhạc ruột từ YouTube, Apple Music, Spotify, bấm là phát ngay tại trang.</p><p class="meta" id="hostNote" style="margin:4px 0 0;font-size:13px">Ở đây bấm bài sẽ mở app nhạc. Bản tự đưa lên mạng (hoặc gắn vào Notion) thì phát ngay tại trang.</p></div><div class="acts"><button class="btn" data-ytadd>Thêm link nhạc</button><button class="btn ghost" id="mUp" hidden>Thêm file nhạc</button></div></div>
-    <div class="ytbar"><a class="btn" id="ytAll" target="_blank" rel="noopener" hidden>Phát cả playlist trên YouTube</a><a class="btn ghost" id="ytRand" href="#music" target="_blank" rel="noopener" hidden>Bài ngẫu nhiên</a></div>
-    <div class="ytgrid" id="ytGrid"></div>
+    <div class="mhead"><div><h1>Phòng nhạc của Jay</h1><p class="meta" style="margin:6px 0 0">Rút một đĩa trên kệ, đặt lên máy là nghe.</p><p class="meta" id="hostNote" style="margin:4px 0 0;font-size:13px">Ở đây bấm đĩa sẽ mở app nhạc. Bản trên GitHub thì phát ngay tại trang.</p></div><div class="acts"><button class="btn" data-ytadd>Thêm đĩa</button><button class="btn ghost" id="mUp" hidden>Thêm file nhạc</button></div></div>
+    <div class="room2">
+      <div class="deck" id="deck">
+        <div class="lamp"></div>
+        <svg class="tt" id="tt" viewBox="0 0 420 330" role="img" aria-label="Máy quay đĩa">
+          <defs>
+            <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9774d"/><stop offset=".5" stop-color="#9a5d3a"/><stop offset="1" stop-color="#7c4529"/></linearGradient>
+            <radialGradient id="vin" cx=".5" cy=".5" r=".5"><stop offset=".3" stop-color="#2a2030"/><stop offset="1" stop-color="#120c16"/></radialGradient>
+            <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect x="6" y="12" width="408" height="306" rx="26" fill="#00000030"/>
+          <rect x="4" y="4" width="408" height="306" rx="26" fill="url(#wood)"/>
+          <rect x="16" y="16" width="384" height="282" rx="18" fill="none" stroke="#ffffff22" stroke-width="2"/>
+          <circle cx="170" cy="158" r="136" fill="#2b2a2e"/>
+          <circle cx="170" cy="158" r="132" fill="#3a393f"/>
+          <g id="vinyl" class="vinyl">
+            <circle cx="170" cy="158" r="124" fill="url(#vin)"/>
+            <g fill="none" stroke="#ffffff10" stroke-width="1.2"><circle cx="170" cy="158" r="114"/><circle cx="170" cy="158" r="104"/><circle cx="170" cy="158" r="94"/><circle cx="170" cy="158" r="84"/><circle cx="170" cy="158" r="74"/><circle cx="170" cy="158" r="64"/><circle cx="170" cy="158" r="56"/></g>
+            <circle cx="170" cy="158" r="124" fill="url(#shine)"/>
+            <circle id="lbl" cx="170" cy="158" r="44" fill="#ff5d73"/>
+            <circle cx="170" cy="158" r="44" fill="none" stroke="#00000022" stroke-width="3"/>
+            <text id="lblT" x="170" y="150" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="12" fill="#fff">Nhà của Jay</text>
+            <text id="lblS" x="170" y="176" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="8" fill="#ffffffcc">chọn đĩa trên kệ</text>
+            <circle cx="170" cy="158" r="4" fill="#d9d9de"/>
+          </g>
+          <circle cx="350" cy="62" r="26" fill="#d9d9de"/><circle cx="350" cy="62" r="18" fill="#b7b7c0"/><circle cx="350" cy="62" r="7" fill="#8a8a94"/>
+          <g id="arm" class="arm">
+            <path d="M350 62 L358 238 L338 272" stroke="#e6e6ea" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="326" y="262" width="26" height="18" rx="4" fill="#2b2a2e" transform="rotate(35 339 271)"/>
+            <circle cx="350" cy="62" r="9" fill="#ff5d73"/>
+          </g>
+          <rect x="300" y="270" width="16" height="16" rx="4" fill="#2b2a2e"/><circle id="led" cx="380" cy="278" r="6" fill="#4a3a3a"/>
+          <rect x="330" y="120" width="44" height="10" rx="5" fill="#00000030"/><rect id="knob" x="334" y="118" width="14" height="14" rx="4" fill="#e6e6ea"/>
+        </svg>
+        <div class="now">
+          <div class="nowt"><small id="dSrc">Chưa có đĩa</small><b id="dName">Chọn một đĩa trên kệ</b></div>
+          <div class="dctl">
+            <button id="dPrev" aria-label="Đĩa trước"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button id="dNext" aria-label="Đĩa sau"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+            <button id="dRen" aria-label="Đổi tên đĩa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
+            <a id="dOpen" target="_blank" rel="noopener" aria-label="Mở trong app nhạc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
+            <button id="dEject" aria-label="Lấy đĩa ra"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5l8 9H4zM4 17h16v3H4z"/></svg></button>
+          </div>
+        </div>
+        <div class="dock" id="deckDock"></div>
+        <p class="dhint" id="dHint">Bấm nút phát trong khung bên dưới nếu nhạc chưa tự chạy. Đăng nhập Apple Music trên trình duyệt này để nghe đủ bài.</p>
+      </div>
+      <div class="shelfw">
+        <div class="shelftop"><span class="sign">Kệ đĩa của Jay</span><svg class="plant" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 44 C10 40 8 20 14 10 C22 22 28 30 30 44Z" fill="#5cc78a"/><path d="M30 44 C50 40 52 18 46 8 C38 22 32 30 30 44Z" fill="#3fa96f"/><path d="M30 44 C28 28 30 14 30 4 C34 16 34 30 30 44Z" fill="#7be0a8"/><path d="M16 44h28l-4 24H20z" fill="#ff9a6b"/><rect x="14" y="40" width="32" height="8" rx="3" fill="#ff7b5a"/></svg></div>
+        <div class="shelf" id="shelf"></div>
+      </div>
+    </div>
     <div id="upSec" hidden>
     <div class="msec">Nhạc tải lên</div>
     <div class="player">
@@ -1338,45 +1434,63 @@ const SRCN={yt:'YouTube',am:'Apple Music',sp:'Spotify'},SRCC={yt:'#ff0033',am:'#
 const isList=t=>srcOf(t)==='am'?!/\/song\/|[?&]i=/.test(t.path):srcOf(t)==='sp'?t.kind!=='track'&&t.kind!=='episode':!t.vid;
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const keyOf=t=>t.vid||t.list||t.path||t.sid;
-function ytForm(){modal(`<h3>Thêm nhạc từ link</h3><div class="frm"><label>Dán link YouTube, Apple Music hoặc Spotify (mỗi dòng một link)<textarea id="ytU" rows="4" placeholder="https://youtu.be/…&#10;https://music.apple.com/vn/playlist/…&#10;https://open.spotify.com/playlist/…"></textarea></label><label>Tên (khi chỉ thêm 1 link)<input type="text" id="ytN" placeholder="Ví dụ: Nhạc học khuya"></label><p class="meta" style="margin:0">Link bài lẻ, album hay playlist đều được.</p></div><div class="row"><button class="btn ghost" data-x>Thôi</button><button class="btn" data-ok>Thêm</button></div>`,b=>{
+function ytForm(){modal(`<h3>Thêm đĩa lên kệ</h3><div class="frm"><label>Dán link YouTube, Apple Music hoặc Spotify (mỗi dòng một link)<textarea id="ytU" rows="4" placeholder="https://youtu.be/…&#10;https://music.apple.com/vn/playlist/…&#10;https://open.spotify.com/playlist/…"></textarea></label><label>Tên ghi trên đĩa (để trống thì lấy tên playlist)<input type="text" id="ytN" placeholder="Ví dụ: Nhạc học khuya"></label><p class="meta" style="margin:0">Link bài lẻ, album hay playlist đều được.</p></div><div class="row"><button class="btn ghost" data-x>Thôi</button><button class="btn" data-ok>Thêm</button></div>`,b=>{
   b.querySelector('[data-x]').onclick=closeModal;
   b.querySelector('[data-ok]').onclick=()=>{const lines=b.querySelector('#ytU').value.split(/\s+/).filter(Boolean);const nm=b.querySelector('#ytN').value.trim();let n=0,base=yts().length,first=null;
-    for(const u of lines){const p=parseYT(u);if(!p)continue;const id=uid();const o={id,type:'yt',...p,name:lines.length===1&&nm?nm:(isList(p)?'Playlist ':'Bài ')+SRCN[p.src]+' '+(base+n+1),order:base+n,t:now()};save('tracks',id,o);first=first||o;n++}
-    if(!n){toast('Không nhận ra link nào — dán link YouTube, Apple Music hoặc Spotify nhé');return}closeModal();toast(`Đã thêm ${n} mục`);renderMusic();if(HOSTED&&first)lpPlay(first.id)}})}
+    for(const u of lines){const p=parseYT(u);if(!p)continue;const id=uid();const o={id,type:'yt',...p,name:lines.length===1&&nm?nm:(p.src==='am'&&amName(p.path))||(isList(p)?'Playlist ':'Bài ')+SRCN[p.src]+' '+(base+n+1),order:base+n,t:now()};save('tracks',id,o);first=first||o;n++}
+    if(!n){toast('Không nhận ra link nào — dán link YouTube, Apple Music hoặc Spotify nhé');return}closeModal();toast(`Đã thêm ${n} đĩa lên kệ`);renderMusic();if(HOSTED&&first)lpPlay(first.id)}})}
+function amName(path){const m=(path||'').match(/\/(?:album|playlist|song|station)\/([^/]+)\//);if(!m)return null;let s=decodeURIComponent(m[1]).replace(/-/g,' ').trim();return s?s.charAt(0).toUpperCase()+s.slice(1):null}
 function renderYT(){
-  const l=yts(),el=$('ytGrid');if(!el)return;
-  $('ytAll').hidden=l.length<2;$('ytRand').hidden=!l.length;
-  if(HOSTED){$('ytAll').removeAttribute('href');$('ytAll').textContent='Phát lần lượt cả danh sách'}
-  else{const ids=l.filter(x=>srcOf(x)==='yt'&&x.vid).map(x=>x.vid);$('ytAll').hidden=ids.length<2;if(ids.length>1)$('ytAll').href='https://www.youtube.com/watch_videos?video_ids='+ids.slice(0,50).join(',')}
-  $('hostNote').hidden=HOSTED;
-  el.innerHTML=l.length?l.map((x,i)=>{const h=hue(keyOf(x)),s=srcOf(x),on=HOSTED&&LP.id===x.id;return `<div class="yt${on?' playing':''}" style="--h:${h}"><a class="ytc" href="${esc(ytUrl(x))}" target="_blank" rel="noopener" data-lp="${esc(x.id)}" aria-label="Phát ${esc(x.name)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#1b1220"/><circle cx="60" cy="60" r="38" fill="none" stroke="#ffffff14" stroke-width="2"/><circle cx="60" cy="60" r="28" fill="none" stroke="#ffffff14" stroke-width="2"/><circle cx="60" cy="60" r="15" fill="hsl(${h} 80% 70%)"/><circle cx="60" cy="60" r="3" fill="#1b1220"/></svg><span class="yplay" style="background:${SRCC[s]}">${on?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'}</span><span class="yn">${i+1}</span></a><div class="yb"><button class="ynm" data-ren="${esc(x.id)}" title="Đổi tên">${esc(x.name)}</button><span class="meta"><i class="dot" style="background:${SRCC[s]}"></i>${SRCN[s]}${isList(x)?' · playlist':''}${on?' · đang phát':''}</span></div><div class="yact"><button data-yup="${i}" aria-label="Lên">↑</button><button data-ydn="${i}" aria-label="Xuống">↓</button><button data-yrm="${esc(x.id)}" aria-label="Xoá">✕</button></div></div>`}).join('')
-    :[0,1,2].map(i=>{const h=[340,20,200][i];return `<button class="yt ghostd" data-ytadd style="--h:${h}" aria-label="Thêm đĩa nhạc"><span class="ytc"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#1b1220"/><circle cx="60" cy="60" r="38" fill="none" stroke="#ffffff14" stroke-width="2"/><circle cx="60" cy="60" r="28" fill="none" stroke="#ffffff14" stroke-width="2"/><circle cx="60" cy="60" r="15" fill="hsl(${h} 80% 70%)"/><circle cx="60" cy="60" r="3" fill="#1b1220"/></svg><span class="yplay" style="background:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="yb"><b>Đĩa trống ${i+1}</b><span class="meta">Bấm để dán link YouTube, Apple Music, Spotify</span></span></button>`}).join('');
+  const l=yts(),el=$('shelf');if(!el)return;$('hostNote').hidden=HOSTED;
+  el.innerHTML=l.map((x,i)=>{const k=keyOf(x),h=hue(k),w=46+hue(k+'w')%16,ht=168+hue(k+'h')%30;return `<div class="slot"><a class="sp${LP.id===x.id?' on':''}" style="--h:${h};--w:${w}px;--ht:${ht}px" href="${esc(ytUrl(x))}" target="_blank" rel="noopener" data-lp="${esc(x.id)}" title="${esc(x.name)}" aria-label="Đĩa ${esc(x.name)}"><i class="ring"></i><span class="tag">${esc(x.name)}</span><i class="src" style="background:${SRCC[srcOf(x)]}"></i></a></div>`}).join('')+`<div class="slot"><button class="sp add" style="--w:52px;--ht:180px" data-ytadd aria-label="Thêm đĩa">+<span>Thêm đĩa</span></button></div>`;
+  deckSync();
 }
+function deckSync(){const x=mem.tracks[LP.id],d=$('deck');if(!d)return;
+  d.classList.toggle('on',!!x);d.classList.toggle('spin',!!x&&LP.playing!==false);
+  $('dName').textContent=x?x.name:'Chọn một đĩa trên kệ';$('dSrc').textContent=x?SRCN[srcOf(x)]+(isList(x)?' · playlist':''):'Chưa có đĩa';
+  const h=x?hue(keyOf(x)):350;$('lbl').setAttribute('fill',`hsl(${h} 70% 60%)`);
+  const nm=x?x.name:'Nhà của Jay';$('lblT').textContent=nm.length>16?nm.slice(0,15)+'…':nm;$('lblS').textContent=x?SRCN[srcOf(x)]:'chọn đĩa trên kệ';
+  if(x)$('dOpen').href=ytUrl(x);dock()}
+function dock(){const lp=$('lp'),ph=$('deckDock');if(!lp||!ph)return;
+  if(route==='music'&&!lp.hidden&&HOSTED){const r=ph.getBoundingClientRect();lp.classList.add('docked');lp.classList.remove('min');lp.style.left=r.left+'px';lp.style.top=r.top+'px';lp.style.width=r.width+'px';lp.style.right='auto';lp.style.bottom='auto';ph.style.height=$('lpBox').offsetHeight+'px'}
+  else{lp.classList.remove('docked');lp.style.cssText='';ph.style.height='0'}}
+let dockRaf=0;const dockSoon=()=>{cancelAnimationFrame(dockRaf);dockRaf=requestAnimationFrame(dock)};
+addEventListener('scroll',dockSoon,{passive:true});addEventListener('resize',dockSoon);addEventListener('hashchange',()=>setTimeout(dock,30));
 document.addEventListener('click',e=>{if(e.target.closest('[data-ytadd]')){ytForm();return}
-  const a=e.target.closest('[data-lp]');if(a&&HOSTED){e.preventDefault();if(LP.id===a.dataset.lp&&!$('lp').hidden){lpToggleMin(false)}else lpPlay(a.dataset.lp)}});
-$('ytRand').addEventListener('pointerdown',()=>{if(HOSTED)return;const l=yts();if(l.length)$('ytRand').href=ytUrl(l[Math.random()*l.length|0])});
-$('ytRand').addEventListener('click',e=>{if(!HOSTED)return;e.preventDefault();const l=yts();if(l.length)lpPlay(l[Math.random()*l.length|0].id)});
-$('ytAll').addEventListener('click',e=>{if(!HOSTED)return;e.preventDefault();const l=yts();if(l.length)lpPlay(l[0].id)});
-$('ytGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=yts();
-  if(b.dataset.ren){const x=mem.tracks[b.dataset.ren];askBox('Tên bài / playlist',x.name,v=>{if(v){save('tracks',x.id,{...x,name:v});renderMusic();lpHead()}})}
-  if(b.dataset.yup!=null||b.dataset.ydn!=null){const i=+(b.dataset.yup??b.dataset.ydn),j=b.dataset.yup!=null?i-1:i+1;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];l.forEach((x,k)=>{if(x.order!==k)save('tracks',x.id,{...x,order:k})});renderMusic()}
-  if(b.dataset.yrm){const x=mem.tracks[b.dataset.yrm];confirmBox('Xoá khỏi playlist?',`“${x.name}” sẽ bị xoá khỏi danh sách.`,()=>{if(LP.id===x.id)lpClose();remove('tracks',x.id);renderMusic()})}});
+  const a=e.target.closest('[data-lp]');if(a&&HOSTED){e.preventDefault();if(LP.id===a.dataset.lp&&!$('lp').hidden){if(route!=='music')lpToggleMin(false)}else lpPlay(a.dataset.lp)}});
+$('dPrev').onclick=()=>lpStep(-1);$('dNext').onclick=()=>lpStep(1);
+$('dEject').onclick=()=>lpClose();
+$('dRen').onclick=()=>{const x=mem.tracks[LP.id];if(!x)return;askBox('Tên đĩa',x.name,v=>{if(v){save('tracks',x.id,{...x,name:v});renderMusic();lpHead()}})};
+$('dOpen').addEventListener('click',e=>{if(!LP.id)e.preventDefault()});
+$('deck').addEventListener('contextmenu',()=>{});
+/* giữ chuột phải / nhấn giữ trên đĩa để sửa */
+$('shelf').addEventListener('contextmenu',e=>{const a=e.target.closest('[data-lp]');if(!a)return;e.preventDefault();shelfMenu(a.dataset.lp)});
+let lpT;$('shelf').addEventListener('pointerdown',e=>{const a=e.target.closest('[data-lp]');if(!a)return;lpT=setTimeout(()=>{lpT='done';shelfMenu(a.dataset.lp)},600)});
+['pointerup','pointerleave','pointercancel'].forEach(t=>$('shelf').addEventListener(t,()=>{if(lpT!=='done')clearTimeout(lpT)}));
+$('shelf').addEventListener('click',e=>{if(lpT==='done'){e.preventDefault();e.stopPropagation();lpT=null}},true);
+function shelfMenu(id){const x=mem.tracks[id];if(!x)return;const l=yts(),i=l.findIndex(t=>t.id===id);
+  modal(`<h3>${esc(x.name)}</h3><p class="meta" style="margin:0">${SRCN[srcOf(x)]}${isList(x)?' · playlist':''}</p><div class="row" style="justify-content:flex-start"><button class="btn ghost" data-m="ren">Đổi tên</button><button class="btn ghost" data-m="l" ${i?'':'disabled'}>Dời sang trái</button><button class="btn ghost" data-m="r" ${i<l.length-1?'':'disabled'}>Dời sang phải</button><button class="btn ghost" data-m="del">Bỏ khỏi kệ</button></div><div class="row"><button class="btn" data-x>Xong</button></div>`,b=>{
+    b.querySelector('[data-x]').onclick=closeModal;
+    b.onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(!m)return;
+      if(m==='ren'){closeModal();askBox('Tên đĩa',x.name,v=>{if(v){save('tracks',x.id,{...x,name:v});renderMusic();lpHead()}})}
+      if(m==='l'||m==='r'){const j=m==='l'?i-1:i+1;[l[i],l[j]]=[l[j],l[i]];l.forEach((t,k)=>{if(t.order!==k)save('tracks',t.id,{...t,order:k})});closeModal();renderMusic()}
+      if(m==='del'){closeModal();confirmBox('Bỏ đĩa khỏi kệ?',`“${x.name}” sẽ bị xoá khỏi kệ.`,()=>{if(LP.id===x.id)lpClose();remove('tracks',x.id);renderMusic()})}}})}
 
 /* trình phát nổi (chỉ ở bản tự đưa lên mạng) */
-const LP={id:null,yt:null,api:null,min:false};
+const LP={id:null,yt:null,api:null,min:false,playing:null};
 function ytApi(){if(!LP.api)LP.api=new Promise(res=>{if(window.YT&&YT.Player)return res(YT);window.onYouTubeIframeAPIReady=()=>res(YT);const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>res(null);document.head.append(s)});return LP.api}
 function lpHead(){const x=mem.tracks[LP.id];if(!x)return;$('lpT').textContent=x.name;$('lpS').textContent=SRCN[srcOf(x)]+(isList(x)?' · playlist':'');$('lpS').style.color=SRCC[srcOf(x)]}
-async function lpPlay(id){const x=mem.tracks[id];if(!x)return;LP.id=id;
+async function lpPlay(id){const x=mem.tracks[id];if(!x)return;LP.id=id;LP.playing=null;const dk=$('deck');if(dk){dk.classList.remove('dropin');void dk.offsetWidth;dk.classList.add('dropin')}
   try{au.pause()}catch{}
   const box=$('lpBox'),s=srcOf(x);$('lp').hidden=false;lpToggleMin(false);lpHead();
   if(LP.yt){try{LP.yt.destroy()}catch{}LP.yt=null}
   box.innerHTML='';box.className='lpbox '+s+(isList(x)?' list':'');
   if(s==='yt'){const d=document.createElement('div');box.append(d);const Y=await ytApi();
-    if(Y&&LP.id===id){LP.yt=new Y.Player(d,{width:'100%',height:'100%',videoId:x.vid||undefined,playerVars:{autoplay:1,playsinline:1,rel:0,...(x.list?{listType:'playlist',list:x.list}:{})},events:{onStateChange:e=>{if(e.data===0&&!x.list)lpStep(1)},onError:()=>{toast('Bài này không cho phát nhúng, mở trên YouTube nhé');}}})}
+    if(Y&&LP.id===id){LP.yt=new Y.Player(d,{width:'100%',height:'100%',videoId:x.vid||undefined,playerVars:{autoplay:1,playsinline:1,rel:0,...(x.list?{listType:'playlist',list:x.list}:{})},events:{onStateChange:e=>{LP.playing=e.data===1||e.data===3;deckSync();if(e.data===0&&!x.list)lpStep(1)},onError:()=>{toast('Bài này không cho phát nhúng, mở trên YouTube nhé');}}})}
     else box.innerHTML=`<iframe allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube.com/embed/${x.vid?esc(x.vid)+'?autoplay=1':'videoseries?list='+esc(x.list)+'&autoplay=1'}" title="${esc(x.name)}"></iframe>`}
   else if(s==='am')box.innerHTML=`<iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com${esc(x.path)}" title="${esc(x.name)}"></iframe>`;
   else box.innerHTML=`<iframe allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/${esc(x.kind)}/${esc(x.sid)}?utm_source=generator" title="${esc(x.name)}"></iframe>`;
-  renderYT();renderHomeMusic()}
+  renderYT();renderHomeMusic();setTimeout(dock,50);setTimeout(dock,600)}
 function lpStep(d){const l=yts();if(!l.length)return;const i=l.findIndex(x=>x.id===LP.id);lpPlay(l[((i+d)%l.length+l.length)%l.length].id)}
 function lpClose(){if(LP.yt){try{LP.yt.destroy()}catch{}LP.yt=null}$('lpBox').innerHTML='';$('lp').hidden=true;LP.id=null;renderYT();renderHomeMusic()}
 function lpToggleMin(v){LP.min=v??!LP.min;$('lp').classList.toggle('min',LP.min);$('lpMin').textContent=LP.min?'▴':'▾'}
