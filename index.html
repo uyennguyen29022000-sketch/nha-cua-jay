@@ -1715,6 +1715,7 @@ const BREEDS={
  husky:{l:'Husky',v:[{n:'Xám',b:'#7f8794',l:'#ffffff',d:'#4d5460'},{n:'Đen',b:'#33363d',l:'#ffffff',d:'#1a1c20'},{n:'Đỏ',b:'#b86f3e',l:'#ffffff',d:'#7a4422'}],blue:1},
  pom:{l:'Phốc sóc',v:[{n:'Cam',b:'#f2a34e',l:'#ffd8a6',d:'#c2702a'},{n:'Trắng',b:'#fdfbf8',l:'#ffffff',d:'#ddd3c8'},{n:'Kem',b:'#f3d6ac',l:'#fff0d8',d:'#cfa978'},{n:'Đen',b:'#3a3437',l:'#5a5256',d:'#1c181a'}]},
  golden:{l:'Golden',v:[{n:'Vàng',b:'#e3a95c',l:'#f8dcae',d:'#b2752e'},{n:'Kem',b:'#f2d6a6',l:'#fff0d6',d:'#caa470'},{n:'Đỏ',b:'#c67a3a',l:'#e8a868',d:'#8a4a1c'}]},
+ chota:{l:'Chó ta',v:[{n:'Trắng đầu vàng',b:'#f7f2ea',l:'#ffffff',d:'#d9cdbd',hd:'#d98a46',ear:'p'},{n:'Vàng kem',b:'#e6bf86',l:'#fbf0de',d:'#b88c52',ear:'tip'},{n:'Vàng đỏ mõm đen',b:'#c8772f',l:'#e3a868',d:'#8a4a1a',mz:'#3a2216',ear:'big'}]},
  cat:{l:'Mèo',v:[{n:'Cam mướp',b:'#f2a556',l:'#fff4e4',d:'#c8742c',s:'#d0782e'},{n:'Xám Anh',b:'#909aa8',l:'#c9d0da',d:'#5f6876'},{n:'Mướp xám',b:'#a59886',l:'#f1e9de',d:'#6a5c4c',s:'#5a4c3c'},{n:'Trắng',b:'#fdfbf8',l:'#ffffff',d:'#d8d0c8'}]}};
 const KIND_MAP={dog:'shiba',cat:'cat',bunny:'pom',bear:'golden',hamster:'pom'};
 function petBreed(p){if(!BREEDS[p.kind])p.kind=KIND_MAP[p.kind]||'shiba';const B=BREEDS[p.kind];const v=B.v[Math.min(B.v.length-1,p.vr|0)];return[B,v]}
@@ -1743,17 +1744,18 @@ function outfitSvg(k,g){const o=OUTFITS[k];if(!o)return{};const u=g.u,id=u+'o';
 const SIDE={shiba:{L:98,H:54,leg:44,R:28,sn:22,ear:'p',tail:'curl',mk:'uraj'},corgi:{L:116,H:52,leg:22,R:28,sn:24,ear:'big',tail:'stub',mk:'corgi'},
  poodle:{L:88,H:50,leg:46,R:26,sn:22,ear:'curly',tail:'pom',mk:'curly'},husky:{L:106,H:56,leg:46,R:29,sn:24,ear:'p',tail:'curl',mk:'husky'},
  pom:{L:80,H:62,leg:26,R:30,sn:11,ear:'small',tail:'plume',mk:'fluff'},golden:{L:108,H:58,leg:46,R:29,sn:28,ear:'flop',tail:'feather',mk:'gold'},
- cat:{L:96,H:48,leg:40,R:26,sn:6,ear:'cat',tail:'cat',mk:'cat'}};
+ cat:{L:96,H:48,leg:40,R:26,sn:6,ear:'cat',tail:'cat',mk:'cat'},
+ chota:{L:102,H:50,leg:46,R:27,sn:25,ear:'p',tail:'curl',mk:'chota'}};
 function dogSide(p,md,act,pose){
   const[B,c]=petBreed(p),k=p.kind,G=SIDE[k],u='ds'+(++PGID);pose=pose||(md==='sleep'?'lie':'stand');
   const white=c.b==='#fdfbf8'||c.b==='#fbf7f2',ln=white?'#cbbfb2':shade(c.d,-25),ink='#2a1810';
   const F=`url(#${u}f)`,FD=`url(#${u}d)`,L=`url(#${u}l)`,T=c.t?`url(#${u}t)`:F,S=`stroke="${ln}" stroke-opacity=".25" stroke-width="1.4"`;
-  const gy=192,R=G.R;let cx=112,legT=gy-G.leg,ry=G.H/2,rx=G.L/2,cy=legT-ry+16;
+  const HF=c.hd?`url(#${u}h)`:F,EAR=c.ear||G.ear;const gy=192,R=G.R;let cx=112,legT=gy-G.leg,ry=G.H/2,rx=G.L/2,cy=legT-ry+16;
   const fluffy=G.mk==='fluff',curly=G.mk==='curly';
   const rim=`filter="url(#${u}r)"`;
   let defs=`<defs><radialGradient id="${u}f" cx=".45" cy=".25" r=".9"><stop offset="0" stop-color="${shade(c.b,38)}"/><stop offset=".55" stop-color="${c.b}"/><stop offset="1" stop-color="${c.d}"/></radialGradient>
 <linearGradient id="${u}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c.b,-18)}"/><stop offset="1" stop-color="${shade(c.d,-20)}"/></linearGradient>
-<radialGradient id="${u}l" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="${c.l}"/><stop offset="1" stop-color="${shade(c.l,-20)}"/></radialGradient>
+${c.hd?`<radialGradient id="${u}h" cx=".45" cy=".3" r=".9"><stop offset="0" stop-color="${shade(c.hd,35)}"/><stop offset=".6" stop-color="${c.hd}"/><stop offset="1" stop-color="${shade(c.hd,-30)}"/></radialGradient>`:''}<radialGradient id="${u}l" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="${c.l}"/><stop offset="1" stop-color="${shade(c.l,-20)}"/></radialGradient>
 ${c.t?`<radialGradient id="${u}t" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="${shade(c.t,30)}"/><stop offset="1" stop-color="${c.t}"/></radialGradient>`:''}
 <radialGradient id="${u}e" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="${B.blue?'#8fd4ff':'#5a3020'}"/><stop offset=".6" stop-color="${B.blue?'#2f86d8':'#22100a'}"/><stop offset="1" stop-color="#0a0503"/></radialGradient>
 <filter id="${u}r" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/><feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="1" k3="-1" result="e"/><feFlood flood-color="${shade(c.d,-15)}" flood-opacity=".5"/><feComposite in2="e" operator="in" result="s"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge></filter>
@@ -1761,7 +1763,7 @@ ${c.t?`<radialGradient id="${u}t" cx=".4" cy=".3" r=".9"><stop offset="0" stop-c
   // ---- pose geometry
   let bodyD,hx,hy,legs='',farLegs='',haunch='',tailX,tailY,underD='';
   const bodyPath=(x,y,a,b)=>fluffy?scallop(x,y,a+4,b+4,18,5):curly?scallop(x,y,a+2,b+2,15,5):`M${x-a} ${y} C${x-a} ${y-b*1.15} ${x+a*.2} ${y-b*1.05} ${x+a} ${y-b*.35} C${x+a*1.12} ${y+b*.3} ${x+a*.75} ${y+b} ${x+a*.2} ${y+b} L${x-a*.55} ${y+b} C${x-a*.95} ${y+b} ${x-a} ${y+b*.6} ${x-a} ${y}Z`;
-  const leg=(x,y0,len,far,cls,w=G.leg<30?17:15)=>{const fill=far?FD:F;const sock=(G.mk==='uraj'||G.mk==='corgi'||G.mk==='husky')?L:(c.t?T:fill);
+  const leg=(x,y0,len,far,cls,w=G.leg<30?17:15)=>{const fill=far?FD:F;const sock=(G.mk==='uraj'||G.mk==='corgi'||G.mk==='husky'||G.mk==='chota')?L:(c.t?T:fill);
     return `<g class="lg ${cls}" style="transform-origin:${x}px ${y0}px"><rect x="${x-w/2}" y="${y0}" width="${w}" height="${len}" rx="${w/2}" fill="${fill}" ${S}/>${curly?`<circle cx="${x}" cy="${y0+len-8}" r="${w*.72}" fill="${fill}"/>`:''}<path d="M${x-w/2} ${y0+len-11} h${w} v4 a${w/2} 6 0 0 1 ${-w} 0z" fill="${far?shade(c.l,-25):sock}" opacity="${far?.8:1}"/><ellipse cx="${x+4}" cy="${y0+len-1}" rx="${w*.62}" ry="4.6" fill="${far?FD:sock}" ${S}/></g>`};
   if(pose==='lie'){cy=gy-ry*.8;bodyD=bodyPath(cx,cy,rx,ry*.82);hx=cx+rx+R*.55;hy=gy-R*.78;tailX=cx-rx;tailY=cy;
     legs=`<ellipse cx="${cx+rx*.7}" cy="${gy-5}" rx="20" ry="6.5" fill="${G.mk==='uraj'||G.mk==='corgi'||G.mk==='husky'?L:F}" ${S}/><ellipse cx="${cx+rx*.95}" cy="${gy-4}" rx="18" ry="6" fill="${G.mk==='uraj'||G.mk==='corgi'||G.mk==='husky'?L:F}" ${S}/>`;
@@ -1797,15 +1799,17 @@ ${c.t?`<radialGradient id="${u}t" cx=".4" cy=".3" r=".9"><stop offset="0" stop-c
   // head
   const sn=G.sn,snx=hx+R*.62+sn*.3,sny=hy+R*.32,tipx=hx+R*.62+sn*.95;
   let ears='',earsFar='',earsFront='';
-  const pe=(sc)=>{const h=R*1.25*sc;return{far:`<path d="M${hx-R*.62} ${hy-R*.45} L${hx-R*.5} ${hy-R*.5-h} L${hx+R*.02} ${hy-R*.7}Z" fill="${FD}"/>`,near:`<path d="M${hx-R*.32} ${hy-R*.62} Q${hx-R*.2} ${hy-R*.7-h} ${hx-R*.02} ${hy-R*.62-h} Q${hx+R*.35} ${hy-R*.75-h*.4} ${hx+R*.38} ${hy-R*.55}Z" fill="${F}" ${S}/><path d="M${hx-R*.18} ${hy-R*.66} Q${hx-R*.08} ${hy-R*.6-h*.8} ${hx-R*.02} ${hy-R*.66-h*.82} Q${hx+R*.2} ${hy-R*.7-h*.35} ${hx+R*.22} ${hy-R*.6}Z" fill="${G.mk==='uraj'||G.mk==='husky'?L:'#f4a5b8'}" opacity=".9"/>`}};
-  if(['p','big','cat','small'].includes(G.ear)){const e=pe(G.ear==='big'?1.35:G.ear==='small'?.55:G.ear==='cat'?.85:1);earsFar=e.far;ears=e.near}
-  else if(G.ear==='flop')earsFront=`<path d="M${hx-R*.55} ${hy-R*.6} C${hx-R*.1} ${hy-R*.75} ${hx+R*.05} ${hy-R*.3} ${hx-R*.05} ${hy+R*.25} C${hx-R*.12} ${hy+R*.8} ${hx-R*.55} ${hy+R*.95} ${hx-R*.72} ${hy+R*.5} C${hx-R*.85} ${hy+R*.1} ${hx-R*.8} ${hy-R*.4} ${hx-R*.55} ${hy-R*.6}Z" fill="${shade(c.b,-6)}" ${S} filter="url(#${u}r)"/>`;
-  else if(G.ear==='curly')earsFront=`<path d="${scallop(hx-R*.42,hy+R*.35,R*.42,R*.72,10,4)}" fill="${F}" ${S} filter="url(#${u}r)"/>`;
-  const headShape=fluffy?`<path d="${scallop(hx-2,hy+2,R*1.12,R*1.05,18,5)}" fill="${F}" ${S}/>`:`<ellipse cx="${hx}" cy="${hy}" rx="${R}" ry="${R*.92}" fill="${F}" ${S}/>`;
+  const pe=(sc)=>{const h=R*1.25*sc;return{far:`<path d="M${hx-R*.62} ${hy-R*.45} L${hx-R*.5} ${hy-R*.5-h} L${hx+R*.02} ${hy-R*.7}Z" fill="${c.hd?shade(c.hd,-25):FD}"/>`,near:`<path d="M${hx-R*.32} ${hy-R*.62} Q${hx-R*.2} ${hy-R*.7-h} ${hx-R*.02} ${hy-R*.62-h} Q${hx+R*.35} ${hy-R*.75-h*.4} ${hx+R*.38} ${hy-R*.55}Z" fill="${HF}" ${S}/><path d="M${hx-R*.18} ${hy-R*.66} Q${hx-R*.08} ${hy-R*.6-h*.8} ${hx-R*.02} ${hy-R*.66-h*.82} Q${hx+R*.2} ${hy-R*.7-h*.35} ${hx+R*.22} ${hy-R*.6}Z" fill="${G.mk==='uraj'||G.mk==='husky'?L:'#f4a5b8'}" opacity=".9"/>`}};
+  if(['p','big','cat','small'].includes(EAR)){const e=pe(EAR==='big'?1.3:EAR==='small'?.55:EAR==='cat'?.85:1.05);earsFar=e.far;ears=e.near}
+  else if(EAR==='tip'){const e=pe(.78);earsFar=e.far;ears=e.near+`<path d="M${hx-R*.12} ${hy-R*1.5} Q${hx+R*.25} ${hy-R*1.62} ${hx+R*.42} ${hy-R*1.12} Q${hx+R*.12} ${hy-R*1.22} ${hx-R*.12} ${hy-R*1.5}Z" fill="${shade(c.b,-12)}"/>`}
+  else if(EAR==='flop')earsFront=`<path d="M${hx-R*.55} ${hy-R*.6} C${hx-R*.1} ${hy-R*.75} ${hx+R*.05} ${hy-R*.3} ${hx-R*.05} ${hy+R*.25} C${hx-R*.12} ${hy+R*.8} ${hx-R*.55} ${hy+R*.95} ${hx-R*.72} ${hy+R*.5} C${hx-R*.85} ${hy+R*.1} ${hx-R*.8} ${hy-R*.4} ${hx-R*.55} ${hy-R*.6}Z" fill="${shade(c.b,-6)}" ${S} filter="url(#${u}r)"/>`;
+  else if(EAR==='curly')earsFront=`<path d="${scallop(hx-R*.42,hy+R*.35,R*.42,R*.72,10,4)}" fill="${F}" ${S} filter="url(#${u}r)"/>`;
+  const headShape=fluffy?`<path d="${scallop(hx-2,hy+2,R*1.12,R*1.05,18,5)}" fill="${F}" ${S}/>`:`<ellipse cx="${hx}" cy="${hy}" rx="${R}" ry="${R*.92}" fill="${HF}" ${S}/>`;
   const top=curly?`<path d="${scallop(hx-R*.1,hy-R*.85,R*.62,R*.42,10,4)}" fill="${F}" ${S}/>`:'';
-  const muzzleCol=['uraj','corgi','husky','gold','fluff'].includes(G.mk)?L:(G.mk==='cat'?L:F);
+  const muzzleCol=c.mz?c.mz:['uraj','corgi','husky','gold','fluff','chota'].includes(G.mk)?L:(G.mk==='cat'?L:F);
   const snout=`<ellipse cx="${snx}" cy="${sny}" rx="${R*.38+sn*.45}" ry="${R*.38}" fill="${muzzleCol}" ${S}/>`;
   let face='';
+  if(G.mk==='chota')face=c.hd?`<path d="M${hx+R*.2} ${hy-R*.85} C${hx+R*.32} ${hy-R*.4} ${hx+R*.42} ${hy-R*.1} ${hx+R*.75} ${hy+R*.05} L${hx+R*.5} ${hy+R*.6} C${hx+R*.1} ${hy+R*.55} ${hx+R*.12} ${hy} ${hx+R*.2} ${hy-R*.85}Z" fill="${L}" filter="url(#${u}m)"/>`:c.mz?`<ellipse cx="${hx+R*.55}" cy="${hy+R*.2}" rx="${R*.38}" ry="${R*.3}" fill="${c.mz}" opacity=".55" filter="url(#${u}m)"/>`:`<ellipse cx="${hx+R*.12}" cy="${hy+R*.45}" rx="${R*.5}" ry="${R*.32}" fill="${L}" filter="url(#${u}m)"/>`;
   if(G.mk==='uraj')face=`<ellipse cx="${hx+R*.12}" cy="${hy+R*.45}" rx="${R*.6}" ry="${R*.42}" fill="${L}" filter="url(#${u}m)"/><ellipse cx="${hx+R*.15}" cy="${hy-R*.38}" rx="4.5" ry="3" fill="${c.t?T:L}"/>`;
   if(G.mk==='corgi')face=`<path d="M${hx+R*.05} ${hy-R*.9} C${hx+R*.25} ${hy-R*.5} ${hx+R*.35} ${hy} ${hx+R*.7} ${hy+R*.1} L${hx+R*.4} ${hy+R*.7} C${hx-R*.1} ${hy+R*.7} ${hx-R*.1} ${hy} ${hx+R*.05} ${hy-R*.9}Z" fill="${L}" filter="url(#${u}m)"/>${c.t?`<ellipse cx="${hx-R*.12}" cy="${hy+R*.3}" rx="${R*.32}" ry="${R*.26}" fill="${T}" filter="url(#${u}m)"/>`:''}`;
   if(G.mk==='husky')face=`<path d="M${hx-R*.2} ${hy-R*.2} C${hx+R*.1} ${hy-R*.75} ${hx+R*.5} ${hy-R*.5} ${hx+R*.7} ${hy} L${hx+R*.6} ${hy+R*.8} L${hx-R*.4} ${hy+R*.8} C${hx-R*.5} ${hy+R*.2} ${hx-R*.4} ${hy} ${hx-R*.2} ${hy-R*.2}Z" fill="${L}" filter="url(#${u}m)"/>`;
@@ -1975,6 +1979,7 @@ function brain(p,i,r){const t=now();
   else if(q<.84&&p.hunger<60)goTo(r,365+Math.random()*50,515,'walk',55);
   else settle(r,t)}
 let lastF=0;
+function seedJay3(){if(!pet.seedJay3){const add=[{kind:'chota',vr:0,name:'Mây'},{kind:'chota',vr:1,name:'Sữa'},{kind:'chota',vr:2,name:'Lửa'}];const room=Math.max(0,6-petAll().length);add.slice(0,room).forEach(a=>{pet.others=[...(pet.others||[]),{id:uid(),...a,hunger:85,joy:95,clean:90,energy:90,sleep:false,wear:null,outfit:null,t:now()}]});pet.seedJay3=room<3?'partial':1;savePet()}}
 function yardLoop(ts){if(route!=='pet'){lastF=0;requestAnimationFrame(yardLoop);return}const dt=Math.min(.05,(ts-(lastF||ts))/1000);lastF=ts;
   petAll().forEach((p,i)=>{const r=rt(p,i);brain(p,i,r);
     if(r.tx!=null){const dx=r.tx-r.x,dy=r.ty-r.y,d=Math.hypot(dx,dy);const want=r.spd*Math.min(1,d/40+.25);r.v+=(want-r.v)*Math.min(1,dt*5);const sp=r.v*dt;
@@ -2833,7 +2838,7 @@ async function boot(){
       $('saveBadge').textContent='Đã đồng bộ mọi máy';
     }catch(e){console.warn(e);db=null;loadLocal();$('saveBadge').textContent='Lưu trên máy này'}
   }else{loadLocal();$('saveBadge').textContent='Lưu trên máy này'}
-  if(mem.app.pet)pet={...pet,...mem.app.pet};
+  if(mem.app.pet)pet={...pet,...mem.app.pet};seedJay3();
   go();
   setTimeout(checkReminders,3000);
   if(HOSTED){syncSeeds();hydrateArt()}
