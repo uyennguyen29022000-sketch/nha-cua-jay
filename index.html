@@ -1543,7 +1543,11 @@ function ckPerson(c){const r=c.pat/c.max,s=SKIN[c.sk],h=HAIRC[c.hc],sh=SHIRT[c.s
   const steam=md==='angry'?`<path d="M90 40 q6-6 0-12M98 46 q6-6 0-12" stroke="#ff6b6b" stroke-width="3" fill="none" stroke-linecap="round"/>`:'';
   return `<svg class="p" viewBox="0 0 120 150">${hairBack}<path d="M14 150 C14 116 32 102 60 102 C88 102 106 116 106 150Z" fill="${sh}"/><path d="M48 102 L60 118 L72 102" fill="${shade(sh,-30)}"/><rect x="52" y="88" width="16" height="16" rx="6" fill="${shade(s,-12)}"/><ellipse cx="29" cy="68" rx="6" ry="8" fill="${s}"/><ellipse cx="91" cy="68" rx="6" ry="8" fill="${s}"/><ellipse cx="60" cy="64" rx="31" ry="32" fill="${s}"/>${md==='angry'?`<ellipse cx="60" cy="64" rx="31" ry="32" fill="#ff4040" opacity=".18"/>`:''}${hairFront}${brows}${eyes}${glasses}<ellipse cx="42" cy="76" rx="5" ry="3" fill="#ff8fa8" opacity=".55"/><ellipse cx="78" cy="76" rx="5" ry="3" fill="#ff8fa8" opacity=".55"/>${mouth}${steam}</svg>`}
 function ckHeart(r){const col=r>.55?'#2fb39e':r>.3?'#ffb84d':'#e2405a';return `<svg class="heart" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#fff"/><circle cx="18" cy="18" r="13" fill="none" stroke="#eee" stroke-width="4"/><circle cx="18" cy="18" r="13" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="${81.7*r} 82" transform="rotate(-90 18 18)" stroke-linecap="round"/><path d="M18 24 C10 18 12 12 15.5 12.5 C17 12.7 18 14 18 14 C18 14 19 12.7 20.5 12.5 C24 12 26 18 18 24Z" fill="${col}"/></svg>`}
-function ckStation(arr,el){$(el).innerHTML=arr.map((g,i)=>{if(!g)return `<button data-slot="${el}:${i}" aria-label="Ô trống"></button>`;const c=CK_COOK[g.k],a=(now()-g.t0)/1000;const st=a<c.t?'cook':a<c.burn?'ready':'burnt';return `<button data-slot="${el}:${i}" class="${st}" aria-label="${CK_ING[g.k][1]} ${st==='ready'?'đã chín':st==='burnt'?'bị cháy':'đang nấu'}">${st==='cook'?c.raw:st==='ready'?CK_ING[g.k][0]:'💨'}<i><b style="width:${Math.min(100,a/c.t*100)}%"></b></i></button>`}).join('')}
+function ckStation(arr,el){const box=$(el);if(box.children.length!==arr.length)box.innerHTML=arr.map((_,i)=>`<button data-slot="${el}:${i}"></button>`).join('');
+  arr.forEach((g,i)=>{const btn=box.children[i];if(!g){if(btn.dataset.k!==''){btn.dataset.k='';btn.className='';btn.innerHTML='';btn.setAttribute('aria-label','Ô trống')}return}
+    const c=CK_COOK[g.k],a=(now()-g.t0)/1000;const st=a<c.t?'cook':a<c.burn?'ready':'burnt';const key=g.k+g.t0+st;
+    if(btn.dataset.k!==key){btn.dataset.k=key;btn.className=st;btn.setAttribute('aria-label',`${CK_ING[g.k][1]} ${st==='ready'?'đã chín, bấm để lấy':st==='burnt'?'bị cháy, bấm để bỏ':'đang nấu'}`);btn.innerHTML=`${st==='cook'?c.raw:st==='ready'?CK_ING[g.k][0]:'💨'}<i><b></b></i>`}
+    const bar=btn.querySelector('i b');if(bar)bar.style.width=Math.min(100,a/c.t*100)+'%'})}
 function ckRender(){
   $('ckDay').textContent=CK.day;$('ckMoney').textContent=CK.money;$('ckGoal').textContent=ckGoal(CK.day);$('ckT').textContent=Math.max(0,Math.ceil(CK.t));
   if(!CK.over){const q=$('ckQ');if(q.children.length!==3||q.querySelector('.ckover'))q.innerHTML='<div></div><div></div><div></div>';
@@ -1572,10 +1576,10 @@ function ckEnd(){clearInterval(CK.timer);CK.on=false;CK.over=true;$('ckGo').text
 $('ckGo').onclick=()=>{if(!CK.on)ckStart()};
 document.querySelectorAll('[data-cook]').forEach(b=>b.onclick=()=>{if(!CK.on)return;const k=b.dataset.cook,arr=CK_COOK[k].st==='g'?CK.grill:CK.fry;const i=arr.indexOf(null);if(i<0){toast('Hết chỗ trên bếp rồi');return}arr[i]={k,t0:now()};blip(300,.08,'square',.05);ckRender()});
 function ckTake(e){const b=e.target.closest('[data-slot]');if(!b||!CK.on)return;const[el,i]=b.dataset.slot.split(':');const arr=el==='ckGrill'?CK.grill:CK.fry,g=arr[i];if(!g)return;const c=CK_COOK[g.k],a=(now()-g.t0)/1000;if(a<c.t){toast('Chưa chín');return}if(a>=c.burn){arr[i]=null;toast('Cháy mất rồi');ckRender();return}if(CK.plate.length>=6){toast('Khay đầy');return}arr[i]=null;CK.plate.push(g.k);blip(700,.06);ckRender()}
-$('ckGrill').onclick=ckTake;$('ckFry').onclick=ckTake;
+$('ckGrill').addEventListener('pointerdown',ckTake);$('ckFry').addEventListener('pointerdown',ckTake);
 $('ckIngs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||!CK.on)return;if(CK.plate.length>=6){toast('Khay đầy');return}CK.plate.push(b.dataset.i);blip(520,.04);ckRender()};
 $('ckTrash').onclick=()=>{CK.plate=[];ckRender()};
-$('ckQ').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||!CK.on)return;const i=+b.dataset.c,c=CK.cust[i];if(!c)return;
+$('ckQ').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-c]');if(!b||!CK.on)return;const i=+b.dataset.c,c=CK.cust[i];if(!c)return;
   if(!CK.plate.length){toast('Khay đang trống');return}
   const got=[...CK.plate].sort().join();const o=c.orders.find(o=>!o.done&&[...CK_REC[o.r].need].sort().join()===got);
   if(o){o.done=true;CK.plate=[];const left=c.orders.some(x=>!x.done);let earn=CK_REC[o.r].p;if(!left){earn+=Math.ceil(6*c.pat/c.max)*c.orders.length;CK.served++;CK.cust[i]=null}CK.money+=earn;blip(880,.1,'triangle');ckRender();
