@@ -164,6 +164,7 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 @keyframes plIn{from{transform:translateY(-24px) scale(.6);opacity:0}}
 .cf[data-l=p] .guest svg.p{width:112px}.cf[data-l=p] .order .dish img{width:44px!important;height:44px!important}.cf[data-l=p] .order{padding:4px 6px}
 .cf[data-l=p] .cf-sign{font-size:20px;top:14px}.cf[data-l=p] .cf-win{width:96px;height:84px;top:60px;left:14px}.cf[data-l=p] .cf-win.w2{left:auto;right:14px}
+.cf-plate .bstack{position:absolute;left:4px;top:-6px;width:112px;height:112px;filter:drop-shadow(0 4px 4px #0004)}
 </style>
 <style>
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
@@ -1687,7 +1688,8 @@ const CK_ING={bun:['🍞','Bánh burger'],lettuce:['🥬','Xà lách'],cheese:['
   meat:['🍖','Thịt nướng'],sausage:['🌭','Xúc xích'],fries:['🍟','Khoai chiên'],chicken:['🍗','Gà rán']};
 const CK_COOK={meat:{st:'g',raw:'rawmeat',t:4,burn:9,lb:'Nướng thịt'},sausage:{st:'g',raw:'sausage',t:3.5,burn:8,lb:'Xúc xích'},fries:{st:'f',raw:'potato',t:4.5,burn:10,lb:'Chiên khoai'},chicken:{st:'f',raw:'chicken',t:5.5,burn:11,lb:'Chiên gà'},coffee:{st:'m',raw:'coffee',t:3,burn:11,lb:'Pha cà phê'},tea:{st:'m',raw:'tea',t:2.5,burn:11,lb:'Pha trà'}};
 const CK_ARR={g:'grill',f:'fry',m:'mac'},CK_EL={ckGrill:'grill',ckFry:'fry',ckMac:'mac'};
-const FI=(k,c='')=>`<img src="img/f/${k}.webp" alt="" draggable="false"${c?` class="${c}"`:''}>`;
+const FSRC=k=>'img/f/'+k+(['bun','meat','rawmeat'].includes(k)?'.svg':'.webp');
+const FI=(k,c='')=>`<img src="${FSRC(k)}" alt="" draggable="false"${c?` class="${c}"`:''}>`;
 const CK_REC={
  burger:{im:'burger',n:'Burger',i:'🍔',p:15,d:1,need:['bun','meat','lettuce','cheese']},
  tea:{im:'bubbletea',n:'Trà sữa',i:'🧋',p:10,d:1,need:['cup','tea','milk','pearl']},
@@ -1744,6 +1746,15 @@ function ckLayout(){const L=$('cfw').clientWidth<600?CKL.p:CKL.w;if(CK.L===L&&$(
   cf.querySelector('.cf-shop').style.height=cf.querySelector('.cf-q').style.height=L.sh+'px';cf.querySelector('.cf-bar').style.top=L.sh-14+'px';cf.querySelector('.cf-coins').style.top=L.sh-20+'px';cf.querySelector('.cf-top').style.top=L.sh+42+'px';
   cf.querySelectorAll('.st').forEach(e=>{const k=e.dataset.st||e.id,[x,y]=L.st[k];e.style.left=x+'px';e.style.top=y+'px'});
   $('ckQ').innerHTML='';$('ckCoins').innerHTML='';$('ckPlates').innerHTML='';CK.plates.forEach((_,i)=>0)}
+function ckBurger(p,done,id){let y=104,o='';const L=[...p].filter(k=>k!=='bun');const ord=['meat','cheese','lettuce','tomato'];L.sort((a,b)=>ord.indexOf(a)-ord.indexOf(b));
+  o+=`<path d="M14 ${y-12} Q14 ${y-18} 20 ${y-18} H100 Q106 ${y-18} 106 ${y-12} Q106 ${y} 92 ${y+2} H28 Q14 ${y} 14 ${y-12}Z" fill="url(#bb${id})"/>`;y-=18;
+  for(const k of L){if(k==='meat'){o+=`<path d="M10 ${y-6} Q10 ${y+3} 60 ${y+3} Q110 ${y+3} 110 ${y-6} Q110 ${y-13} 60 ${y-13} Q10 ${y-13} 10 ${y-6}Z" fill="#4e2410"/><path d="M14 ${y-8} Q60 ${y-14} 106 ${y-8}" stroke="#7a3e1e" stroke-width="3" fill="none"/>`;y-=12}
+    else if(k==='cheese'){o+=`<path d="M12 ${y} H108 L104 ${y-5} H16Z" fill="#ffc531"/><path d="M30 ${y} l7 10 l7 -10Z M74 ${y} l6 8 l6 -8Z" fill="#ffc531"/>`;y-=5}
+    else if(k==='lettuce'){o+=`<path d="M8 ${y+1} q7 -8 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 L106 ${y-6} H14Z" fill="#62bf4b" stroke="#3f8f30" stroke-width="1.5"/>`;y-=6}
+    else if(k==='tomato'){o+=`<ellipse cx="38" cy="${y-3}" rx="26" ry="5" fill="#e63b2e"/><ellipse cx="82" cy="${y-3}" rx="26" ry="5" fill="#d8322a"/><ellipse cx="38" cy="${y-4}" rx="18" ry="2.5" fill="#ff7a5c"/><ellipse cx="82" cy="${y-4}" rx="18" ry="2.5" fill="#ff7a5c"/>`;y-=7}}
+  if(done)o+=`<path d="M10 ${y} Q10 ${y-44} 60 ${y-46} Q110 ${y-44} 110 ${y} Q110 ${y+4} 100 ${y+4} H20 Q10 ${y+4} 10 ${y}Z" fill="url(#bt${id})"/><g fill="#fff6dc">${[[38,18,-20],[58,11,10],[80,17,25],[48,29,-5],[70,30,15],[30,34,-30],[92,33,30]].map(([x,d,r])=>`<ellipse cx="${x}" cy="${y-46+d+4}" rx="3.6" ry="2" transform="rotate(${r} ${x} ${y-46+d+4})"/>`).join('')}</g>`;
+  
+  return `<svg class="bstack" viewBox="0 0 120 120"><defs><linearGradient id="bb${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#d98a34"/></linearGradient><radialGradient id="bt${id}" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffd590"/><stop offset=".55" stop-color="#e99a3c"/><stop offset="1" stop-color="#b8661c"/></radialGradient></defs>${o}</svg>`}
 const PL_OFF=[[34,34],[12,16],[56,16],[12,54],[56,54],[34,4]];
 function ckRender(){
   $('ckDay').textContent=CK.day;$('ckMoney').textContent=CK.money;$('ckGoal').textContent=ckGoal(CK.day);$('ckT').textContent=Math.max(0,Math.ceil(CK.t));
@@ -1755,7 +1766,8 @@ function ckRender(){
   const pw=$('ckPlates');if(pw.children.length!==3)pw.innerHTML=[0,1,2].map(i=>`<button class="cf-plate" data-p="${i}" style="left:${CK.L.pl[i][0]}px;top:${CK.L.pl[i][1]}px"></button>`).join('');
   CK.plates.forEach((p,i)=>{const b=pw.children[i],key=p.join()+'|'+(CK.sel===i);if(b.dataset.k===key)return;b.dataset.k=key;b.classList.toggle('sel',CK.sel===i);const r=ckMatch(p);
     b.setAttribute('aria-label',r?`Đĩa ${CK_REC[r].n} xong, chạm để mang ra`:p.length?'Đĩa đang ráp':'Đĩa trống');
-    b.innerHTML=`<div class="dishw">${r?FI(CK_REC[r].im,'full')+FI('sparkles','spk'):p.map((k,j)=>`<img class="ing" src="img/f/${k}.webp" alt="" style="left:${PL_OFF[j][0]}px;top:${PL_OFF[j][1]}px">`).join('')}</div><span class="pl-lb${r?' ok':''}">${r?CK_REC[r].n+' ✓':p.length?'Đang ráp…':CK.sel===i?'Đang chọn':'Đĩa trống'}</span>`});
+    const bur=p.includes('bun')&&p.every(k=>['bun','meat','cheese','lettuce','tomato'].includes(k));
+    b.innerHTML=`<div class="dishw">${bur?ckBurger(p,!!r,i)+(r?FI('sparkles','spk'):''):r?FI(CK_REC[r].im,'full')+FI('sparkles','spk'):p.map((k,j)=>`<img class="ing" src="${FSRC(k)}" alt="" style="left:${PL_OFF[j][0]}px;top:${PL_OFF[j][1]}px">`).join('')}</div><span class="pl-lb${r?' ok':''}">${r?CK_REC[r].n+' ✓':p.length?'Đang ráp…':CK.sel===i?'Đang chọn':'Đĩa trống'}</span>`});
   const cw=$('ckCoins');if(cw.children.length!==4)cw.innerHTML=[0,1,2,3].map(i=>`<button class="cf-coin" data-coin="${i}" style="left:${i*CK.L.W/4+(CK.L.W/4-110)/2}px" hidden></button>`).join('');
   CK.coins.forEach((v,i)=>{const b=cw.children[i];const key=String(v);if(b.dataset.k===key)return;b.dataset.k=key;b.hidden=!v;b.setAttribute('aria-label',`Thu ${v} xu`);b.innerHTML=v?FI('coin').repeat(Math.min(4,1+(v/8|0)))+`<b>+${v}</b>`:''});
 }
