@@ -142,7 +142,7 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 .sp{position:relative;width:var(--w);height:var(--ht);border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,hsl(var(--h) 55% 42%),hsl(var(--h) 65% 58%) 30%,hsl(var(--h) 60% 50%) 70%,hsl(var(--h) 55% 38%));box-shadow:inset 0 0 0 1px #0002,2px 0 4px #0004;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 8px;color:#fff;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s;cursor:pointer}
 .sp:hover{transform:translateY(-12px)}
 .sp.on{transform:translateY(-26px);box-shadow:0 0 0 3px #fff,0 0 24px hsl(var(--h) 90% 65%)}
-.sp .tag{writing-mode:vertical-rl;transform:rotate(180deg);background:#fff8ef;color:#2a1b24;font-weight:700;font-size:13px;padding:10px 4px;border-radius:4px;max-height:calc(var(--ht) - 48px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 0 #0002}
+.sp .tag{writing-mode:vertical-rl;transform:rotate(180deg);background:#fff8ef;color:#2a1b24;font-weight:700;font-size:12.5px;padding:10px 4px;border-radius:4px;max-height:calc(var(--ht) - 48px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 0 #0002}
 .sp .ring{width:14px;height:14px;border-radius:50%;border:2px solid #ffffffaa}
 .sp .src{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff8}
 .sp.on::after{content:"♪";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:20px;color:#fff;animation:bob 1.2s ease-in-out infinite}
@@ -150,6 +150,13 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 .sp.add span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;margin-top:8px}
 @media(max-width:860px){.mhead,.ph,.libhead,.pethead{padding-top:72px!important}}
 @media(max-width:600px){.nowt{flex-basis:100%}}
+.dbg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(50px) saturate(1.4);opacity:.45;pointer-events:none}
+.deck>.now,.deck>.dock,.deck>.dhint{position:relative}
+.sp.art{justify-content:flex-start;gap:8px;padding-top:6px}
+.sp img{width:44px;height:44px;border-radius:4px;object-fit:cover;box-shadow:0 2px 6px #0005;flex:none}
+.sp.art .tag{max-height:calc(var(--ht) - 84px)}
+.bookend{height:150px;width:30px;border-radius:6px 6px 2px 2px;background:linear-gradient(90deg,#f6e3c8,#fff4e6);display:flex;align-items:center;justify-content:center;box-shadow:2px 0 4px #0004;margin:0 4px}
+.bookend span{writing-mode:vertical-rl;transform:rotate(180deg);color:#6e3c22;font-family:var(--disp);font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:140px}
 .shelfhint{color:#ffe6cf;font-size:13px;padding:10px 4px 0}
 </style>
 </head>
@@ -500,14 +507,14 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 </style>
 <section class="view" id="v-music">
   <div class="wrap">
-    <div class="mhead"><div><h1>Phòng nhạc của Jay</h1><p class="meta" style="margin:6px 0 0">Rút một đĩa trên kệ, đặt lên máy là nghe.</p><p class="meta" id="hostNote" style="margin:4px 0 0;font-size:13px">Ở đây bấm đĩa sẽ mở app nhạc. Bản trên GitHub thì phát ngay tại trang.</p></div><div class="acts"><button class="btn" data-ytadd>Thêm đĩa</button><button class="btn ghost" id="mUp" hidden>Thêm file nhạc</button></div></div>
+    <div class="mhead"><div><h1>Phòng nhạc của Jay</h1><p class="meta" style="margin:6px 0 0">Rút một bài trên kệ, đặt lên máy là nghe.</p><p class="meta" id="hostNote" style="margin:4px 0 0;font-size:13px">Ở đây bấm đĩa sẽ mở app nhạc. Bản trên GitHub thì phát ngay tại trang.</p></div><div class="acts"><button class="btn" data-ytadd>Thêm nhạc</button><button class="btn ghost" id="mUp" hidden>Thêm file nhạc</button></div></div>
     <div class="room2">
       <div class="deck" id="deck">
-        <div class="lamp"></div>
+        <img class="dbg" id="dBg" alt="" hidden><div class="lamp"></div>
         <svg class="tt" id="tt" viewBox="0 0 420 330" role="img" aria-label="Máy quay đĩa">
           <defs>
             <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9774d"/><stop offset=".5" stop-color="#9a5d3a"/><stop offset="1" stop-color="#7c4529"/></linearGradient>
-            <radialGradient id="vin" cx=".5" cy=".5" r=".5"><stop offset=".3" stop-color="#2a2030"/><stop offset="1" stop-color="#120c16"/></radialGradient>
+            <clipPath id="lblClip"><circle cx="170" cy="158" r="50"/></clipPath><radialGradient id="vin" cx=".5" cy=".5" r=".5"><stop offset=".3" stop-color="#2a2030"/><stop offset="1" stop-color="#120c16"/></radialGradient>
             <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient>
           </defs>
           <rect x="6" y="12" width="408" height="306" rx="26" fill="#00000030"/>
@@ -519,10 +526,10 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
             <circle cx="170" cy="158" r="124" fill="url(#vin)"/>
             <g fill="none" stroke="#ffffff10" stroke-width="1.2"><circle cx="170" cy="158" r="114"/><circle cx="170" cy="158" r="104"/><circle cx="170" cy="158" r="94"/><circle cx="170" cy="158" r="84"/><circle cx="170" cy="158" r="74"/><circle cx="170" cy="158" r="64"/><circle cx="170" cy="158" r="56"/></g>
             <circle cx="170" cy="158" r="124" fill="url(#shine)"/>
-            <circle id="lbl" cx="170" cy="158" r="44" fill="#ff5d73"/>
+            <circle id="lbl" cx="170" cy="158" r="44" fill="#ff5d73"/><image id="lblImg" x="120" y="108" width="100" height="100" clip-path="url(#lblClip)" preserveAspectRatio="xMidYMid slice" style="display:none"/>
             <circle cx="170" cy="158" r="44" fill="none" stroke="#00000022" stroke-width="3"/>
-            <text id="lblT" x="170" y="150" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="12" fill="#fff">Nhà của Jay</text>
-            <text id="lblS" x="170" y="176" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="8" fill="#ffffffcc">chọn đĩa trên kệ</text>
+            <g id="lblTx"><text id="lblT" x="170" y="150" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="12" fill="#fff">Nhà của Jay</text>
+            <text id="lblS" x="170" y="176" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="8" fill="#ffffffcc">chọn bài trên kệ</text></g>
             <circle cx="170" cy="158" r="4" fill="#d9d9de"/>
           </g>
           <circle cx="350" cy="62" r="26" fill="#d9d9de"/><circle cx="350" cy="62" r="18" fill="#b7b7c0"/><circle cx="350" cy="62" r="7" fill="#8a8a94"/>
@@ -535,7 +542,7 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
           <rect x="330" y="120" width="44" height="10" rx="5" fill="#00000030"/><rect id="knob" x="334" y="118" width="14" height="14" rx="4" fill="#e6e6ea"/>
         </svg>
         <div class="now">
-          <div class="nowt"><small id="dSrc">Chưa có đĩa</small><b id="dName">Chọn một đĩa trên kệ</b></div>
+          <div class="nowt"><small id="dSrc">Chưa có đĩa</small><b id="dName">Chọn một bài trên kệ</b></div>
           <div class="dctl">
             <button id="dPrev" aria-label="Đĩa trước"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
             <button id="dNext" aria-label="Đĩa sau"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
@@ -1434,22 +1441,39 @@ const SRCN={yt:'YouTube',am:'Apple Music',sp:'Spotify'},SRCC={yt:'#ff0033',am:'#
 const isList=t=>srcOf(t)==='am'?!/\/song\/|[?&]i=/.test(t.path):srcOf(t)==='sp'?t.kind!=='track'&&t.kind!=='episode':!t.vid;
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const keyOf=t=>t.vid||t.list||t.path||t.sid;
-function ytForm(){modal(`<h3>Thêm đĩa lên kệ</h3><div class="frm"><label>Dán link YouTube, Apple Music hoặc Spotify (mỗi dòng một link)<textarea id="ytU" rows="4" placeholder="https://youtu.be/…&#10;https://music.apple.com/vn/playlist/…&#10;https://open.spotify.com/playlist/…"></textarea></label><label>Tên ghi trên đĩa (để trống thì lấy tên playlist)<input type="text" id="ytN" placeholder="Ví dụ: Nhạc học khuya"></label><p class="meta" style="margin:0">Link bài lẻ, album hay playlist đều được.</p></div><div class="row"><button class="btn ghost" data-x>Thôi</button><button class="btn" data-ok>Thêm</button></div>`,b=>{
+function jsonp(url){return new Promise((res,rej)=>{const cb='jp'+uid();const s=document.createElement('script');const t=setTimeout(()=>{clean();rej('timeout')},12000);function clean(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=d=>{clean();res(d)};s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;s.onerror=()=>{clean();rej('err')};document.head.append(s)})}
+const bigArt=u=>(u||'').replace(/\/\d+x\d+bb\./,'/600x600bb.');
+function songFrom(r,group,order){const u=new URL(r.trackViewUrl);return{id:uid(),type:'yt',src:'am',song:1,tid:r.trackId,cid:r.collectionId,path:u.pathname+'?i='+r.trackId,name:r.trackName,artist:r.artistName,art:bigArt(r.artworkUrl100),dur:r.trackTimeMillis||0,group:group||r.collectionName||'',order,t:now()}}
+async function importAM(p,groupName){const cc=(p.path.match(/^\/([a-z]{2})\//)||[])[1]||'vn';const base=yts().length;
+  const song=(p.path.match(/[?&]i=(\d+)/)||p.path.match(/\/song\/[^/]*\/?(\d+)/)||[])[1];const alb=(p.path.match(/\/album\/(?:[^/]+\/)?(\d+)/)||[])[1];
+  if(song){const d=await jsonp(`https://itunes.apple.com/lookup?id=${song}&country=${cc}`);const r=(d.results||[]).find(x=>x.wrapperType==='track');if(!r)return 0;const o=songFrom(r,groupName||'Bài lẻ',base);save('tracks',o.id,o);return 1}
+  if(alb){const d=await jsonp(`https://itunes.apple.com/lookup?id=${alb}&entity=song&country=${cc}&limit=200`);const rs=(d.results||[]).filter(x=>x.wrapperType==='track');rs.forEach((r,i)=>{const o=songFrom(r,groupName||rs[0].collectionName,base+i);save('tracks',o.id,o)});return rs.length}
+  return -1}
+function ytForm(){modal(`<h3>Thêm nhạc lên kệ</h3><div class="frm"><label>Dán link Apple Music (bài, album hoặc playlist), YouTube hay Spotify — mỗi dòng một link<textarea id="ytU" rows="4" placeholder="https://music.apple.com/vn/album/…&#10;https://music.apple.com/vn/playlist/…"></textarea></label><label>Tên nhóm trên kệ (không bắt buộc)<input type="text" id="ytN" placeholder="Ví dụ: Nhạc học khuya"></label><p class="meta" style="margin:0">Link album hoặc bài lẻ Apple Music sẽ tự tách thành từng bài, kèm ảnh bìa.</p></div><div class="row"><button class="btn ghost" data-x>Thôi</button><button class="btn" data-ok>Thêm</button></div>`,b=>{
   b.querySelector('[data-x]').onclick=closeModal;
-  b.querySelector('[data-ok]').onclick=()=>{const lines=b.querySelector('#ytU').value.split(/\s+/).filter(Boolean);const nm=b.querySelector('#ytN').value.trim();let n=0,base=yts().length,first=null;
-    for(const u of lines){const p=parseYT(u);if(!p)continue;const id=uid();const o={id,type:'yt',...p,name:lines.length===1&&nm?nm:(p.src==='am'&&amName(p.path))||(isList(p)?'Playlist ':'Bài ')+SRCN[p.src]+' '+(base+n+1),order:base+n,t:now()};save('tracks',id,o);first=first||o;n++}
-    if(!n){toast('Không nhận ra link nào — dán link YouTube, Apple Music hoặc Spotify nhé');return}closeModal();toast(`Đã thêm ${n} đĩa lên kệ`);renderMusic();if(HOSTED&&first)lpPlay(first.id)}})}
+  b.querySelector('[data-ok]').onclick=async()=>{const lines=b.querySelector('#ytU').value.split(/\s+/).filter(Boolean);const nm=b.querySelector('#ytN').value.trim();if(!lines.length)return;
+    const btn=b.querySelector('[data-ok]');btn.disabled=true;btn.textContent='Đang lấy bài…';let n=0,lists=0,bad=0;
+    for(const u of lines){const p=parseYT(u);if(!p){bad++;continue}
+      if(p.src==='am'&&!/\/playlist\/|\/station\//.test(p.path)){try{const k=await importAM(p,nm);if(k>0){n+=k;continue}}catch(e){console.warn(e)}}
+      const id=uid();save('tracks',id,{id,type:'yt',...p,name:nm||(p.src==='am'&&amName(p.path))||(isList(p)?'Playlist ':'Bài ')+SRCN[p.src],group:nm||'Playlist',order:yts().length,t:now()});n++;if(isList(p))lists++}
+    closeModal();if(!n){toast('Không nhận ra link nào');return}
+    toast(`Đã thêm ${n} mục lên kệ`);if(lists&&HOSTED)setTimeout(()=>toast('Playlist nằm thành 1 đĩa; muốn tách từng bài thì dùng link album hoặc nhờ Claude tách giúp'),2600);renderMusic()}})}
 function amName(path){const m=(path||'').match(/\/(?:album|playlist|song|station)\/([^/]+)\//);if(!m)return null;let s=decodeURIComponent(m[1]).replace(/-/g,' ').trim();return s?s.charAt(0).toUpperCase()+s.slice(1):null}
 function renderYT(){
-  const l=yts(),el=$('shelf');if(!el)return;$('hostNote').hidden=HOSTED;
-  el.innerHTML=l.map((x,i)=>{const k=keyOf(x),h=hue(k),w=46+hue(k+'w')%16,ht=168+hue(k+'h')%30;return `<div class="slot"><a class="sp${LP.id===x.id?' on':''}" style="--h:${h};--w:${w}px;--ht:${ht}px" href="${esc(ytUrl(x))}" target="_blank" rel="noopener" data-lp="${esc(x.id)}" title="${esc(x.name)}" aria-label="Đĩa ${esc(x.name)}"><i class="ring"></i><span class="tag">${esc(x.name)}</span><i class="src" style="background:${SRCC[srcOf(x)]}"></i></a></div>`}).join('')+`<div class="slot"><button class="sp add" style="--w:52px;--ht:180px" data-ytadd aria-label="Thêm đĩa">+<span>Thêm đĩa</span></button></div>`;
+  const l=yts(),el=$('shelf');if(!el)return;$('hostNote').hidden=HOSTED;let g=null,h='';
+  l.forEach(x=>{const gr=x.group||'';if(gr!==g){g=gr;if(gr)h+=`<div class="slot"><div class="bookend"><span>${esc(gr)}</span></div></div>`}
+    const k=keyOf(x),hu=hue(k),w=x.art?54:46+hue(k+"w")%16,ht=(x.art?194:168)+hue(k+"h")%(x.art?16:26);
+    h+=`<div class="slot"><a class="sp${LP.id===x.id?' on':''}${x.art?' art':''}" style="--h:${hu};--w:${w}px;--ht:${ht}px" href="${esc(ytUrl(x))}" target="_blank" rel="noopener" data-lp="${esc(x.id)}" title="${esc(x.name)}${x.artist?' — '+esc(x.artist):''}" aria-label="${esc(x.name)}">${x.art?`<img src="${esc(x.art.replace('600x600','100x100'))}" alt="" loading="lazy">`:'<i class="ring"></i>'}<span class="tag">${esc(x.name)}</span><i class="src" style="background:${SRCC[srcOf(x)]}"></i></a></div>`});
+  el.innerHTML=h+`<div class="slot"><button class="sp add" style="--w:52px;--ht:180px" data-ytadd aria-label="Thêm nhạc">+<span>Thêm nhạc</span></button></div>`;
   deckSync();
 }
 function deckSync(){const x=mem.tracks[LP.id],d=$('deck');if(!d)return;
   d.classList.toggle('on',!!x);d.classList.toggle('spin',!!x&&LP.playing!==false);
-  $('dName').textContent=x?x.name:'Chọn một đĩa trên kệ';$('dSrc').textContent=x?SRCN[srcOf(x)]+(isList(x)?' · playlist':''):'Chưa có đĩa';
-  const h=x?hue(keyOf(x)):350;$('lbl').setAttribute('fill',`hsl(${h} 70% 60%)`);
-  const nm=x?x.name:'Nhà của Jay';$('lblT').textContent=nm.length>16?nm.slice(0,15)+'…':nm;$('lblS').textContent=x?SRCN[srcOf(x)]:'chọn đĩa trên kệ';
+  $('dName').textContent=x?x.name:'Chọn một bài trên kệ';$('dSrc').textContent=x?(x.artist?x.artist+' · ':'')+SRCN[srcOf(x)]+(isList(x)?' · playlist':''):'Chưa có đĩa';
+  const hu=x?hue(keyOf(x)):350;$('lbl').setAttribute('fill',`hsl(${hu} 70% 60%)`);
+  const art=x&&x.art;$('lblImg').setAttribute('href',art||'');$('lblImg').style.display=art?'':'none';$('lblTx').style.display=art?'none':'';
+  const bg=$('dBg');if(art){bg.src=art;bg.hidden=false}else bg.hidden=true;
+  const nm=x?x.name:'Nhà của Jay';$('lblT').textContent=nm.length>16?nm.slice(0,15)+'…':nm;$('lblS').textContent=x?SRCN[srcOf(x)]:'chọn bài trên kệ';
   if(x)$('dOpen').href=ytUrl(x);dock()}
 function dock(){const lp=$('lp'),ph=$('deckDock');if(!lp||!ph)return;
   if(route==='music'&&!lp.hidden&&HOSTED){const r=ph.getBoundingClientRect();lp.classList.add('docked');lp.classList.remove('min');lp.style.left=r.left+'px';lp.style.top=r.top+'px';lp.style.width=r.width+'px';lp.style.right='auto';lp.style.bottom='auto';ph.style.height=$('lpBox').offsetHeight+'px'}
