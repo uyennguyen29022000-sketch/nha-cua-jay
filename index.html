@@ -230,6 +230,13 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 .thsw{width:56px;height:36px;border-radius:10px;border:1px solid #0001}
 .thsw[data-th=warm]{background:repeating-linear-gradient(90deg,#ffe3cf 0 8px,#ffd2bb 8px 16px)}.thsw[data-th=mint]{background:linear-gradient(#dff5ea,#c6ecd9)}.thsw[data-th=sakura]{background:radial-gradient(circle,#ff9ab8 2px,transparent 3px) 0 0/10px 10px,#ffe6ef}.thsw[data-th=night]{background:radial-gradient(circle,#fff 1px,transparent 2px) 0 0/9px 9px,#2f2a55}
 .pacts button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.ptabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-top:6px}
+.ptab{display:flex;align-items:center;gap:6px;padding:4px 14px 4px 4px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:14px;flex:none}
+.ptab svg{width:40px;height:40px}.ptab.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.ptab.add b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:22px;color:var(--acc)}
+.pmini{position:absolute;width:min(120px,22%);z-index:2;background:none;padding:0;transform:translateX(-50%);transition:transform .2s}
+.pmini:hover{transform:translateX(-50%) translateY(-6px)}.pmini svg{width:100%;display:block;animation:bob 3s ease-in-out infinite}
+#outfits button svg{width:64px;height:64px}
 </style>
 <style>
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
@@ -810,6 +817,7 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 <section class="view" id="v-pet">
   <div class="wrap">
     <div class="pethead"><div><h1 id="petTitle">Bông</h1><div class="meta" id="petMood"></div></div><span class="coins"><i></i><span id="coinN">0</span> xu</span></div>
+    <div class="ptabs" id="ptabs"></div>
     <div class="room">
       <div class="stage" id="stage" data-th="warm">
         <div class="rm-wall"></div>
@@ -822,7 +830,7 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
         <img class="rm-plant" src="img/p/potted_plant.webp" alt="">
         <img class="rm-basket" src="img/p/basket.webp" alt="">
         <div class="rm-bowl"><i></i></div>
-        <div class="petw" id="petw" role="img" aria-label="Thú cưng"></div>
+        <div id="pminis"></div><div class="petw" id="petw" role="img" aria-label="Thú cưng"></div>
         <img class="pball" id="pball" src="img/p/tennis.webp" alt="Quả bóng" hidden>
         <div class="bubble" id="bubble">Chào cậu!</div>
         <div class="ptray" id="ptray" hidden></div>
@@ -842,7 +850,7 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
     </div>
     <div class="card game" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2 style="margin:0">Hết xu rồi?</h2><span class="meta">Vào khu giải trí chơi 11 trò để kiếm xu, hoặc đọc xong bài, học xong buổi nào cũng được thưởng.</span></div><a class="btn" href="#games">Đi chơi game</a></div>
     <div class="room" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-      <div class="card"><h2>Tủ đồ</h2><div class="shop" id="shop"></div></div>
+      <div class="card"><h2>Quần áo</h2><div class="shop" id="outfits"></div><h2 style="margin-top:16px">Phụ kiện</h2><div class="shop" id="shop"></div></div>
       <div class="card"><h2>Trang trí phòng</h2><div class="meta" style="margin-bottom:6px">Hình nền</div><div class="shop" id="rmThemes"></div><div class="meta" style="margin:12px 0 6px">Đồ bày trên kệ (tối đa 4)</div><div class="shop" id="rmDecor"></div></div>
       <div class="card"><h2>Tuỳ chỉnh</h2>
         <div style="display:grid;gap:14px">
@@ -1519,9 +1527,10 @@ function sidePet(){const el=$('sidePet');if(!el||typeof pet==='undefined')return
 const METERS=[{k:'hunger',l:'No bụng',c:'#ffb84d'},{k:'joy',l:'Vui vẻ',c:'#ff5d73'},{k:'clean',l:'Sạch sẽ',c:'#4fb6e8'},{k:'energy',l:'Năng lượng',c:'#2fb39e'}];
 const KINDS=[{k:'dog',l:'Cún'},{k:'cat',l:'Mèo'},{k:'bunny',l:'Thỏ'},{k:'bear',l:'Gấu'},{k:'hamster',l:'Hamster'}];
 const FURS=['#e8a15a','#f3c58f','#ffffff','#e8a86b','#f6c1cf','#c9b8ff','#a8d8c8','#9b7a6a','#5a5560'];
-const ITEMS=[{k:'bow',l:'Nơ hồng',p:15},{k:'crown',l:'Vương miện',p:40},{k:'beanie',l:'Mũ len',p:25},{k:'flower',l:'Hoa cài',p:12},{k:'glasses',l:'Kính tròn',p:20},{k:'scarf',l:'Khăn quàng',p:30}];
+const ITEMS=[{k:'bow',l:'Nơ hồng',p:15},{k:'crown',l:'Vương miện',p:40},{k:'beanie',l:'Mũ len',p:25},{k:'flower',l:'Hoa cài',p:12},{k:'glasses',l:'Kính tròn',p:20},{k:'scarf',l:'Khăn quàng',p:30},{k:'santa',l:'Mũ Noel',p:25}];
 let pet={kind:'dog',name:'Bông',fur:'#e8a15a',hunger:80,joy:80,clean:80,energy:80,coins:20,t:now(),sleep:false,owned:[],wear:null};
-function tickPet(){const h=(now()-(pet.t||now()))/36e5;if(h<=0)return;const c=v=>Math.max(0,Math.min(100,v));pet.hunger=c(pet.hunger-6*h);pet.clean=c(pet.clean-3*h);if(pet.sleep){pet.energy=c(pet.energy+15*h);pet.joy=c(pet.joy-1*h);if(pet.energy>=100)pet.sleep=false}else{pet.energy=c(pet.energy-3*h);pet.joy=c(pet.joy-4*h)}pet.t=now()}
+function tickPet(){tickP(pet)}
+function tickP(pet){const h=(now()-(pet.t||now()))/36e5;if(h<=0)return;const c=v=>Math.max(0,Math.min(100,v));pet.hunger=c(pet.hunger-6*h);pet.clean=c(pet.clean-3*h);if(pet.sleep){pet.energy=c(pet.energy+15*h);pet.joy=c(pet.joy-1*h);if(pet.energy>=100)pet.sleep=false}else{pet.energy=c(pet.energy-3*h);pet.joy=c(pet.joy-4*h)}pet.t=now()}
 function savePet(){pet.t=now();save('app','pet',{...pet})}
 function mood(){if(pet.sleep)return'sleep';const a=(pet.hunger+pet.joy+pet.clean+pet.energy)/4;const m=Math.min(pet.hunger,pet.joy,pet.clean,pet.energy);return m<20?'sad':a>65?'happy':'ok'}
 function shade(h,a){let n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(v+a)));return'#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
@@ -1537,10 +1546,31 @@ const BREEDS={
 const KIND_MAP={dog:'shiba',cat:'cat',bunny:'pom',bear:'golden',hamster:'pom'};
 function petBreed(p){if(!BREEDS[p.kind])p.kind=KIND_MAP[p.kind]||'shiba';const B=BREEDS[p.kind];const v=B.v[Math.min(B.v.length-1,p.vr|0)];return[B,v]}
 function scallop(cx,cy,rx,ry,n,a,rot=0){let d='';for(let i=0;i<=n;i++){const t=rot+i/n*Math.PI*2,x=cx+Math.cos(t)*rx,y=cy+Math.sin(t)*ry;if(!i){d+=`M${x.toFixed(1)} ${y.toFixed(1)}`;continue}const tm=rot+(i-.5)/n*Math.PI*2;d+=`Q${(cx+Math.cos(tm)*(rx+a)).toFixed(1)} ${(cy+Math.sin(tm)*(ry+a)).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`}return d+'Z'}
+const OUTFITS={
+ sweater:{l:'Áo len sọc',p:25,m:'#e2405a',a:'#fff5f0',t:'#fff5f0'},
+ hoodie:{l:'Hoodie hồng',p:35,m:'#ff9cb8',a:'#ffc2d3',t:'#ffffff',hood:1},
+ rain:{l:'Áo mưa vàng',p:30,m:'#ffcf3a',a:'#ffe27a',t:'#ffffff',hood:1,btn:'#3a7bd5'},
+ noel:{l:'Áo Noel',p:40,m:'#d42a2a',a:'#ef4a3a',t:'#ffffff',fur:1},
+ dress:{l:'Váy tutu',p:45,m:'#ffb3cf',a:'#ffd9e6',t:'#ffffff',skirt:1},
+ puffer:{l:'Áo phao',p:50,m:'#5aa8e8',a:'#8cc8f5',t:'#e8f4ff',quilt:1},
+ tee:{l:'Áo thun Jay',p:15,m:'#ffffff',a:'#f2f2f2',t:'#ff5d73',heart:1}};
+function outfitSvg(k,g){const o=OUTFITS[k];if(!o)return{};const u=g.u,id=u+'o';
+  const fill=k==='sweater'?`url(#${id}s)`:`url(#${id}g)`;
+  const defs=`<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.a}"/><stop offset="1" stop-color="${o.m}"/></linearGradient><pattern id="${id}s" width="10" height="12" patternUnits="userSpaceOnUse"><rect width="10" height="12" fill="${o.m}"/><rect y="6" width="10" height="6" fill="${o.a}"/></pattern>`;
+  const body=`<path d="${g.shape}" fill="${fill}" filter="url(#${u}r)"/>`+(o.quilt?`<path d="M60 150 Q100 158 140 150M56 166 Q100 174 144 166" stroke="#ffffff80" stroke-width="2" fill="none"/>`:'');
+  const sl=(x)=>`<rect x="${x}" y="${g.legY-2}" width="21" height="${Math.min(15,g.legH-6)}" rx="7" fill="${fill}"/><rect x="${x}" y="${g.legY+Math.min(15,g.legH-6)-6}" width="21" height="5" rx="2.5" fill="${o.fur?'#fff':o.t}"/>`;
+  const sleeves=sl(74)+sl(105);
+  const skirt=o.skirt?`<path d="${scallop(100,g.legY+8,54,13,16,4)}" fill="${o.m}" opacity=".95"/><path d="${scallop(100,g.legY+3,46,10,14,3)}" fill="${o.a}"/>`:'';
+  const hood=o.hood?`<path d="M28 116 C22 62 58 30 100 30 C142 30 178 62 172 116 C178 146 160 164 146 164 H54 C40 164 22 146 28 116Z" fill="${fill}" filter="url(#${u}r)"/>`:'';
+  let collar=o.fur?`<path d="${scallop(100,158,44,9,14,4)}" fill="#fff"/>`:`<path d="M58 152 Q100 172 142 152 Q144 160 140 164 Q100 182 60 164 Q56 160 58 152Z" fill="${o.t}" opacity=".95"/>`;
+  if(o.btn)collar+=`<circle cx="100" cy="171" r="3.2" fill="${o.btn}"/>`;
+  if(o.heart)collar+=`<path d="M100 176 C94 171 95 166 98.5 166.5 C99.5 166.7 100 168 100 168 C100 168 100.5 166.7 101.5 166.5 C105 166 106 171 100 176Z" fill="#ff5d73"/>`;
+  if(k==='noel')collar+=`<circle cx="100" cy="172" r="3.5" fill="#fff"/>`;
+  return{defs,body,sleeves,skirt,hood,collar}}
 function petSvg(p,md,act=''){
-  const[B,c]=petBreed(p),k=p.kind,u='pg'+(++PGID);
+  const[B,c]=petBreed(p),k=p.kind,u='pg'+(++PGID);const fluffy0=k==='pom',curly0=k==='poodle',corgi0=k==='corgi';const legY0=corgi0?170:160;const O=outfitSvg(p.outfit,{u,legY:legY0,legH:corgi0?18:26,shape:fluffy0?scallop(100,158,48,32,16,5):curly0?scallop(100,160,44,30,14,5):corgi0?'M46 184 C38 146 68 126 100 126 C132 126 162 146 154 184Z':'M58 184 C50 140 72 122 100 122 C128 122 150 140 142 184Z'});const OD=O.defs||'';
   const white=c.b==='#fdfbf8'||c.b==='#fbf7f2',ln=white?'#cbbfb2':shade(c.d,-25),lw=2.6,ink='#2a1810';
-  const S=`stroke="${ln}" stroke-width="${lw}" stroke-linejoin="round"`;
+  const S=`stroke="${ln}" stroke-opacity=".28" stroke-width="1.5" stroke-linejoin="round"`;
   const F=`url(#${u}f)`,L=`url(#${u}l)`,T=c.t?`url(#${u}t)`:F;
   const defs=`<defs><radialGradient id="${u}f" cx=".38" cy=".28" r=".95"><stop offset="0" stop-color="${shade(c.b,40)}"/><stop offset=".5" stop-color="${c.b}"/><stop offset="1" stop-color="${c.d}"/></radialGradient>
 <radialGradient id="${u}l" cx=".45" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="${c.l}"/><stop offset="1" stop-color="${shade(c.l,-22)}"/></radialGradient>
@@ -1548,7 +1578,7 @@ ${c.t?`<radialGradient id="${u}t" cx=".4" cy=".3" r=".9"><stop offset="0" stop-c
 <radialGradient id="${u}e" cx=".45" cy=".38" r=".7"><stop offset="0" stop-color="${B.blue?'#8fd4ff':'#6a3a22'}"/><stop offset=".55" stop-color="${B.blue?'#2f86d8':'#2a140a'}"/><stop offset="1" stop-color="${B.blue?'#123a6a':'#0c0503'}"/></radialGradient>
 <radialGradient id="${u}i" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#ffc8d4"/><stop offset="1" stop-color="#ef8ea6"/></radialGradient>
 <filter id="${u}s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-<filter id="${u}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>`;
+<filter id="${u}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="${u}r" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="1" k3="-1" result="e"/><feFlood flood-color="${shade(c.d,-10)}" flood-opacity=".55"/><feComposite in2="e" operator="in" result="s"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge></filter><filter id="${u}m" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.4"/></filter>${OD}</defs>`;
   const fluffy=k==='pom',curly=k==='poodle',cat=k==='cat',corgi=k==='corgi';
   // tail
   let tail='';
@@ -1607,16 +1637,17 @@ ${c.t?`<radialGradient id="${u}t" cx=".4" cy=".3" r=".9"><stop offset="0" stop-c
   const blush=`<ellipse cx="58" cy="124" rx="10" ry="6.5" fill="#ff8fa8" opacity=".45" filter="url(#${u}b)"/><ellipse cx="142" cy="124" rx="10" ry="6.5" fill="#ff8fa8" opacity=".45" filter="url(#${u}b)"/>`;
   const shine=`<ellipse cx="80" cy="66" rx="24" ry="10" fill="#fff" opacity=".22" filter="url(#${u}b)"/>`;
   const zz=md==='sleep'?`<text x="150" y="44" font-family="Baloo 2" font-size="22" font-weight="800" fill="#8a7bd8">z</text><text x="166" y="28" font-family="Baloo 2" font-size="15" font-weight="800" fill="#8a7bd8">z</text>`:'';
-  return `<svg viewBox="0 0 200 200" aria-hidden="true">${defs}<ellipse cx="100" cy="190" rx="62" ry="9" fill="#3a2010" opacity=".28" filter="url(#${u}s)"/>${tail}${body}${bib}${legs}${ears}<g class="hd">${head}${mark}${flopL}${flopR}${wearSvg(p.wear,'neck')}${blush}${shine}${eyes}${tear}${nose}${mouth}${whisk}${wearSvg(p.wear,'head')}</g>${zz}</svg>`;
+  return `<svg viewBox="0 0 200 200" aria-hidden="true">${defs}<ellipse cx="100" cy="190" rx="62" ry="9" fill="#3a2010" opacity=".28" filter="url(#${u}s)"/><g filter="url(#${u}r)">${tail}</g><g filter="url(#${u}r)">${body}</g><g filter="url(#${u}m)">${bib}</g>${O.body||''}<g filter="url(#${u}r)">${legs}</g>${O.sleeves||''}${O.skirt||''}<g transform="translate(13 2) scale(.87)">${O.hood||''}<g class="ear" filter="url(#${u}r)">${ears}</g><g class="hd"><g filter="url(#${u}r)">${head}</g><g filter="url(#${u}m)">${mark}</g><g filter="url(#${u}r)">${flopL}${flopR}</g>${O.collar||''}${wearSvg(p.wear,'neck')}${blush}${shine}${eyes}${tear}${nose}${mouth}${whisk}${wearSvg(p.wear,'head')}</g></g>${zz}</svg>`;
 }
 function wearSvg(w,slot){
   if(!w)return'';
-  if(slot==='neck'){if(w==='scarf')return `<path d="M52 150q48 20 96 0v12q-48 18-96 0z" fill="#ff5d73" stroke="#3a2733" stroke-width="2.5"/><rect x="120" y="156" width="14" height="28" rx="4" fill="#ff5d73" stroke="#3a2733" stroke-width="2.5"/>`;return''}
-  if(w==='bow')return `<g transform="translate(132 62)"><path d="M0 0l-18-10v20zM0 0l18-10v20z" fill="#ff5d73" stroke="#3a2733" stroke-width="2.5" stroke-linejoin="round"/><circle r="5" fill="#ff8fa1" stroke="#3a2733" stroke-width="2.5"/></g>`;
-  if(w==='crown')return `<path d="M70 62l6-26 14 16 10-22 10 22 14-16 6 26z" fill="#ffd54d" stroke="#3a2733" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="52" r="4" fill="#ff5d73"/>`;
-  if(w==='beanie')return `<path d="M46 86q4-50 54-50t54 50z" fill="#5cc7b8" stroke="#3a2733" stroke-width="2.5"/><rect x="42" y="78" width="116" height="14" rx="7" fill="#3fa596" stroke="#3a2733" stroke-width="2.5"/><circle cx="100" cy="34" r="10" fill="#fff" stroke="#3a2733" stroke-width="2.5"/>`;
-  if(w==='flower')return `<g transform="translate(60 66)">${[0,72,144,216,288].map(a=>`<ellipse rx="6" ry="10" transform="rotate(${a}) translate(0 -9)" fill="#ffd1dc" stroke="#3a2733" stroke-width="2"/>`).join('')}<circle r="5" fill="#ffd54d" stroke="#3a2733" stroke-width="2"/></g>`;
-  if(w==='glasses')return `<g fill="#ffffff40" stroke="#3a2733" stroke-width="3"><circle cx="82" cy="108" r="14"/><circle cx="118" cy="108" r="14"/><path d="M96 108h8"/></g>`;
+  if(slot==='neck'){if(w==='scarf')return `<path d="M52 150q48 20 96 0v12q-48 18-96 0z" fill="#ff5d73" stroke="#3a273355" stroke-width="1.6"/><rect x="120" y="156" width="14" height="28" rx="4" fill="#ff5d73" stroke="#3a273355" stroke-width="1.6"/>`;return''}
+  if(w==='bow')return `<g transform="translate(132 62)"><path d="M0 0l-18-10v20zM0 0l18-10v20z" fill="#ff5d73" stroke="#3a273355" stroke-width="1.6" stroke-linejoin="round"/><circle r="5" fill="#ff8fa1" stroke="#3a273355" stroke-width="1.6"/></g>`;
+  if(w==='crown')return `<path d="M70 62l6-26 14 16 10-22 10 22 14-16 6 26z" fill="#ffd54d" stroke="#3a273355" stroke-width="1.6" stroke-linejoin="round"/><circle cx="100" cy="52" r="4" fill="#ff5d73"/>`;
+  if(w==='beanie')return `<path d="M46 86q4-50 54-50t54 50z" fill="#5cc7b8" stroke="#3a273355" stroke-width="1.6"/><rect x="42" y="78" width="116" height="14" rx="7" fill="#3fa596" stroke="#3a273355" stroke-width="1.6"/><circle cx="100" cy="34" r="10" fill="#fff" stroke="#3a273355" stroke-width="1.6"/>`;
+  if(w==='flower')return `<g transform="translate(60 66)">${[0,72,144,216,288].map(a=>`<ellipse rx="6" ry="10" transform="rotate(${a}) translate(0 -9)" fill="#ffd1dc" stroke="#3a273355" stroke-width="1.4"/>`).join('')}<circle r="5" fill="#ffd54d" stroke="#3a273355" stroke-width="1.4"/></g>`;
+  if(w==='glasses')return `<g fill="#ffffff40" stroke="#3a2733aa" stroke-width="2.4"><circle cx="82" cy="108" r="14"/><circle cx="118" cy="108" r="14"/><path d="M96 108h8"/></g>`;
+  if(w==='santa')return `<path d="M48 80 Q62 26 116 26 Q150 28 166 60 L154 66 Q144 48 124 44 Q148 58 152 80Z" fill="#d42a2a"/><path d="M60 62 Q80 40 110 38" stroke="#fff" stroke-opacity=".25" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="42" y="72" width="116" height="16" rx="8" fill="#fff"/><circle cx="162" cy="64" r="10" fill="#fff"/>`;
   return'';
 }
 const SAY={happy:['Hôm nay vui quá!','Cậu đọc bài chăm ghê','Ôm cái nào~','Mình thương cậu nhất'],ok:['Chơi với mình xíu đi','Hơi đói đói rồi…','Cậu học tới đâu rồi?'],sad:['Mình đói lắm…','Lâu rồi cậu không ghé…','Tắm cho mình với'],sleep:['Zzz…','(đang ngủ ngon)']};
@@ -1643,7 +1674,8 @@ function renderPet(){
   $('meters').innerHTML=METERS.map(m=>`<div class="meter"><span>${m.l}</span><span class="t"><i style="width:${pet[m.k]|0}%;background:${m.c}"></i></span><span>${pet[m.k]|0}</span></div>`).join('');
   $('aSleep').innerHTML=pet.sleep?'Bật đèn<small>đánh thức bé dậy</small>':'Đi ngủ<small>tắt đèn</small>';
   ['aFeed','aPlay','aBath'].forEach(i=>{$(i).disabled=pet.sleep;$(i).classList.toggle('on',pMode===({aFeed:'feed',aPlay:'play',aBath:'bath'})[i])});
-  $('shop').innerHTML=ITEMS.map(it=>{const own=pet.owned.includes(it.k);return `<button data-it="${it.k}" class="${pet.wear===it.k?'on':''}"><svg viewBox="${({bow:'110 42 44 40',crown:'64 28 72 40',beanie:'38 22 124 74',flower:'44 50 32 32',glasses:'64 90 72 36',scarf:'48 144 104 44'})[it.k]}">${wearSvg(it.k,'head')||wearSvg(it.k,'neck')}</svg>${it.l}<small class="meta">${own?(pet.wear===it.k?'Đang đeo':'Đã có'):it.p+' xu'}</small></button>`}).join('');
+  $('shop').innerHTML=ITEMS.map(it=>{const own=pet.owned.includes(it.k);return `<button data-it="${it.k}" class="${pet.wear===it.k?'on':''}"><svg viewBox="${({bow:'110 42 44 40',crown:'64 28 72 40',santa:'38 20 134 72',beanie:'38 22 124 74',flower:'44 50 32 32',glasses:'64 90 72 36',scarf:'48 144 104 44'})[it.k]}">${wearSvg(it.k,'head')||wearSvg(it.k,'neck')}</svg>${it.l}<small class="meta">${own?(pet.wear===it.k?'Đang đeo':'Đã có'):it.p+' xu'}</small></button>`}).join('');
+  $('outfits').innerHTML=Object.entries(OUTFITS).map(([k,o])=>{const own=pet.owned.includes(k);return `<button data-of="${k}" class="${pet.outfit===k?'on':''}">${petSvg({...pet,outfit:k,wear:null},'happy')}${o.l}<small class="meta">${own?(pet.outfit===k?'Đang mặc':'Đã có'):o.p+' xu'}</small></button>`}).join('');renderTabs();
   $('rmThemes').innerHTML=THEMES.map(t=>{const own=!t.p||(pet.rooms||[]).includes(t.k);return `<button data-th="${t.k}" class="${(pet.room||'warm')===t.k?'on':''}"><span class="thsw" data-th="${t.k}"></span>${t.l}<small class="meta">${(pet.room||'warm')===t.k?'Đang dùng':own?'Đã có':t.p+' xu'}</small></button>`}).join('');
   $('rmDecor').innerHTML=DECOR.map(d=>{const own=(pet.decorOwn||[]).includes(d.k),on=(pet.decor||[]).includes(d.k);return `<button data-dc="${d.k}" class="${on?'on':''}">${PI(d.k)}${d.l}<small class="meta">${on?'Đang bày':own?'Cất trong tủ':d.p+' xu'}</small></button>`}).join('');
   $('kinds').innerHTML=Object.entries(BREEDS).map(([k,b])=>`<button class="brd${pet.kind===k?' on':''}" data-k="${k}">${petSvg({kind:k,vr:0},'happy')}${b.l}</button>`).join('');
@@ -1716,6 +1748,25 @@ function runTo(px,cb){const w=$('petw'),r=stRect(),cur=petBox().mx;const d=Math.
 function fetchBall(){tickPet();if(pet.energy<8){pBusy=false;say('Mệt quá rồi, nghỉ chút nha…');return}const r=stRect();const tx=Math.max(r.width*.15,Math.min(r.width*.85,ball.x));
   say(pet.name+' chạy đi nhặt nè!');runTo(tx,()=>{$('pball').hidden=true;$('petw').dataset.carry=1;blip(800,.08,'triangle');runTo(r.width*.5,()=>{delete $('petw').dataset.carry;ball.x=r.width*.5+70;ball.y=r.height*.9;placeBall();$('pball').hidden=pMode!=='play';
     tickPet();pet.joy=Math.min(100,pet.joy+8);pet.energy=Math.max(0,pet.energy-4);pet.hunger=Math.max(0,pet.hunger-2);savePet();pAct='';pBusy=false;$('petw').style.transition='';drawPet();floatUp();say(['Ném nữa đi!','Bắt được rồi nè!','Lần nữa lần nữa!'][Math.random()*3|0]);renderPet()})})}
+
+const PER=['id','kind','vr','name','hunger','joy','clean','energy','sleep','wear','outfit','t'];
+function petAll(){return[pet,...(pet.others||[])]}
+function petSwitch(i){if(pBusy)return;pMode&&setMode(pMode);const o=pet.others[i];tickP(o);tickPet();const cur={};PER.forEach(k=>cur[k]=pet[k]);PER.forEach(k=>pet[k]=o[k]);pet.others=[...pet.others];pet.others[i]=cur;savePet();renderPet();sidePet();const w=$('petw');w.classList.add('jump');setTimeout(()=>w.classList.remove('jump'),520);say('Tới lượt '+pet.name+' nè!')}
+function renderTabs(){(pet.others||[]).forEach(tickP);
+  $('ptabs').innerHTML=petAll().map((p,i)=>`<button class="ptab${i?'':' on'}" ${i?`data-sw="${i-1}"`:''} aria-label="${esc(p.name)}">${petSvg(p,i?'ok':'happy')}<span>${esc(p.name)}</span></button>`).join('')+(petAll().length<6?`<button class="ptab add" id="pAdopt"><b>+</b><span>Nhận nuôi</span></button>`:'');
+  const pos=[['16%','8%'],['86%','4%'],['72%','22%']];
+  $('pminis').innerHTML=(pet.others||[]).slice(0,3).map((p,i)=>`<button class="pmini" data-sw="${i}" style="left:${pos[i][0]};bottom:${pos[i][1]}" aria-label="Chuyển sang ${esc(p.name)}">${petSvg(p,p.sleep?'sleep':'ok')}</button>`).join('')}
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(b)petSwitch(+b.dataset.sw);if(e.target.closest('#pAdopt'))adopt()});
+$('pminis').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(b)petSwitch(+b.dataset.sw)});
+function adopt(){const cost=petAll().length<2?0:30;let pick='corgi';
+  modal(`<h3>Nhận nuôi thêm một bé</h3><p class="meta">${cost?`Phí nhận nuôi ${cost} xu`:'Bé thứ hai miễn phí'} · nuôi tối đa 6 bé</p><div class="kinds" id="adK">${Object.entries(BREEDS).map(([k,b])=>`<button class="brd${k===pick?' on':''}" data-k="${k}">${petSvg({kind:k,vr:0},'happy')}${b.l}</button>`).join('')}</div><div class="kinds" id="adC" style="margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:12px"><input type="text" id="adN" maxlength="20" placeholder="Tên bé"></div><div class="row"><button class="btn ghost" data-x>Huỷ</button><button class="btn" id="adOk">Đón bé về</button></div>`,box=>{let vr=0;
+    const col=()=>{box.querySelector('#adC').innerHTML=BREEDS[pick].v.map((v,i)=>`<button class="swatch${i===vr?' on':''}" data-c="${i}" style="background:linear-gradient(135deg,${v.b} 55%,${v.t||v.l} 56%)" title="${v.n}" aria-label="${v.n}"></button>`).join('')};col();
+    box.querySelector('#adK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;pick=b.dataset.k;vr=0;box.querySelectorAll('#adK button').forEach(x=>x.classList.toggle('on',x===b));col()};
+    box.querySelector('#adC').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;vr=+b.dataset.c;col()};
+    box.querySelector('[data-x]').onclick=closeModal;
+    box.querySelector('#adOk').onclick=()=>{tickPet();if(pet.coins<cost){toast(`Cần ${cost} xu`);return}const name=box.querySelector('#adN').value.trim()||['Mochi','Lu','Bơ','Mít','Sữa','Kem'][petAll().length%6];
+      pet.coins-=cost;pet.others=[...(pet.others||[]),{id:uid(),kind:pick,vr,name,hunger:80,joy:90,clean:90,energy:90,sleep:false,wear:null,outfit:null,t:now()}];savePet();closeModal();petSwitch(pet.others.length-1);toast('Chào mừng '+name+' về nhà!')}})}
+$('outfits').onclick=e=>{const b=e.target.closest('[data-of]');if(!b)return;const k=b.dataset.of,o=OUTFITS[k];tickPet();if(!pet.owned.includes(k)){if(pet.coins<o.p){toast(`Cần ${o.p} xu`);return}pet.coins-=o.p;pet.owned=[...pet.owned,k];pet.outfit=k;toast('Đã mua '+o.l)}else pet.outfit=pet.outfit===k?null:k;savePet();renderPet();sidePet()};
 /* ---- cửa hàng ---- */
 $('shop').onclick=e=>{const b=e.target.closest('[data-it]');if(!b)return;const it=ITEMS.find(i=>i.k===b.dataset.it);tickPet();if(!pet.owned.includes(it.k)){if(pet.coins<it.p){toast(`Cần ${it.p} xu`);return}pet.coins-=it.p;pet.owned=[...pet.owned,it.k];pet.wear=it.k;toast('Đã mua '+it.l)}else pet.wear=pet.wear===it.k?null:it.k;savePet();renderPet()};
 $('rmThemes').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;const t=THEMES.find(x=>x.k===b.dataset.th);tickPet();const own=!t.p||(pet.rooms||[]).includes(t.k);if(!own){if(pet.coins<t.p){toast(`Cần ${t.p} xu`);return}pet.coins-=t.p;pet.rooms=[...(pet.rooms||[]),t.k];toast('Đã mua hình nền '+t.l)}pet.room=t.k;savePet();renderPet()};
