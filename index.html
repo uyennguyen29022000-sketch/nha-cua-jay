@@ -21,6 +21,7 @@ button{cursor:pointer;border:0;background:none}
 .btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .btn.sm{min-height:36px;padding:0 14px;font-size:14px}
 input[type=text],input[type=search],textarea,select{font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -99,6 +100,7 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 .lpbox iframe{width:100%;height:100%;border:0;display:block}
 #lp.min .lpbox{height:1px;opacity:0;pointer-events:none}
 @media(max-width:600px){#lp{right:12px;bottom:76px}.lpbox.am.list,.lpbox.sp.list{height:300px}}
+.ghostd{text-align:left;padding:0;opacity:.85;border-style:dashed}.ghostd:hover{opacity:1}.ghostd .yb{padding-bottom:14px}
 .yt.playing{box-shadow:0 0 0 3px var(--acc)}
 .yt.playing .ytc>svg{animation:spin 4s linear infinite}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
@@ -1348,7 +1350,7 @@ function renderYT(){
   else{const ids=l.filter(x=>srcOf(x)==='yt'&&x.vid).map(x=>x.vid);$('ytAll').hidden=ids.length<2;if(ids.length>1)$('ytAll').href='https://www.youtube.com/watch_videos?video_ids='+ids.slice(0,50).join(',')}
   $('hostNote').hidden=HOSTED;
   el.innerHTML=l.length?l.map((x,i)=>{const h=hue(keyOf(x)),s=srcOf(x),on=HOSTED&&LP.id===x.id;return `<div class="yt${on?' playing':''}" style="--h:${h}"><a class="ytc" href="${esc(ytUrl(x))}" target="_blank" rel="noopener" data-lp="${esc(x.id)}" aria-label="Phát ${esc(x.name)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#1b1220"/><circle cx="60" cy="60" r="38" fill="none" stroke="#ffffff14" stroke-width="2"/><circle cx="60" cy="60" r="28" fill="none" stroke="#ffffff14" stroke-width="2"/><circle cx="60" cy="60" r="15" fill="hsl(${h} 80% 70%)"/><circle cx="60" cy="60" r="3" fill="#1b1220"/></svg><span class="yplay" style="background:${SRCC[s]}">${on?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'}</span><span class="yn">${i+1}</span></a><div class="yb"><button class="ynm" data-ren="${esc(x.id)}" title="Đổi tên">${esc(x.name)}</button><span class="meta"><i class="dot" style="background:${SRCC[s]}"></i>${SRCN[s]}${isList(x)?' · playlist':''}${on?' · đang phát':''}</span></div><div class="yact"><button data-yup="${i}" aria-label="Lên">↑</button><button data-ydn="${i}" aria-label="Xuống">↓</button><button data-yrm="${esc(x.id)}" aria-label="Xoá">✕</button></div></div>`}).join('')
-    :`<div class="empty">Chưa có link nào. Dán link mấy bài Jay hay nghe (YouTube, Apple Music, Spotify) vào là có playlist riêng.<button class="btn sm" data-ytadd>Thêm link nhạc</button></div>`;
+    :[0,1,2].map(i=>{const h=[340,20,200][i];return `<button class="yt ghostd" data-ytadd style="--h:${h}" aria-label="Thêm đĩa nhạc"><span class="ytc"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#1b1220"/><circle cx="60" cy="60" r="38" fill="none" stroke="#ffffff14" stroke-width="2"/><circle cx="60" cy="60" r="28" fill="none" stroke="#ffffff14" stroke-width="2"/><circle cx="60" cy="60" r="15" fill="hsl(${h} 80% 70%)"/><circle cx="60" cy="60" r="3" fill="#1b1220"/></svg><span class="yplay" style="background:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="yb"><b>Đĩa trống ${i+1}</b><span class="meta">Bấm để dán link YouTube, Apple Music, Spotify</span></span></button>`}).join('');
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-ytadd]')){ytForm();return}
   const a=e.target.closest('[data-lp]');if(a&&HOSTED){e.preventDefault();if(LP.id===a.dataset.lp&&!$('lp').hidden){lpToggleMin(false)}else lpPlay(a.dataset.lp)}});
