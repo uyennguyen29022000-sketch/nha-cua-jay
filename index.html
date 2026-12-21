@@ -237,6 +237,71 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 .pmini{position:absolute;width:min(120px,22%);z-index:2;background:none;padding:0;transform:translateX(-50%);transition:transform .2s}
 .pmini:hover{transform:translateX(-50%) translateY(-6px)}.pmini svg{width:100%;display:block;animation:bob 3s ease-in-out infinite}
 #outfits button svg{width:64px;height:64px}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.pbtns button{display:flex;align-items:center;gap:6px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:14px}
+.pbtns button img{width:30px;height:30px}.pbtns button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}.pbtns button:disabled{opacity:.45}
+.pyw{position:relative;width:100%;overflow-x:auto;overflow-y:hidden;border-radius:26px;touch-action:pan-x;-webkit-overflow-scrolling:touch;background:#2b1d16}
+.pyard{position:relative;width:1000px;height:540px;transform-origin:0 0;user-select:none;-webkit-user-select:none;--w1:#ffe3cf;--w2:#ffd2bb;--f1:#d9a273;--f2:#c48858;--rug:#ff8fa3}
+.pyard[data-th=mint]{--w1:#dff5ea;--w2:#c6ecd9;--f1:#c9a27a;--f2:#b38a62;--rug:#7bc9a4}
+.pyard[data-th=sakura]{--w1:#ffe6ef;--w2:#ffd1e1;--f1:#e2b08a;--f2:#cf9a72;--rug:#ffb3c9}
+.pyard[data-th=night]{--w1:#2f2a55;--w2:#262148;--f1:#5a4a6a;--f2:#4a3c5a;--rug:#8a7bd8}
+.pyard img{-webkit-user-drag:none;pointer-events:none}
+.py-wall{position:absolute;left:0;top:0;width:600px;height:300px;background:repeating-linear-gradient(90deg,var(--w1) 0 34px,var(--w2) 34px 68px)}
+.pyard[data-th=mint] .py-wall{background:radial-gradient(circle at 20px 20px,#ffffff90 3px,transparent 4px) 0 0/40px 40px,linear-gradient(var(--w1),var(--w2))}
+.pyard[data-th=sakura] .py-wall{background:radial-gradient(circle at 12px 12px,#ff9ab855 5px,transparent 6px) 0 0/48px 48px,radial-gradient(circle at 36px 36px,#fff 3px,transparent 4px) 0 0/48px 48px,var(--w1)}
+.pyard[data-th=night] .py-wall{background:radial-gradient(circle at 10px 14px,#fff9 1.2px,transparent 2px) 0 0/56px 44px,radial-gradient(circle at 34px 30px,#ffd54d 1.5px,transparent 2.5px) 0 0/70px 60px,linear-gradient(var(--w1),var(--w2))}
+.py-wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:#fff}
+.py-floor{position:absolute;left:0;top:300px;width:600px;height:240px;background:repeating-linear-gradient(90deg,var(--f1) 0 118px,var(--f2) 118px 120px),var(--f1);box-shadow:inset 0 14px 20px #0002}
+.py-win{position:absolute;left:40px;top:50px;width:150px;height:120px;border-radius:14px;border:8px solid #fff;overflow:hidden;box-shadow:0 6px 0 #0000001a}
+.py-win::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff}
+.py-win i{position:absolute;left:-8px;right:-8px;top:-8px;height:24px;background:repeating-linear-gradient(90deg,#ff8fa3 0 14px,#ffb3c1 14px 28px);border-radius:0 0 10px 10px}
+.py-frame{position:absolute;left:250px;top:44px;width:76px;transform:rotate(3deg)}.py-frame img{width:100%}
+.py-shelf{position:absolute;left:370px;top:160px;width:200px;height:10px;border-radius:4px;background:linear-gradient(#b67a4c,#8a5233);box-shadow:0 6px 8px #0002}
+.py-rug{position:absolute;left:150px;top:400px;width:300px;height:90px;border-radius:50%;background:radial-gradient(var(--rug) 50%,#fff 51% 56%,var(--rug) 57%);opacity:.85}
+.py-door{position:absolute;left:590px;top:0;width:22px;height:540px;background:linear-gradient(90deg,#fff,#efe6dc);box-shadow:0 0 12px #0002;z-index:1}
+.py-sky{position:absolute;left:600px;top:0;width:400px;height:260px;background:linear-gradient(#8fd0ff,#d6f1ff)}
+.py-sky.eve{background:linear-gradient(#ff9a6b,#ffd59a)}.py-sky.nite{background:radial-gradient(circle at 30% 40%,#fff 1px,transparent 2px) 0 0/60px 50px,linear-gradient(#1a1a40,#3a2f6a)}
+.py-sky .sun{position:absolute;left:80px;top:40px;width:56px;height:56px;border-radius:50%;background:radial-gradient(#fff6c0,#ffd54d);box-shadow:0 0 40px #ffe58a}
+.py-sky.nite .sun{background:radial-gradient(circle at 35% 35%,#fffbe0,#e8e0c0);box-shadow:0 0 30px #fff6}
+.py-tree{position:absolute;left:880px;top:60px;width:120px;height:240px}
+.py-tree i{position:absolute;left:52px;top:110px;width:22px;height:130px;border-radius:8px;background:linear-gradient(90deg,#8a5a3a,#6a4228)}
+.py-tree b{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fe07a,#4aa83a)}
+.py-tree b:nth-of-type(1){left:10px;top:40px;width:100px;height:90px}.py-tree b:nth-of-type(2){left:-20px;top:70px;width:80px;height:70px}.py-tree b:nth-of-type(3){left:60px;top:10px;width:80px;height:80px}
+.py-fence{position:absolute;left:612px;top:236px;width:388px;height:70px;background:linear-gradient(transparent 22px,#fff 22px 30px,transparent 30px 48px,#fff 48px 56px,transparent 56px),repeating-linear-gradient(90deg,#fff 0 16px,transparent 16px 30px)}
+.py-grass{position:absolute;left:600px;top:300px;width:400px;height:240px;background:repeating-linear-gradient(90deg,#8fd46a 0 50px,#84ca60 50px 100px);box-shadow:inset 0 14px 20px #0002}
+.py-slide{position:absolute;left:640px;top:200px;width:190px;height:240px}
+.py-tunnel{position:absolute;left:820px;top:440px;width:160px;height:80px}
+.py-plant{position:absolute;left:520px;top:210px;width:84px}
+.py-basket{position:absolute;left:470px;top:430px;width:76px}
+.py-bowl{position:absolute;left:330px;top:500px;width:60px;height:24px;border-radius:0 0 30px 30px;background:linear-gradient(#ff6b6b,#d8443c);box-shadow:0 4px 6px #0003}
+.py-bowl.w{left:398px;background:linear-gradient(#6bb8ff,#3c82d8)}
+.py-bowl i{position:absolute;left:4px;right:4px;top:-6px;height:12px;border-radius:50%;background:#7a4a2a}.py-bowl.w i{background:#bfe6ff}
+.pbed{position:absolute;width:92px;height:46px;transform:translate(-50%,-50%);border-radius:50%;box-shadow:inset 0 -8px 0 #0002,0 6px 8px #0002}
+.pbed i{position:absolute;inset:9px 14px 8px;border-radius:50%;background:#fff9;box-shadow:inset 0 3px 6px #0002}
+.pbed span{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:12px;font-weight:800;color:#5a3a2a;white-space:nowrap;margin-top:2px}
+.pyard[data-th=night] .pbed span{color:#fff}
+.ppet{position:absolute;left:0;top:0;width:150px;touch-action:none;cursor:grab;transform-origin:50% 100%}
+.ppet svg{width:100%;display:block;transform-origin:50% 100%}
+.ppet.idle svg{animation:bob 2.4s ease-in-out infinite}.ppet.walk svg{animation:runb .4s ease-in-out infinite}.ppet.run svg{animation:runb .22s ease-in-out infinite}
+.ppet.sleep svg{animation:breathe 4s ease-in-out infinite}.ppet.jump svg{animation:jump .5s ease-out}.ppet.shake svg{animation:shk .12s linear 6}
+.ppet.flip svg{transform:scaleX(-1)}.ppet.hide{opacity:0;transition:opacity .2s}
+.ppet .tag{position:absolute;left:50%;top:-6px;transform:translateX(-50%);background:#fff;border-radius:999px;padding:2px 10px;font-size:15px;font-weight:800;color:#a8321e;box-shadow:0 2px 6px #0003;white-space:nowrap;display:none}
+.ppet.sel .tag{display:block}.ppet.sel::after{content:"";position:absolute;left:18%;right:18%;bottom:-4px;height:14px;border-radius:50%;border:3px solid #ff5d73;z-index:-1}
+.ppet .carry{position:absolute;left:50%;top:60%;width:26%;transform:translateX(-50%)}
+.pbub{position:absolute;z-index:900;transform:translate(-50%,-100%);background:#fff;color:#3b2a24;padding:8px 14px;border-radius:16px;font-size:16px;font-weight:600;box-shadow:0 4px 14px #0003;white-space:nowrap;pointer-events:none}
+.pbub::after{content:"";position:absolute;left:50%;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0;transform:translateX(-50%)}
+.pyard .pball{position:absolute;width:44px;height:44px;z-index:950;touch-action:none;pointer-events:auto!important;cursor:grab}
+.pyard .pdark{position:absolute;inset:0;z-index:960;background:#0c0a26b0;opacity:0;pointer-events:none;transition:opacity .8s}.pyard.dark .pdark{opacity:1}
+.pyard .ptool{position:absolute;width:70px;height:70px;z-index:980;pointer-events:none;transform:translate(-30%,-30%) rotate(-15deg)}
+.pyard .foam,.pyard .drop,.pyard .crumb,.pyard .pheart,.pyard .pdrag{z-index:970}
+.pyard.mode-bath{cursor:none}
+.pyw .ptray{position:absolute;top:10px;left:50%;transform:translateX(-50%);bottom:auto;z-index:20;position:sticky;display:inline-flex;margin:10px 0 0 50%;}
+.pyw>.ptray{position:absolute;left:10px;right:10px;top:10px;transform:none;margin:0;justify-content:center;flex-wrap:wrap}
+.pyw>.ptray[hidden]{display:none}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+.pcard{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-align:left}
+.pcard.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}.pcard svg{width:64px;height:64px}
+.pcard b{font-size:15px}.pcard .mm{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}.pcard .mm i{display:block;height:6px;border-radius:4px;background:#eee;overflow:hidden}.pcard .mm i u{display:block;height:100%}
 </style>
 <style>
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
@@ -816,38 +881,43 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 </style>
 <section class="view" id="v-pet">
   <div class="wrap">
-    <div class="pethead"><div><h1 id="petTitle">Bông</h1><div class="meta" id="petMood"></div></div><span class="coins"><i></i><span id="coinN">0</span> xu</span></div>
-    <div class="ptabs" id="ptabs"></div>
-    <div class="room">
-      <div class="stage" id="stage" data-th="warm">
-        <div class="rm-wall"></div>
-        <div class="rm-win"><div class="rm-sky" id="rmSky"></div><i></i></div>
-        <div class="rm-frame"><img src="img/p/framed_picture.webp" alt=""></div>
-        <div class="rm-shelf"><div class="rm-items" id="rmShelf"></div></div>
-        <div class="rm-floor"></div>
-        <div class="rm-rug"></div>
-        <div class="rm-bed"><i></i></div>
-        <img class="rm-plant" src="img/p/potted_plant.webp" alt="">
-        <img class="rm-basket" src="img/p/basket.webp" alt="">
-        <div class="rm-bowl"><i></i></div>
-        <div id="pminis"></div><div class="petw" id="petw" role="img" aria-label="Thú cưng"></div>
+    <div class="pethead"><div><h1>Nhà của các bé</h1><div class="meta" id="petMood"></div></div><span class="coins"><i></i><span id="coinN">0</span> xu</span></div>
+    <div class="pbtns">
+      <button id="aFeed"><img src="img/p/bone.webp" alt="">Cho ăn</button>
+      <button id="aBath"><img src="img/p/sponge.webp" alt="">Tắm</button>
+      <button id="aPlay"><img src="img/p/tennis.webp" alt="">Ném bóng</button>
+      <button id="aSleep"><img src="img/p/zzz.webp" alt=""><span>Ngủ cả nhà</span></button>
+      <button id="pAdopt"><img src="img/p/red_heart.webp" alt="">Nhận nuôi</button>
+    </div>
+    <div class="pyw" id="pyw">
+      <div class="ptray" id="ptray" hidden></div>
+      <div class="pyard" id="stage" data-th="warm">
+        <div class="py-wall"></div>
+        <div class="py-win"><div class="rm-sky" id="rmSky"></div><i></i></div>
+        <div class="py-frame"><img src="img/p/framed_picture.webp" alt=""></div>
+        <div class="py-shelf"><div class="rm-items" id="rmShelf"></div></div>
+        <div class="py-floor"></div>
+        <div class="py-rug"></div>
+        <div class="py-door"></div>
+        <div class="py-sky" id="ySky"><i class="sun"></i></div>
+        <div class="py-tree"><i></i><b></b><b></b><b></b></div>
+        <div class="py-fence"></div>
+        <div class="py-grass"></div>
+        <svg class="py-slide" viewBox="0 0 190 240"><defs><linearGradient id="slG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fa3"/><stop offset="1" stop-color="#e2405a"/></linearGradient></defs><g stroke="#5a8fd8" stroke-width="7" stroke-linecap="round"><path d="M22 236 V40M58 236 V40"/></g><g stroke="#8cc0ff" stroke-width="5"><path d="M22 70h36M22 110h36M22 150h36M22 190h36"/></g><rect x="14" y="30" width="60" height="14" rx="6" fill="#ffd54d"/><path d="M66 36 C110 40 120 150 186 214 L186 236 L168 236 C110 180 96 70 60 52Z" fill="url(#slG)"/><path d="M70 44 C108 52 120 150 180 210" stroke="#fff8" stroke-width="4" fill="none"/></svg>
+        <svg class="py-tunnel" viewBox="0 0 160 80"><path d="M6 78 A74 70 0 0 1 154 78Z" fill="#ffd54d"/><path d="M6 78 A74 70 0 0 1 154 78" fill="none" stroke="#ff8a3d" stroke-width="10" stroke-dasharray="18 14"/><ellipse cx="22" cy="60" rx="14" ry="20" fill="#3a2a2a"/></svg>
+        <img class="py-plant" src="img/p/potted_plant.webp" alt="">
+        <img class="py-basket" src="img/p/basket.webp" alt="">
+        <div class="py-bowl"><i></i></div><div class="py-bowl w"><i></i></div>
+        <div id="pbeds"></div>
+        <div id="ppets"></div>
         <img class="pball" id="pball" src="img/p/tennis.webp" alt="Quả bóng" hidden>
-        <div class="bubble" id="bubble">Chào cậu!</div>
-        <div class="ptray" id="ptray" hidden></div>
+        <div class="pbub" id="bubble" hidden></div>
         <div class="pdark" id="pdark"></div>
         <img class="ptool" id="ptool" alt="" hidden>
       </div>
-      <div class="pp">
-        <div class="card"><div class="meters" id="meters"></div></div>
-        <div class="pacts">
-          <button id="aFeed">Cho ăn<small>kéo đồ ăn vào miệng</small></button>
-          <button id="aPlay">Ném bóng<small>vuốt bóng, cún chạy nhặt</small></button>
-          <button id="aBath">Tắm<small>kỳ xà phòng rồi xả nước</small></button>
-          <button id="aSleep">Đi ngủ<small>tắt đèn</small></button>
-        </div>
-        <p class="meta" style="margin:8px 2px 0">Mẹo: giữ chuột hoặc ngón tay rồi vuốt lên người bé để cưng nựng.</p>
-      </div>
     </div>
+    <p class="meta" style="margin:8px 2px 0">Các bé tự đi chơi cầu trượt, chui đường hầm, buồn ngủ thì về nệm. Chạm một bé để chọn, giữ rồi vuốt để cưng nựng.</p>
+    <div class="plist" id="plist"></div>
     <div class="card game" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2 style="margin:0">Hết xu rồi?</h2><span class="meta">Vào khu giải trí chơi 11 trò để kiếm xu, hoặc đọc xong bài, học xong buổi nào cũng được thưởng.</span></div><a class="btn" href="#games">Đi chơi game</a></div>
     <div class="room" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
       <div class="card"><h2>Quần áo</h2><div class="shop" id="outfits"></div><h2 style="margin-top:16px">Phụ kiện</h2><div class="shop" id="shop"></div></div>
@@ -1655,126 +1725,169 @@ function sayTip(){const md=mood();if(pet.hunger<30)return'Đói quá, cho mình 
 const FOODS=[{k:'bone',l:'Xương gặm',p:3,h:20},{k:'cookie',l:'Bánh quy',p:4,h:22},{k:'watermelon',l:'Dưa hấu',p:5,h:25},{k:'fish',l:'Cá hồi',p:7,h:35},{k:'canned_food',l:'Pate',p:9,h:50}];
 const THEMES=[{k:'warm',l:'Phòng ấm',p:0},{k:'mint',l:'Vườn bạc hà',p:30},{k:'sakura',l:'Hoa anh đào',p:45},{k:'night',l:'Đêm sao',p:60}];
 const DECOR=[{k:'teddy_bear',l:'Gấu bông',p:20},{k:'sunflower',l:'Hướng dương',p:12},{k:'cactus',l:'Xương rồng',p:10},{k:'candle',l:'Nến thơm',p:15},{k:'tulip',l:'Tulip',p:12},{k:'yarn',l:'Cuộn len',p:8}];
-let pMode='',pAct='',pBusy=false;
+const BEDC=['#7fc4d8','#ffb3c9','#b9a3f0','#ffd27a','#8fd4a8','#ff9a7a'];
+const PER=['id','kind','vr','name','hunger','joy','clean','energy','sleep','wear','outfit','t'];
+let pMode='',pBusy=false;const RT={};
 const PI=k=>`<img src="img/p/${k}.webp" alt="">`;
-function drawPet(){const md=mood(),w=$('petw');w.innerHTML=petSvg(pet,md,pAct)+(w.dataset.carry?`<img class="carry" src="img/p/tennis.webp" alt="">`:'');w.classList.toggle('sleep',!!pet.sleep);w.setAttribute('aria-label',pet.name)}
-function stRect(){return $('stage').getBoundingClientRect()}
-function stPos(e){const r=stRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-function fx(cls,x,y,html='',life=1000,style=''){const d=document.createElement(cls==='pheart'?'img':'div');d.className=cls;if(cls==='pheart')d.src='img/p/red_heart.webp';else d.innerHTML=html;d.style.cssText=`left:${x}px;top:${y}px;${style}`;$('stage').append(d);setTimeout(()=>d.remove(),life);return d}
-function petBox(){const s=stRect(),r=$('petw').getBoundingClientRect();return{x:r.left-s.left,y:r.top-s.top,w:r.width,h:r.height,mx:r.left-s.left+r.width/2,my:r.top-s.top+r.height*.68}}
+function petAll(){if(!pet.id)pet.id=uid();return[pet,...(pet.others||[])]}
+function moodOf(p){if(p.sleep)return'sleep';const a=(p.hunger+p.joy+p.clean+p.energy)/4,m=Math.min(p.hunger,p.joy,p.clean,p.energy);return m<20?'sad':a>65?'happy':'ok'}
+const YS=()=>$('stage');
+function ysScale(){return YS().getBoundingClientRect().width/1000}
+function yPos(e){const r=YS().getBoundingClientRect(),s=r.width/1000;return{x:(e.clientX-r.left)/s,y:(e.clientY-r.top)/s}}
+function pk(y){return .62+.42*Math.max(0,Math.min(1,(y-330)/200))}
+function bedPos(i){return{x:70+i*88,y:350}}
+function fx(cls,x,y,html='',life=1000,style=''){const d=document.createElement(cls==='pheart'?'img':'div');d.className=cls;if(cls==='pheart')d.src='img/p/red_heart.webp';else d.innerHTML=html;d.style.cssText=`left:${x}px;top:${y}px;${style}`;YS().append(d);setTimeout(()=>d.remove(),life);return d}
+function rt(p,i){let r=RT[p.id];if(!r){const b=bedPos(i);r=RT[p.id]={x:p.sleep?b.x:120+Math.random()*700,y:p.sleep?b.y+12:380+Math.random()*120,tx:null,ty:null,st:p.sleep?'sleep':'idle',next:now()+Math.random()*2000,act:'',key:''};}return r}
+function pBox(p){const r=RT[p.id],w=150*pk(r.y);return{x:r.x-w/2,y:r.y-w,w,h:w,mx:r.x,my:r.y-w*.34}}
+function petAt(x,y,pad=0){let best=null,bd=1e9;petAll().forEach(p=>{const b=pBox(p);if(x>b.x-pad&&x<b.x+b.w+pad&&y>b.y+b.h*.1-pad&&y<b.y+b.h+pad){const d=Math.hypot(x-b.mx,y-(b.y+b.h/2));if(d<bd){bd=d;best=p}}});return best}
+function drawPets(){const box=$('ppets'),all=petAll();
+  [...box.children].forEach(el=>{if(!all.some(p=>p.id===el.dataset.id))el.remove()});
+  all.forEach((p,i)=>{const r=rt(p,i);let el=box.querySelector(`[data-id="${p.id}"]`);if(!el){el=document.createElement('div');el.className='ppet';el.dataset.id=p.id;box.append(el)}
+    const md=moodOf(p),key=[p.kind,p.vr,p.outfit,p.wear,md,r.act,p.name,!!r.carry].join('|');
+    if(r.key!==key){r.key=key;el.innerHTML=petSvg(p,md,r.act)+`<span class="tag">${esc(p.name)}</span>`+(r.carry?'<img class="carry" src="img/p/tennis.webp" alt="">':'');el.setAttribute('aria-label',p.name)}
+    el.classList.toggle('sel',i===0)});
+  $('pbeds').innerHTML=all.map((p,i)=>{const b=bedPos(i);return `<div class="pbed" style="left:${b.x}px;top:${b.y}px;background:${BEDC[i%6]}"><i></i><span>${esc(p.name)}</span></div>`}).join('')}
+function placePets(){petAll().forEach((p,i)=>{const r=rt(p,i),el=$('ppets').querySelector(`[data-id="${p.id}"]`);if(!el)return;const k=pk(r.y);
+  el.style.transform=`translate(${r.x-75}px,${r.y-150}px) scale(${k})`;el.style.zIndex=Math.round(r.y);
+  const cls=r.st==='sleep'?'sleep':['walk','goBed','goSlide','goTun'].includes(r.st)?'walk':['fetch','carry','slide','climb'].includes(r.st)?'run':'idle';
+  ['idle','walk','run','sleep'].forEach(c=>el.classList.toggle(c,c===cls));el.classList.toggle('flip',!!r.flip);el.classList.toggle('hide',!!r.hide)});
+  const b=$('bubble');if(!b.hidden&&b.pid){const p=petAll().find(x=>x.id===b.pid);if(p){const bx=pBox(p);b.style.left=bx.mx+'px';b.style.top=bx.y+bx.h*.12+'px'}}}
+function say(m,p=pet){const b=$('bubble');b.textContent=m;b.hidden=false;b.pid=p.id;placePets();clearTimeout(say.t);say.t=setTimeout(()=>{b.hidden=true},3200)}
+function goTo(r,x,y,st,spd){r.tx=x;r.ty=y;r.st=st;r.spd=spd}
+function brain(p,i,r){const t=now();
+  if(p.sleep){if(r.st!=='sleep'&&r.st!=='goBed'){const b=bedPos(i);goTo(r,b.x,b.y+12,'goBed',150)}return}
+  if(r.st==='sleep'){r.st='idle';r.next=t+800}
+  if(pMode==='bath'||r.st==='held'||r.st==='fetch'||r.st==='carry')return;
+  if(r.st!=='idle'||t<r.next)return;
+  if(p.energy<12){p.sleep=true;say('Buồn ngủ quá…',p);return}
+  const q=Math.random();
+  if(q<.42){const yard=Math.random()<.45;goTo(r,yard?640+Math.random()*320:60+Math.random()*500,yard?400+Math.random()*110:390+Math.random()*120,'walk',90+Math.random()*40)}
+  else if(q<.6&&p.energy>25)goTo(r,668,440,'goSlide',120);
+  else if(q<.72&&p.energy>25)goTo(r,840,505,'goTun',120);
+  else if(q<.8&&p.hunger<60)goTo(r,360+Math.random()*60,505,'walk',110);
+  else r.next=t+2000+Math.random()*3500}
+let lastF=0;
+function yardLoop(ts){if(route!=='pet'){lastF=0;requestAnimationFrame(yardLoop);return}const dt=Math.min(.05,(ts-(lastF||ts))/1000);lastF=ts;
+  petAll().forEach((p,i)=>{const r=rt(p,i);brain(p,i,r);
+    if(r.tx!=null){const dx=r.tx-r.x,dy=r.ty-r.y,d=Math.hypot(dx,dy),sp=r.spd*dt;if(Math.abs(dx)>2)r.flip=dx<0;
+      if(d<=sp){r.x=r.tx;r.y=r.ty;r.tx=null;arrive(p,i,r)}else{r.x+=dx/d*sp;r.y+=dy/d*sp}}});
+  placePets();requestAnimationFrame(yardLoop)}
+function arrive(p,i,r){const t=now();
+  if(r.st==='goBed'){r.st='sleep';return}
+  if(r.st==='goSlide'){r.st='climb';goTo(r,672,262,'climb',70);return}
+  if(r.st==='climb'){r.st='slide';r.path=[[720,290],[760,360],[800,420],[830,450]];r.flip=false;nextPath(r);return}
+  if(r.st==='slide'){if(r.path&&r.path.length){nextPath(r);return}r.st='idle';r.next=t+1200;p.joy=Math.min(100,p.joy+3);p.energy=Math.max(0,p.energy-2);if(Math.random()<.5)say(['Yeeee!','Vui quá đi!','Trượt nữa!'][Math.random()*3|0],p);return}
+  if(r.st==='goTun'){r.hide=true;setTimeout(()=>{r.x=965;r.y=505;r.hide=false;r.st='idle';r.next=now()+1500;p.joy=Math.min(100,p.joy+2)},900);r.st='tun';return}
+  if(r.st==='fetch'){grabBall(p,r);return}
+  if(r.st==='carry'){dropBall(p,r);return}
+  if(r.st==='walk'){r.st='idle';r.next=t+1500+Math.random()*3000}}
+function nextPath(r){const[x,y]=r.path.shift();goTo(r,x,y,'slide',260)}
 function renderPet(){
-  tickPet();const md=mood();
-  $('petTitle').textContent=pet.name;
-  $('petMood').textContent=({happy:'Đang rất vui',ok:'Bình thường',sad:'Cần được chăm sóc',sleep:'Đang ngủ'}[md])+' · '+BREEDS[petBreed(pet)&&pet.kind].l;
-  if(!pBusy)drawPet();
-  const st=$('stage');st.dataset.th=pet.room||'warm';st.classList.toggle('dark',!!pet.sleep);
-  const h=new Date().getHours();$('rmSky').className='rm-sky'+(h>=18&&h<20||h>=5&&h<7?' eve':h>=20||h<5?' nite':'');
+  petAll().forEach(tickP);const sel=pet;
+  const n=petAll().length,asleep=petAll().every(p=>p.sleep);
+  $('petMood').textContent=`${n} bé · đang chọn ${sel.name} (${BREEDS[petBreed(sel)&&sel.kind].l})`;
+  YS().dataset.th=pet.room||'warm';YS().classList.toggle('dark',asleep);
+  const h=new Date().getHours(),sky=h>=18&&h<20||h>=5&&h<7?' eve':h>=20||h<5?' nite':'';$('rmSky').className='rm-sky'+sky;$('ySky').className='py-sky'+sky;
   $('rmShelf').innerHTML=(pet.decor||[]).map(PI).join('');
   $('coinN').textContent=pet.coins|0;$('coinN2').textContent=pet.coins|0;
-  $('meters').innerHTML=METERS.map(m=>`<div class="meter"><span>${m.l}</span><span class="t"><i style="width:${pet[m.k]|0}%;background:${m.c}"></i></span><span>${pet[m.k]|0}</span></div>`).join('');
-  $('aSleep').innerHTML=pet.sleep?'Bật đèn<small>đánh thức bé dậy</small>':'Đi ngủ<small>tắt đèn</small>';
-  ['aFeed','aPlay','aBath'].forEach(i=>{$(i).disabled=pet.sleep;$(i).classList.toggle('on',pMode===({aFeed:'feed',aPlay:'play',aBath:'bath'})[i])});
+  $('aSleep').querySelector('span').textContent=asleep?'Bật đèn':'Ngủ cả nhà';
+  ['aFeed','aPlay','aBath'].forEach(i=>$(i).classList.toggle('on',pMode===({aFeed:'feed',aPlay:'play',aBath:'bath'})[i]));
+  $('pAdopt').hidden=n>=6;
+  drawPets();placePets();
+  $('plist').innerHTML=petAll().map((p,i)=>`<button class="pcard${i?'':' on'}" data-sel="${i}"><span>${petSvg(p,moodOf(p))}</span><span><b>${esc(p.name)}</b> <span class="meta">${BREEDS[p.kind].l}${p.sleep?' · đang ngủ':''}</span><span class="mm">${METERS.map(m=>`<i title="${m.l} ${p[m.k]|0}"><u style="width:${p[m.k]|0}%;background:${m.c}"></u></i>`).join('')}</span><span class="meta" style="font-size:11px">No · Vui · Sạch · Sức</span></span></button>`).join('');
   $('shop').innerHTML=ITEMS.map(it=>{const own=pet.owned.includes(it.k);return `<button data-it="${it.k}" class="${pet.wear===it.k?'on':''}"><svg viewBox="${({bow:'110 42 44 40',crown:'64 28 72 40',santa:'38 20 134 72',beanie:'38 22 124 74',flower:'44 50 32 32',glasses:'64 90 72 36',scarf:'48 144 104 44'})[it.k]}">${wearSvg(it.k,'head')||wearSvg(it.k,'neck')}</svg>${it.l}<small class="meta">${own?(pet.wear===it.k?'Đang đeo':'Đã có'):it.p+' xu'}</small></button>`}).join('');
-  $('outfits').innerHTML=Object.entries(OUTFITS).map(([k,o])=>{const own=pet.owned.includes(k);return `<button data-of="${k}" class="${pet.outfit===k?'on':''}">${petSvg({...pet,outfit:k,wear:null},'happy')}${o.l}<small class="meta">${own?(pet.outfit===k?'Đang mặc':'Đã có'):o.p+' xu'}</small></button>`}).join('');renderTabs();
+  $('outfits').innerHTML=Object.entries(OUTFITS).map(([k,o])=>{const own=pet.owned.includes(k);return `<button data-of="${k}" class="${pet.outfit===k?'on':''}">${petSvg({...pet,outfit:k,wear:null},'happy')}${o.l}<small class="meta">${own?(pet.outfit===k?'Đang mặc':'Đã có'):o.p+' xu'}</small></button>`}).join('');
   $('rmThemes').innerHTML=THEMES.map(t=>{const own=!t.p||(pet.rooms||[]).includes(t.k);return `<button data-th="${t.k}" class="${(pet.room||'warm')===t.k?'on':''}"><span class="thsw" data-th="${t.k}"></span>${t.l}<small class="meta">${(pet.room||'warm')===t.k?'Đang dùng':own?'Đã có':t.p+' xu'}</small></button>`}).join('');
   $('rmDecor').innerHTML=DECOR.map(d=>{const own=(pet.decorOwn||[]).includes(d.k),on=(pet.decor||[]).includes(d.k);return `<button data-dc="${d.k}" class="${on?'on':''}">${PI(d.k)}${d.l}<small class="meta">${on?'Đang bày':own?'Cất trong tủ':d.p+' xu'}</small></button>`}).join('');
   $('kinds').innerHTML=Object.entries(BREEDS).map(([k,b])=>`<button class="brd${pet.kind===k?' on':''}" data-k="${k}">${petSvg({kind:k,vr:0},'happy')}${b.l}</button>`).join('');
   const[B]=petBreed(pet);$('colors').innerHTML=B.v.map((v,i)=>`<button class="swatch${(pet.vr|0)===i?' on':''}" data-c="${i}" style="background:linear-gradient(135deg,${v.b} 55%,${v.t||v.l} 56%)" aria-label="${v.n}" title="${v.n}"></button>`).join('');
   if(document.activeElement!==$('petName'))$('petName').value=pet.name;
-  if(!$('bubble').dataset.k)$('bubble').textContent=pMode?$('bubble').textContent:sayTip();
-}
-function say(m){const b=$('bubble');b.textContent=m;b.dataset.k=1;clearTimeout(say.t);say.t=setTimeout(()=>{delete b.dataset.k},4000)}
-function floatUp(){const b=petBox();fx('pheart',b.mx-15+Math.random()*30,b.y+b.h*.3)}
-function setMode(m){if(pBusy)return;pMode=pMode===m?'':m;const st=$('stage'),tr=$('ptray');st.className='stage'+(pet.sleep?' dark':'')+(pMode?' mode-'+pMode:'');st.dataset.th=pet.room||'warm';$('ptool').hidden=true;$('pball').hidden=pMode!=='play';bath=null;$('stage').querySelectorAll('.foam').forEach(f=>f.remove());
-  if(!pMode){tr.hidden=true;renderPet();return}
-  tr.hidden=false;
-  if(pMode==='feed'){tr.innerHTML=FOODS.map(f=>`<button data-f="${f.k}">${PI(f.k)}${f.l}<small>${f.p} xu</small></button>`).join('')+'<button class="x" data-x aria-label="Đóng">✕</button>';say(pet.hunger>=95?'Mình no rồi mà…':'Kéo đồ ăn vào miệng '+pet.name+' nha')}
-  if(pMode==='bath'){bath={ph:'soap',n:0,last:null};tr.innerHTML=`<button class="on" data-tl="sponge">${PI('sponge')}Bọt biển</button><button data-tl="shower">${PI('shower')}Vòi sen</button><div><div class="meta" id="bathL" style="font-size:12px;font-weight:700">Kỳ xà phòng</div><div class="pbar"><i id="bathP"></i></div></div><button class="x" data-x aria-label="Đóng">✕</button>`;say('Chà bọt biển lên người '+pet.name+' nào');const t=$('ptool');t.src='img/p/sponge.webp'}
-  if(pMode==='play'){tr.innerHTML=`<span class="meta" style="font-weight:700;padding:0 6px">Giữ quả bóng rồi vuốt mạnh để ném</span><button class="x" data-x aria-label="Đóng">✕</button>`;const r=stRect();ball.x=r.width*.8;ball.y=r.height*.9;placeBall();say('Ném bóng đi, '+pet.name+' bắt cho!')}
+  fitYard()}
+function fitYard(){const w=$('pyw').clientWidth;if(!w)return;const s=Math.max(w<600?.62:0,Math.min(1.3,w/1000));const y=YS();y.style.transform=`scale(${s})`;y.style.marginRight=(1000*s-1000)+'px';y.style.marginBottom=(540*s-540)+'px'}
+addEventListener('resize',()=>{if(route==='pet')fitYard()});
+function selPet(i){if(i<=0)return;const o=pet.others[i-1];const cur={};PER.forEach(k=>cur[k]=pet[k]);PER.forEach(k=>pet[k]=o[k]);pet.others=[...pet.others];pet.others[i-1]=cur;savePet();renderPet();sidePet()}
+function selById(id){const i=petAll().findIndex(p=>p.id===id);if(i>0)selPet(i)}
+$('plist').onclick=e=>{const b=e.target.closest('[data-sel]');if(!b)return;const i=+b.dataset.sel;const id=petAll()[i].id;selPet(i);const p=petAll().find(x=>x.id===id);say('Mình đây nè!',p);hop(p)};
+function hop(p){const el=$('ppets').querySelector(`[data-id="${p.id}"]`);if(!el)return;el.classList.add('jump');setTimeout(()=>el.classList.remove('jump'),520)}
+function setMode(m){if(pBusy)return;pMode=pMode===m?'':m;const y=YS();y.classList.toggle('mode-bath',pMode==='bath');$('ptool').hidden=true;$('pball').hidden=pMode!=='play';bath=null;y.querySelectorAll('.foam').forEach(f=>f.remove());const tr=$('ptray');
+  if(!pMode){tr.hidden=true;renderPet();return}tr.hidden=false;
+  if(pMode==='feed'){tr.innerHTML=FOODS.map(f=>`<button data-f="${f.k}">${PI(f.k)}${f.l}<small>${f.p} xu</small></button>`).join('')+'<button class="x" data-x aria-label="Đóng">✕</button>';say('Kéo đồ ăn thả vào miệng bé nào cũng được')}
+  if(pMode==='bath'){bath={ph:'soap',n:0,id:null};tr.innerHTML=`<button class="on" data-tl="sponge">${PI('sponge')}Bọt biển</button><button data-tl="shower">${PI('shower')}Vòi sen</button><div><div class="meta" id="bathL" style="font-size:12px;font-weight:700">Chà bọt lên một bé</div><div class="pbar"><i id="bathP"></i></div></div><button class="x" data-x aria-label="Đóng">✕</button>`;$('ptool').src='img/p/sponge.webp';say('Các bé đứng yên chờ tắm nè')}
+  if(pMode==='play'){tr.innerHTML=`<span class="meta" style="font-weight:700;padding:0 6px">Giữ quả bóng rồi vuốt mạnh để ném, cả nhà cùng chạy nhặt</span><button class="x" data-x aria-label="Đóng">✕</button>`;ball.x=505;ball.y=470;placeBall()}
   renderPet()}
-$('aFeed').onclick=()=>{if(!pet.sleep)setMode('feed')};
-$('aBath').onclick=()=>{if(!pet.sleep)setMode('bath')};
-$('aPlay').onclick=()=>{if(!pet.sleep){if(pet.energy<10&&pMode!=='play'){say('Mệt quá, cho mình ngủ chút');return}setMode('play')}};
-$('aSleep').onclick=()=>{if(pBusy)return;tickPet();pMode&&setMode(pMode);pet.sleep=!pet.sleep;savePet();say(pet.sleep?'Chúc cậu ngủ ngon… Zzz':'Dậy rồi nè!');renderPet()};
-$('ptray').addEventListener('click',e=>{if(e.target.closest('[data-x]'))setMode(pMode);const tl=e.target.closest('[data-tl]');if(tl&&bath){if(tl.dataset.tl==='shower'&&bath.ph==='soap'&&bath.n<60){say('Kỳ cho đủ bọt đã nè');return}setTool(tl.dataset.tl)}});
-function setTool(t){bath.ph=t==='sponge'?'soap':'rinse';$('ptool').src=`img/p/${t}.webp`;$('ptray').querySelectorAll('[data-tl]').forEach(b=>b.classList.toggle('on',b.dataset.tl===t));$('bathL').textContent=t==='sponge'?'Kỳ xà phòng':'Xả sạch bọt'}
-/* ---- cho ăn: kéo thả ---- */
+$('aFeed').onclick=()=>setMode('feed');$('aBath').onclick=()=>setMode('bath');$('aPlay').onclick=()=>setMode('play');
+$('aSleep').onclick=()=>{petAll().forEach(tickP);const all=petAll().every(p=>p.sleep);petAll().forEach(p=>{p.sleep=!all;const r=RT[p.id];if(r&&all){r.st='idle';r.next=now()+Math.random()*1500}});savePet();say(all?'Dậy rồi nè!':'Cả nhà đi ngủ thôi… Zzz');renderPet()};
+$('ptray').addEventListener('click',e=>{if(e.target.closest('[data-x]'))setMode(pMode);const tl=e.target.closest('[data-tl]');if(tl&&bath){if(tl.dataset.tl==='shower'&&bath.ph==='soap'&&bath.n<60){say('Chà cho đủ bọt đã nè');return}setTool(tl.dataset.tl)}});
+function setTool(t){bath.ph=t==='sponge'?'soap':'rinse';$('ptool').src=`img/p/${t}.webp`;$('ptray').querySelectorAll('[data-tl]').forEach(b=>b.classList.toggle('on',b.dataset.tl===t));$('bathL').textContent=t==='sponge'?'Chà bọt lên một bé':'Xả sạch bọt'}
+/* cho ăn */
 let drag=null;
 $('ptray').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-f]');if(!b||pBusy)return;e.preventDefault();const f=FOODS.find(x=>x.k===b.dataset.f);
-  if(pet.coins<f.p){toast(`Cần ${f.p} xu, chơi game kiếm thêm nhé`);return}if(pet.hunger>=98){say('No căng bụng rồi, lát nữa nha');return}
-  const p=stPos(e);const img=fx('pdrag',p.x,p.y,'',6e4);img.innerHTML=PI(f.k);img.querySelector('img').style.width='100%';drag={f,img};$('stage').setPointerCapture?.(e.pointerId)});
-addEventListener('pointermove',e=>{if(!drag)return;const p=stPos(e);drag.img.style.left=p.x+'px';drag.img.style.top=p.y+'px';const b=petBox(),near=Math.hypot(p.x-b.mx,p.y-b.my)<b.w*.55;if(near!==(pAct==='eat')){pAct=near?'eat':'';drawPet()}});
-addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const p=stPos(e),b=petBox();
-  if(Math.hypot(p.x-b.mx,p.y-b.my)<b.w*.4){eat(d)}else{d.img.style.transition='opacity .3s';d.img.style.opacity=0;setTimeout(()=>d.img.remove(),300);pAct='';drawPet();say('Đưa gần miệng hơn xíu nữa nè')}});
-function eat({f,img}){pBusy=true;const b=petBox();img.style.left=b.mx+'px';img.style.top=b.my+'px';img.style.transition='transform .2s';let i=0;
-  const step=()=>{if(i>=4){img.remove();tickPet();pet.coins-=f.p;pet.hunger=Math.min(100,pet.hunger+f.h);pet.joy=Math.min(100,pet.joy+3);savePet();pAct='';pBusy=false;drawPet();floatUp();floatUp();say(['Măm măm ngon quá!','Ngon xỉu luôn á!','Cảm ơn cậu nha~'][Math.random()*3|0]);renderPet();return}
-    pAct='eat';drawPet();setTimeout(()=>{pAct='chew';drawPet();img.style.transform=`translate(-50%,-50%) scale(${1-(i+1)*.24})`;blip(180+Math.random()*80,.06,'square',.05);for(let c=0;c<4;c++)fx('crumb',b.mx+(Math.random()-.5)*30,b.my+6,'',700,`--dx:${(Math.random()-.5)*80}px;background:${['#c98a4a','#e8b06a','#a8642a'][c%3]}`);i++;setTimeout(step,260)},220)};step()}
-/* ---- tắm ---- */
-let bath=null,rub=null;
-$('stage').addEventListener('pointerdown',e=>{if(e.target.closest('.ptray'))return;
-  if(pMode==='bath'&&bath){e.preventDefault();rub={x:0,y:0};bathMove(e,true);return}
+  if(pet.coins<f.p){toast(`Cần ${f.p} xu, chơi game kiếm thêm nhé`);return}
+  const p=yPos(e);const img=fx('pdrag',p.x,p.y,'',6e4);img.innerHTML=PI(f.k);img.querySelector('img').style.width='100%';drag={f,img,near:null}});
+addEventListener('pointermove',e=>{if(!drag)return;const p=yPos(e);drag.img.style.left=p.x+'px';drag.img.style.top=p.y+'px';let near=null,bd=1e9;petAll().forEach(q=>{if(q.sleep)return;const b=pBox(q),d=Math.hypot(p.x-b.mx,p.y-b.my);if(d<b.w*.6&&d<bd){bd=d;near=q}});
+  if(near!==drag.near){if(drag.near)RT[drag.near.id].act='';if(near)RT[near.id].act='eat';drag.near=near;drawPets()}});
+addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const q=d.near;if(q){RT[q.id].act='';if(q.hunger>=98){say('No căng bụng rồi…',q);d.img.remove();drawPets();return}eat(q,d)}else{d.img.style.transition='opacity .3s';d.img.style.opacity=0;setTimeout(()=>d.img.remove(),300);say('Đưa gần miệng bé hơn xíu nè')}});
+function eat(q,{f,img}){const r=RT[q.id];const prev=r.st;r.st='held';r.tx=null;let i=0;const b=pBox(q);img.style.left=b.mx+'px';img.style.top=b.my+'px';img.style.transition='transform .2s';
+  const step=()=>{if(i>=4){img.remove();tickP(q);pet.coins-=f.p;q.hunger=Math.min(100,q.hunger+f.h);q.joy=Math.min(100,q.joy+3);savePet();r.act='';r.st='idle';r.next=now()+1500;fx('pheart',b.mx-15,b.y+b.h*.2);say(['Măm măm ngon quá!','Ngon xỉu luôn á!','Cảm ơn cậu nha~'][Math.random()*3|0],q);renderPet();return}
+    r.act='eat';drawPets();setTimeout(()=>{r.act='chew';drawPets();img.style.transform=`translate(-50%,-50%) scale(${1-(i+1)*.24})`;blip(180+Math.random()*80,.06,'square',.05);for(let c=0;c<4;c++)fx('crumb',b.mx+(Math.random()-.5)*30,b.my+6,'',700,`--dx:${(Math.random()-.5)*80}px;background:${['#c98a4a','#e8b06a','#a8642a'][c%3]}`);i++;setTimeout(step,260)},220)};step()}
+/* tắm + vuốt ve */
+let bath=null,rub=null,pat=null;
+YS().addEventListener('pointerdown',e=>{const p=yPos(e);
   if(pMode==='play'&&e.target===$('pball')){e.preventDefault();ballGrab(e);return}
-  if(e.target.closest('#petw')&&!pBusy){e.preventDefault();pat={x:e.clientX,y:e.clientY,d:0,n:0}}});
-$('stage').addEventListener('pointermove',e=>{if(pMode==='bath'&&bath){const p=stPos(e),t=$('ptool');t.hidden=false;t.style.left=p.x+'px';t.style.top=p.y+'px';if(rub)bathMove(e)}});
-$('stage').addEventListener('pointerleave',()=>{if(pMode==='bath')$('ptool').hidden=true});
+  if(pMode==='bath'&&bath){const q=petAt(p.x,p.y);if(!q)return;e.preventDefault();if(!bath.id){bath.id=q.id;say('Tắm cho '+q.name+' nha',q)}if(q.id!==bath.id){say('Tắm xong '+petAll().find(x=>x.id===bath.id).name+' đã nè');return}rub={x:-99,y:-99};bathMove(p,true);return}
+  const q=petAt(p.x,p.y);if(q){e.preventDefault();pat={q,x:e.clientX,y:e.clientY,d:0,n:0}}});
+YS().addEventListener('pointermove',e=>{if(pMode!=='bath'||!bath)return;const p=yPos(e),t=$('ptool');t.hidden=false;t.style.left=p.x+'px';t.style.top=p.y+'px';if(rub)bathMove(p)});
+YS().addEventListener('pointerleave',()=>{if(pMode==='bath')$('ptool').hidden=true});
 addEventListener('pointerup',()=>{rub=null});
-function bathMove(e,first){if(!rub)return;const p=stPos(e),b=petBox();const inPet=p.x>b.x+b.w*.12&&p.x<b.x+b.w*.88&&p.y>b.y+b.h*.12&&p.y<b.y+b.h;
-  if(bath.ph==='soap'){if(!inPet)return;if(!first&&Math.hypot(p.x-rub.x,p.y-rub.y)<22)return;rub={x:p.x,y:p.y};const s=16+Math.random()*26;fx('foam',p.x+(Math.random()-.5)*14,p.y+(Math.random()-.5)*14,'',9e5,`width:${s}px;height:${s}px`);bath.n++;if(bath.n%4===0)blip(900+Math.random()*300,.04,'sine',.04);
-    $('bathP').style.width=Math.min(100,bath.n/60*100)+'%';if(bath.n===60){say('Đủ bọt rồi! Nhấc tay lên rồi xả nước nè');setTool('shower');rub=null;$('bathP').style.width='100%'}}
+function bathMove(p,first){if(!rub)return;const q=petAll().find(x=>x.id===bath.id);if(!q)return;const b=pBox(q);const inPet=p.x>b.x+b.w*.12&&p.x<b.x+b.w*.88&&p.y>b.y+b.h*.12&&p.y<b.y+b.h;
+  if(bath.ph==='soap'){if(!inPet||(!first&&Math.hypot(p.x-rub.x,p.y-rub.y)<16))return;rub={x:p.x,y:p.y};const s=(14+Math.random()*22)*pk(RT[q.id].y);fx('foam',p.x+(Math.random()-.5)*12,p.y+(Math.random()-.5)*12,'',9e5,`width:${s}px;height:${s}px`);bath.n++;if(bath.n%4===0)blip(900+Math.random()*300,.04,'sine',.04);
+    $('bathP').style.width=Math.min(100,bath.n/60*100)+'%';if(bath.n===60){say('Đủ bọt rồi! Nhấc tay lên rồi xả nước nè',q);setTool('shower');rub=null}}
   else{if(!first&&Math.hypot(p.x-rub.x,p.y-rub.y)<10)return;rub={x:p.x,y:p.y};for(let i=0;i<3;i++)fx('drop',p.x-20+Math.random()*40,p.y+20,'',500);
-    const fo=[...$('stage').querySelectorAll('.foam:not(.pop)')];fo.forEach(f=>{if(Math.hypot(parseFloat(f.style.left)-p.x,parseFloat(f.style.top)-p.y)<55){f.classList.add('pop');setTimeout(()=>f.remove(),250)}});
+    const fo=[...YS().querySelectorAll('.foam:not(.pop)')];fo.forEach(f=>{if(Math.hypot(parseFloat(f.style.left)-p.x,parseFloat(f.style.top)-p.y)<50){f.classList.add('pop');setTimeout(()=>f.remove(),250)}});
     const left=fo.filter(f=>!f.classList.contains('pop')).length;$('bathP').style.width=(left/Math.max(1,bath.n)*100)+'%';
-    if(!left&&!pBusy){pBusy=true;setTimeout(()=>{const w=$('petw');w.classList.add('shake');blip(500,.3,'triangle',.08);for(let i=0;i<14;i++){const bb=petBox();fx('drop',bb.mx+(Math.random()-.5)*bb.w,bb.y+bb.h*.3+Math.random()*bb.h*.4,'',500)}
-      setTimeout(()=>{w.classList.remove('shake');tickPet();pet.clean=100;pet.joy=Math.min(100,pet.joy+5);savePet();pBusy=false;setMode('bath');floatUp();say('Thơm phức rồi nè, cảm ơn cậu!')},800)},200)}}}
-/* ---- vuốt ve ---- */
-let pat=null;
-addEventListener('pointermove',e=>{if(!pat||pMode==='bath')return;const d=Math.hypot(e.clientX-pat.x,e.clientY-pat.y);pat.d+=d;pat.x=e.clientX;pat.y=e.clientY;
-  if(pat.d>40){pat.d=0;pat.n++;if(pAct!=='pet'){pAct='pet';drawPet()}const p=stPos(e);fx('pheart',p.x-15,p.y-30);blip(700+Math.random()*200,.05,'sine',.04);if(pat.n%3===0){tickPet();pet.joy=Math.min(100,pet.joy+1);savePet()}}});
-addEventListener('pointerup',()=>{if(!pat)return;const n=pat.n;pat=null;if(!n){petClick();return}pAct='';drawPet();say(['Thích quá đi~','Gãi chỗ này nữa đi','Hihi nhột ghê'][Math.random()*3|0]);renderPet()});
-function petClick(){if(pet.sleep){say('Suỵt… mình đang ngủ');return}tickPet();pet.joy=Math.min(100,pet.joy+1);savePet();floatUp();say(SAY.happy[Math.random()*4|0]);const w=$('petw');w.classList.add('jump');setTimeout(()=>w.classList.remove('jump'),520);renderPet()}
-/* ---- ném bóng ---- */
-const ball={x:0,y:0,vx:0,vy:0,hold:false,tr:[],raf:0};
-function placeBall(){const b=$('pball');b.style.left=ball.x-23+'px';b.style.top=ball.y-23+'px'}
-function ballGrab(e){if(pBusy)return;cancelAnimationFrame(ball.raf);ball.hold=true;ball.tr=[];const mv=ev=>{const p=stPos(ev);ball.x=p.x;ball.y=p.y;ball.tr.push({x:p.x,y:p.y,t:performance.now()});if(ball.tr.length>6)ball.tr.shift();placeBall()};mv(e);
-  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);ball.hold=false;const a=ball.tr[0],z=ball.tr[ball.tr.length-1];const dt=Math.max(16,z.t-a.t);ball.vx=(z.x-a.x)/dt*16;ball.vy=(z.y-a.y)/dt*16;
-    const sp=Math.hypot(ball.vx,ball.vy);if(sp<4){ball.vx=(Math.random()<.5?-1:1)*9;ball.vy=-12}else if(sp>34){ball.vx*=34/sp;ball.vy*=34/sp}blip(300,.1,'triangle',.08);fly()};
+    if(!left&&!pBusy){pBusy=true;const el=$('ppets').querySelector(`[data-id="${q.id}"]`);el.classList.add('shake');blip(500,.3,'triangle',.08);for(let i=0;i<14;i++)fx('drop',b.mx+(Math.random()-.5)*b.w,b.y+b.h*.3+Math.random()*b.h*.4,'',500);
+      setTimeout(()=>{el.classList.remove('shake');tickP(q);q.clean=100;q.joy=Math.min(100,q.joy+5);savePet();pBusy=false;bath={ph:'soap',n:0,id:null};setTool('sponge');$('bathP').style.width='0';fx('pheart',b.mx-15,b.y);say('Thơm phức rồi! Tắm bé khác không?',q);renderPet()},800)}}}
+addEventListener('pointermove',e=>{if(!pat)return;const d=Math.hypot(e.clientX-pat.x,e.clientY-pat.y);pat.d+=d;pat.x=e.clientX;pat.y=e.clientY;
+  if(pat.d>40){pat.d=0;pat.n++;const r=RT[pat.q.id];if(r.act!=='pet'){r.act='pet';r.st='held';r.tx=null;drawPets()}const p=yPos(e);fx('pheart',p.x-15,p.y-30);blip(700+Math.random()*200,.05,'sine',.04);if(pat.n%3===0){tickP(pat.q);pat.q.joy=Math.min(100,pat.q.joy+1);savePet()}}});
+addEventListener('pointerup',()=>{if(!pat)return;const{q,n}=pat;pat=null;const r=RT[q.id];if(!n){selById(q.id);hop(q);say(q.sleep?'Zzz… (đang ngủ)':SAY.happy[Math.random()*4|0],q);return}r.act='';r.st='idle';r.next=now()+1500;drawPets();say(['Thích quá đi~','Gãi chỗ này nữa đi','Hihi nhột ghê'][Math.random()*3|0],q);renderPet()});
+/* ném bóng */
+const ball={x:505,y:470,vx:0,vy:0,tr:[],raf:0};
+function placeBall(){const b=$('pball');b.style.left=ball.x-22+'px';b.style.top=ball.y-22+'px'}
+function ballGrab(e){if(pBusy)return;cancelAnimationFrame(ball.raf);ball.tr=[];const mv=ev=>{const p=yPos(ev);ball.x=p.x;ball.y=p.y;ball.tr.push({x:p.x,y:p.y,t:performance.now()});if(ball.tr.length>6)ball.tr.shift();placeBall()};mv(e);
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);const a=ball.tr[0],z=ball.tr[ball.tr.length-1];const dt=Math.max(16,z.t-a.t);ball.vx=(z.x-a.x)/dt*16;ball.vy=(z.y-a.y)/dt*16;
+    const sp=Math.hypot(ball.vx,ball.vy);if(sp<4){ball.vx=(Math.random()<.5?-1:1)*12;ball.vy=-14}else if(sp>40){ball.vx*=40/sp;ball.vy*=40/sp}blip(300,.1,'triangle',.08);fly()};
   addEventListener('pointermove',mv);addEventListener('pointerup',up)}
-function fly(){const r=stRect(),floor=r.height*.9,W=r.width;let bounces=0;pBusy=true;
-  const tick=()=>{ball.vy+=1.1;ball.x+=ball.vx;ball.y+=ball.vy;if(ball.x<24){ball.x=24;ball.vx*=-.6}if(ball.x>W-24){ball.x=W-24;ball.vx*=-.6}if(ball.y<24){ball.y=24;ball.vy*=-.5}
-    if(ball.y>floor){ball.y=floor;if(Math.abs(ball.vy)>3){ball.vy*=-.5;bounces++;blip(200,.05,'sine',.06)}else ball.vy=0;ball.vx*=.88}
-    placeBall();$('pball').style.transform=`rotate(${ball.x*3}deg)`;
-    if(ball.y>=floor&&Math.abs(ball.vx)<.4&&ball.vy===0){fetchBall();return}ball.raf=requestAnimationFrame(tick)};tick()}
-function runTo(px,cb){const w=$('petw'),r=stRect(),cur=petBox().mx;const d=Math.abs(px-cur);w.style.transition=`left ${Math.max(.25,d/420)}s linear`;pAct='run';drawPet();w.classList.add('run');w.style.left=(px/r.width*100)+'%';setTimeout(()=>{w.classList.remove('run');cb()},Math.max(250,d/420*1000))}
-function fetchBall(){tickPet();if(pet.energy<8){pBusy=false;say('Mệt quá rồi, nghỉ chút nha…');return}const r=stRect();const tx=Math.max(r.width*.15,Math.min(r.width*.85,ball.x));
-  say(pet.name+' chạy đi nhặt nè!');runTo(tx,()=>{$('pball').hidden=true;$('petw').dataset.carry=1;blip(800,.08,'triangle');runTo(r.width*.5,()=>{delete $('petw').dataset.carry;ball.x=r.width*.5+70;ball.y=r.height*.9;placeBall();$('pball').hidden=pMode!=='play';
-    tickPet();pet.joy=Math.min(100,pet.joy+8);pet.energy=Math.max(0,pet.energy-4);pet.hunger=Math.max(0,pet.hunger-2);savePet();pAct='';pBusy=false;$('petw').style.transition='';drawPet();floatUp();say(['Ném nữa đi!','Bắt được rồi nè!','Lần nữa lần nữa!'][Math.random()*3|0]);renderPet()})})}
-
-const PER=['id','kind','vr','name','hunger','joy','clean','energy','sleep','wear','outfit','t'];
-function petAll(){return[pet,...(pet.others||[])]}
-function petSwitch(i){if(pBusy)return;pMode&&setMode(pMode);const o=pet.others[i];tickP(o);tickPet();const cur={};PER.forEach(k=>cur[k]=pet[k]);PER.forEach(k=>pet[k]=o[k]);pet.others=[...pet.others];pet.others[i]=cur;savePet();renderPet();sidePet();const w=$('petw');w.classList.add('jump');setTimeout(()=>w.classList.remove('jump'),520);say('Tới lượt '+pet.name+' nè!')}
-function renderTabs(){(pet.others||[]).forEach(tickP);
-  $('ptabs').innerHTML=petAll().map((p,i)=>`<button class="ptab${i?'':' on'}" ${i?`data-sw="${i-1}"`:''} aria-label="${esc(p.name)}">${petSvg(p,i?'ok':'happy')}<span>${esc(p.name)}</span></button>`).join('')+(petAll().length<6?`<button class="ptab add" id="pAdopt"><b>+</b><span>Nhận nuôi</span></button>`:'');
-  const pos=[['16%','8%'],['86%','4%'],['72%','22%']];
-  $('pminis').innerHTML=(pet.others||[]).slice(0,3).map((p,i)=>`<button class="pmini" data-sw="${i}" style="left:${pos[i][0]};bottom:${pos[i][1]}" aria-label="Chuyển sang ${esc(p.name)}">${petSvg(p,p.sleep?'sleep':'ok')}</button>`).join('')}
-$('ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(b)petSwitch(+b.dataset.sw);if(e.target.closest('#pAdopt'))adopt()});
-$('pminis').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(b)petSwitch(+b.dataset.sw)});
-function adopt(){const cost=petAll().length<2?0:30;let pick='corgi';
-  modal(`<h3>Nhận nuôi thêm một bé</h3><p class="meta">${cost?`Phí nhận nuôi ${cost} xu`:'Bé thứ hai miễn phí'} · nuôi tối đa 6 bé</p><div class="kinds" id="adK">${Object.entries(BREEDS).map(([k,b])=>`<button class="brd${k===pick?' on':''}" data-k="${k}">${petSvg({kind:k,vr:0},'happy')}${b.l}</button>`).join('')}</div><div class="kinds" id="adC" style="margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:12px"><input type="text" id="adN" maxlength="20" placeholder="Tên bé"></div><div class="row"><button class="btn ghost" data-x>Huỷ</button><button class="btn" id="adOk">Đón bé về</button></div>`,box=>{let vr=0;
+function fly(){pBusy=true;const floor=505;const tick=()=>{ball.vy+=1.1;ball.x+=ball.vx;ball.y+=ball.vy;if(ball.x<30){ball.x=30;ball.vx*=-.6}if(ball.x>970){ball.x=970;ball.vx*=-.6}if(ball.y<30){ball.y=30;ball.vy*=-.5}
+    if(ball.y>floor){ball.y=floor;if(Math.abs(ball.vy)>3){ball.vy*=-.5;blip(200,.05,'sine',.06)}else ball.vy=0;ball.vx*=.9}
+    placeBall();$('pball').style.transform=`rotate(${ball.x*3}deg)`;if(ball.y>=floor&&Math.abs(ball.vx)<.4&&ball.vy===0){chase();return}ball.raf=requestAnimationFrame(tick)};tick()}
+function chase(){const runners=petAll().filter(p=>{tickP(p);return!p.sleep&&p.energy>=8});if(!runners.length){pBusy=false;say('Cả nhà mệt hết rồi…');return}
+  runners.forEach(p=>{const r=RT[p.id];r.hide=false;goTo(r,ball.x+(Math.random()-.5)*20,Math.max(380,Math.min(515,ball.y+25)),'fetch',200+Math.random()*90)});say('Cả nhà chạy đi nhặt nè!',runners[0])}
+function grabBall(p,r){if(!pBusy||$('pball').hidden){r.st='idle';r.next=now()+1500;return}$('pball').hidden=true;r.carry=1;blip(800,.08,'triangle');
+  petAll().forEach(q=>{const o=RT[q.id];if(q!==p&&o&&o.st==='fetch'){o.st='idle';o.tx=null;o.next=now()+800;q.joy=Math.min(100,q.joy+3);q.energy=Math.max(0,q.energy-2)}});
+  goTo(r,505,475,'carry',190);say(p.name+' nhặt được rồi!',p)}
+function dropBall(p,r){r.carry=0;ball.x=r.x+40;ball.y=500;placeBall();$('pball').hidden=pMode!=='play';tickP(p);p.joy=Math.min(100,p.joy+8);p.energy=Math.max(0,p.energy-4);p.hunger=Math.max(0,p.hunger-2);savePet();pBusy=false;r.st='idle';r.next=now()+2000;fx('pheart',r.x-15,r.y-150*pk(r.y));say(['Ném nữa đi!','Bé thắng rồi nè!','Lần nữa lần nữa!'][Math.random()*3|0],p);renderPet()}
+/* nhận nuôi */
+function adopt(){const n=petAll().length;if(n>=6)return;const cost=n<2?0:30;let pick='corgi';
+  modal(`<h3>Nhận nuôi thêm một bé</h3><p class="meta">${cost?`Phí nhận nuôi ${cost} xu`:'Bé thứ hai miễn phí'} · nuôi tối đa 6 bé, bé nào cũng có nệm riêng</p><div class="kinds" id="adK">${Object.entries(BREEDS).map(([k,b])=>`<button class="brd${k===pick?' on':''}" data-k="${k}">${petSvg({kind:k,vr:0},'happy')}${b.l}</button>`).join('')}</div><div class="kinds" id="adC" style="margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:12px"><input type="text" id="adN" maxlength="20" placeholder="Tên bé"></div><div class="row"><button class="btn ghost" data-x>Huỷ</button><button class="btn" id="adOk">Đón bé về</button></div>`,box=>{let vr=0;
     const col=()=>{box.querySelector('#adC').innerHTML=BREEDS[pick].v.map((v,i)=>`<button class="swatch${i===vr?' on':''}" data-c="${i}" style="background:linear-gradient(135deg,${v.b} 55%,${v.t||v.l} 56%)" title="${v.n}" aria-label="${v.n}"></button>`).join('')};col();
     box.querySelector('#adK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;pick=b.dataset.k;vr=0;box.querySelectorAll('#adK button').forEach(x=>x.classList.toggle('on',x===b));col()};
     box.querySelector('#adC').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;vr=+b.dataset.c;col()};
     box.querySelector('[data-x]').onclick=closeModal;
-    box.querySelector('#adOk').onclick=()=>{tickPet();if(pet.coins<cost){toast(`Cần ${cost} xu`);return}const name=box.querySelector('#adN').value.trim()||['Mochi','Lu','Bơ','Mít','Sữa','Kem'][petAll().length%6];
-      pet.coins-=cost;pet.others=[...(pet.others||[]),{id:uid(),kind:pick,vr,name,hunger:80,joy:90,clean:90,energy:90,sleep:false,wear:null,outfit:null,t:now()}];savePet();closeModal();petSwitch(pet.others.length-1);toast('Chào mừng '+name+' về nhà!')}})}
+    box.querySelector('#adOk').onclick=()=>{tickPet();if(pet.coins<cost){toast(`Cần ${cost} xu`);return}const name=box.querySelector('#adN').value.trim()||['Mochi','Lu','Bơ','Mít','Sữa','Kem'][n%6];
+      pet.coins-=cost;const np={id:uid(),kind:pick,vr,name,hunger:80,joy:90,clean:90,energy:90,sleep:false,wear:null,outfit:null,t:now()};pet.others=[...(pet.others||[]),np];savePet();closeModal();
+      RT[np.id]={x:605,y:470,tx:null,ty:null,st:'idle',next:0,act:'',key:''};goTo(RT[np.id],420,450,'walk',120);renderPet();say('Chào cả nhà, mình là '+name+'!',np);toast('Chào mừng '+name+' về nhà!')}})}
+$('pAdopt').onclick=adopt;
+/* cửa hàng */
 $('outfits').onclick=e=>{const b=e.target.closest('[data-of]');if(!b)return;const k=b.dataset.of,o=OUTFITS[k];tickPet();if(!pet.owned.includes(k)){if(pet.coins<o.p){toast(`Cần ${o.p} xu`);return}pet.coins-=o.p;pet.owned=[...pet.owned,k];pet.outfit=k;toast('Đã mua '+o.l)}else pet.outfit=pet.outfit===k?null:k;savePet();renderPet();sidePet()};
-/* ---- cửa hàng ---- */
-$('shop').onclick=e=>{const b=e.target.closest('[data-it]');if(!b)return;const it=ITEMS.find(i=>i.k===b.dataset.it);tickPet();if(!pet.owned.includes(it.k)){if(pet.coins<it.p){toast(`Cần ${it.p} xu`);return}pet.coins-=it.p;pet.owned=[...pet.owned,it.k];pet.wear=it.k;toast('Đã mua '+it.l)}else pet.wear=pet.wear===it.k?null:it.k;savePet();renderPet()};
+$('shop').onclick=e=>{const b=e.target.closest('[data-it]');if(!b)return;const it=ITEMS.find(i=>i.k===b.dataset.it);tickPet();if(!pet.owned.includes(it.k)){if(pet.coins<it.p){toast(`Cần ${it.p} xu`);return}pet.coins-=it.p;pet.owned=[...pet.owned,it.k];pet.wear=it.k;toast('Đã mua '+it.l)}else pet.wear=pet.wear===it.k?null:it.k;savePet();renderPet();sidePet()};
 $('rmThemes').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;const t=THEMES.find(x=>x.k===b.dataset.th);tickPet();const own=!t.p||(pet.rooms||[]).includes(t.k);if(!own){if(pet.coins<t.p){toast(`Cần ${t.p} xu`);return}pet.coins-=t.p;pet.rooms=[...(pet.rooms||[]),t.k];toast('Đã mua hình nền '+t.l)}pet.room=t.k;savePet();renderPet()};
 $('rmDecor').onclick=e=>{const b=e.target.closest('[data-dc]');if(!b)return;const d=DECOR.find(x=>x.k===b.dataset.dc);tickPet();const own=(pet.decorOwn||[]).includes(d.k);if(!own){if(pet.coins<d.p){toast(`Cần ${d.p} xu`);return}pet.coins-=d.p;pet.decorOwn=[...(pet.decorOwn||[]),d.k];toast('Đã mua '+d.l)}
   const cur=pet.decor||[];pet.decor=cur.includes(d.k)?cur.filter(x=>x!==d.k):[...cur,d.k].slice(-4);savePet();renderPet()};
 $('kinds').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;pet.kind=b.dataset.k;pet.vr=0;savePet();renderPet();sidePet()};
 $('colors').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;pet.vr=+b.dataset.c;savePet();renderPet();sidePet()};
 $('petNameSave').onclick=()=>{const v=$('petName').value.trim();if(!v)return;pet.name=v;savePet();renderPet();toast('Đã đổi tên')};
+requestAnimationFrame(yardLoop);
+setInterval(()=>{if(route==='pet'){petAll().forEach(tickP);savePet()}},20000);
 setInterval(()=>{if(route==='pet'&&!game.on)renderPet()},30000);
 
 /* mini game hứng sao */
