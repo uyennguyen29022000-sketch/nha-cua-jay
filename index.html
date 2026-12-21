@@ -76,12 +76,8 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 #ckMenu .ckr>div{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 .kit{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
 .app-art{aspect-ratio:320/220}
-#ckGrill{inset:26% 8% 22%}
-#ckFry{inset:35% 9% 21%;gap:7%}
-#ckMac{inset:70% 18% 1%;gap:20%}
 .slots button{aspect-ratio:auto;height:100%;border-radius:14px}
 .slots button img{width:auto;height:100%;max-width:100%}
-#ckMac button img{height:115%}
 .app-name{font-size:16px}
 .rs-row .ckbtn{min-height:54px;font-size:14px}.ckbtn img{width:38px!important;height:38px!important}
 .ckbtn.lock{background:#8a7a72}
@@ -93,6 +89,81 @@ input[type=text],input[type=search],textarea,select{font-size:16px;background:va
 .plate img{width:76px;height:76px}
 .ckr .mi{width:30px!important;height:30px!important}.rci{width:64px!important;height:64px!important}
 @media(max-width:560px){.kit{gap:8px;padding:8px}.app{padding:6px}.app-name{font-size:13px}.rs-row{flex-direction:column}.rs-row .ckbtn{min-height:44px;font-size:12.5px}.ckbtn img{width:30px!important;height:30px!important}.ckings{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ckings button{min-height:100px!important}.ckings button img{width:56px;height:56px}.dish img{width:52px!important;height:52px!important}.plate img{width:58px;height:58px}}
+.cfw{position:relative;width:100%;overflow:hidden;border-radius:22px;background:#2b1d16;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cfw:fullscreen{border-radius:0;display:flex;align-items:center;justify-content:center}
+.cf{position:absolute;left:0;top:0;width:720px;transform-origin:0 0;overflow:hidden;font-family:inherit;color:#3b2219}
+.cf img{-webkit-user-drag:none;pointer-events:none}
+.cf-shop{position:absolute;left:0;top:0;width:720px;height:310px;background:linear-gradient(#fbe5cb,#f3cfa8 62%,#e9b98a 62.2%,#e2ad7c);overflow:hidden}
+.cf-shop::before{content:"";position:absolute;inset:0 0 38% 0;background:repeating-linear-gradient(90deg,transparent 0 46px,#0000000a 46px 48px)}
+.cf-win{position:absolute;left:28px;top:56px;width:150px;height:110px;border-radius:12px;background:linear-gradient(160deg,#bfe6ff,#8fcaf2 60%,#d9f1ff);border:8px solid #fff;box-shadow:0 4px 0 #d8b08a,inset 0 0 0 3px #0000000d}
+.cf-win::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff}
+.cf-win.w2{left:auto;right:28px}
+.cf-sign{position:absolute;left:50%;top:18px;transform:translateX(-50%) rotate(-1.5deg);background:#a8321e;color:#fff;font-family:Fraunces,serif;font-weight:900;font-size:26px;padding:6px 22px;border-radius:12px;box-shadow:0 5px 0 #6e1d10,0 10px 20px #0003;white-space:nowrap}
+.cf-lamp{position:absolute;top:0;width:2px;height:20px;background:#5a3a2c}.cf-lamp::after{content:"";position:absolute;left:-15px;top:18px;width:32px;height:16px;border-radius:30px 30px 4px 4px;background:#ffb84d;box-shadow:0 12px 40px 6px #ffd59a}
+.cf-q{position:absolute;left:0;top:0;width:720px;height:310px}
+.cf-spot{position:absolute;top:0;width:180px;height:310px}
+.cf .guest{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.cf .guest svg.p{width:150px;margin:0 0 -4px}
+.cf .order{margin-bottom:2px;padding:6px 8px;border-radius:18px;gap:4px;align-items:center}
+.cf .order .dish img{width:58px!important;height:58px!important}
+.cf .order .dish small{display:none}
+.cf .order .heart{width:30px;height:30px;position:absolute;right:-10px;top:-10px}
+.cf-bar{position:absolute;left:0;top:296px;width:720px;height:56px;background:linear-gradient(#d79a68,#b8784a 40%,#8a5233);box-shadow:0 8px 14px #0004;border-top:6px solid #e8b484;z-index:2}
+.cf-coins{position:absolute;left:0;top:290px;width:720px;height:60px;z-index:3}
+.cf-coin{position:absolute;top:0;width:110px;height:60px;display:flex;align-items:center;justify-content:center;background:none;padding:0;animation:plIn .35s cubic-bezier(.3,1.5,.5,1)}
+.cf-coin img{width:44px;height:44px;margin-left:-22px;filter:drop-shadow(0 3px 3px #0005)}.cf-coin img:first-child{margin-left:0}
+.cf-coin b{position:absolute;top:-14px;background:#fff;border-radius:999px;padding:1px 8px;font-size:14px;color:#a8321e;box-shadow:0 2px 6px #0003}
+.cf-top{position:absolute;left:0;top:352px;width:720px;bottom:0;background:linear-gradient(#dfe3e8,#c4cad2 30%,#b3bac3);}
+.cf-top::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff00 0 30px,#ffffff22 30px 34px)}
+.st{position:absolute;border-radius:14px;background:none;padding:0;box-shadow:0 6px 0 #0000002a,0 10px 16px #0002}
+.st .art{position:absolute;inset:0;width:100%;height:100%;border-radius:14px}
+.piles{position:absolute;left:4px;top:4px;width:48px;display:flex;flex-direction:column;gap:6px}
+.piles button{width:48px;height:48px;border-radius:12px;background:#fff;box-shadow:0 3px 0 #9aa0aa;display:grid;place-items:center;padding:0;position:relative}
+.piles button img{width:40px;height:40px}
+.piles button::after{content:"+";position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:#a8321e;color:#fff;font-size:13px;line-height:15px;font-weight:800}
+.piles button:active{transform:translateY(2px);box-shadow:none}
+.sl{position:absolute;inset:0;pointer-events:none}
+.sl button{position:absolute;pointer-events:auto;background:none;padding:0;display:grid;place-items:center;border-radius:12px}
+.sl button:empty{pointer-events:none}
+.sl button img{width:auto;height:88%;max-width:92%;filter:drop-shadow(0 4px 4px #0006)}
+.sl button.cook img{filter:saturate(.4) brightness(1.1) drop-shadow(0 4px 4px #0006);animation:sizzle .35s infinite alternate}
+.sl button.ready img{animation:ready .8s ease-in-out infinite}
+.sl button.burnt img{filter:grayscale(1) brightness(.3)}
+.sl button svg.ring{position:absolute;right:2px;bottom:2px;width:30px;height:30px;transform:rotate(-90deg);filter:drop-shadow(0 1px 2px #0008)}
+.sl button.ready svg.ring circle:last-child{stroke:#ffd54d}
+.sl button.ready{box-shadow:0 0 0 3px #ffd54d,0 0 16px #ffd54d}
+.st.pot,.st.trash{background:#c9ced6;display:grid;place-items:center}
+.st.trash{background:#e7eaee}.st.trash img{width:62px;height:62px;margin-top:-14px}
+.st-lb{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;font-weight:800;color:#3b2a24}
+.st.pot .st-lb{bottom:auto;top:2px;background:#fffc;margin:0 18px;border-radius:999px}
+.st.pot:active,.st.trash:active{transform:translateY(2px)}
+.st.off{filter:grayscale(.9) opacity(.55);pointer-events:none}
+.cf-plate{position:absolute;top:378px;width:120px;height:160px;background:none;padding:0}
+.cf-plate .dishw{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;background:radial-gradient(#fff 52%,#eef0f3 53%,#fff 66%,#d9dde3);box-shadow:0 6px 0 #9aa0aa,0 10px 14px #0003}
+.cf-plate.sel .dishw{box-shadow:0 0 0 5px #ffb84d,0 6px 0 #9aa0aa,0 10px 18px #ff9a2d88}
+.cf-plate .ing{position:absolute;width:52px;height:52px;filter:drop-shadow(0 3px 3px #0004);animation:plIn .3s cubic-bezier(.3,1.5,.5,1)}
+.cf-plate .full{position:absolute;left:14px;top:8px;width:92px;height:92px;filter:drop-shadow(0 5px 5px #0005);animation:ready 1s ease-in-out infinite}
+.cf-plate .spk{position:absolute;right:-6px;top:-8px;width:34px;height:34px}
+.cf-plate .pl-lb{position:absolute;left:-8px;right:-8px;top:128px;text-align:center;font-size:12.5px;font-weight:800;color:#3b2a24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-plate .pl-lb.ok{color:#1d8a5a}
+.cf-bin{position:absolute;width:84px;height:84px;border-radius:16px;background:linear-gradient(#fff,#f1ece6);box-shadow:0 4px 0 #9aa0aa,0 8px 12px #0002;padding:0;display:grid;place-items:center}
+.cf-bin img{width:56px;height:56px;margin-top:-12px;filter:drop-shadow(0 3px 3px #0003)}
+.cf-bin span{position:absolute;bottom:4px;left:2px;right:2px;font-size:11.5px;font-weight:800;text-align:center;color:#3b2a24;white-space:nowrap;overflow:hidden}
+.cf-bin:active{transform:translateY(3px);box-shadow:0 1px 0 #9aa0aa}
+.cf-ov{position:absolute;inset:0;z-index:20;display:none;place-items:center;background:#1a0f0b99;backdrop-filter:blur(3px)}
+.cf-ov.on{display:grid}
+.cf-card{background:#fffaf4;border-radius:24px;padding:24px 30px;text-align:center;box-shadow:0 20px 50px #0006;max-width:460px}
+.cf-card h3{font-family:Fraunces,serif;font-size:30px;margin:0 0 6px;color:#a8321e}
+.cf-card .stars{font-size:42px;color:#ffb400;letter-spacing:4px}
+.cf-card p{margin:6px 0;font-size:16px}
+.cf-card .big{margin-top:12px;font-size:20px;padding:12px 34px;border-radius:999px;background:linear-gradient(#ff7a5c,#e2402a);color:#fff;font-weight:800;box-shadow:0 5px 0 #a3261a}
+.cf-card .rl{display:flex;justify-content:center;gap:8px;margin:8px 0}.cf-card .rl img{width:46px;height:46px}
+.cf-pop{position:absolute;z-index:9;font-weight:900;font-size:22px;color:#ffcf33;-webkit-text-stroke:1px #7a3a00;pointer-events:none;animation:popup 1s forwards}
+@keyframes popup{to{transform:translateY(-50px);opacity:0}}
+@keyframes ready{50%{transform:scale(1.07) translateY(-3px)}}
+@keyframes plIn{from{transform:translateY(-24px) scale(.6);opacity:0}}
+.cf[data-l=p] .guest svg.p{width:112px}.cf[data-l=p] .order .dish img{width:44px!important;height:44px!important}.cf[data-l=p] .order{padding:4px 6px}
+.cf[data-l=p] .cf-sign{font-size:20px;top:14px}.cf[data-l=p] .cf-win{width:96px;height:84px;top:60px;left:14px}.cf[data-l=p] .cf-win.w2{left:auto;right:14px}
 </style>
 <style>
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
@@ -943,74 +1014,52 @@ input[type=date],input[type=time],input[type=number]{font-size:16px;background:v
         <div class="holes" id="holes"></div>
       </div>
       <div class="gp" id="gp-cook">
-        <div class="ghead2"><h2>Quán ăn của Jay</h2><div class="score"><span>Ngày<b id="ckDay">1</b></span><span>Doanh thu<b id="ckMoney">0</b></span><span>Mục tiêu<b id="ckGoal">60</b></span><span>Còn<b id="ckT">90</b></span><button class="btn sm" id="ckGo">Mở quán</button></div></div>
-        <div class="rs">
-          <div class="rs-wall"><div class="rs-sign">Jay's Kitchen</div><div class="rs-lamp l1"></div><div class="rs-lamp l2"></div><div class="rs-lamp l3"></div></div>
-          <div class="rs-q" id="ckQ"></div>
-          <div class="rs-counter"></div>
-        </div>
-        <div class="kit">
-          <div class="app" data-app="g"><div class="app-art">
-            <svg viewBox="0 0 320 220"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3f46"/><stop offset="1" stop-color="#15161a"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c818b"/><stop offset=".5" stop-color="#e9ecf1"/><stop offset="1" stop-color="#6c717b"/></linearGradient><radialGradient id="gC" cx=".5" cy=".55" r=".65"><stop offset="0" stop-color="#ffd37a"/><stop offset=".35" stop-color="#ff7a2a"/><stop offset=".75" stop-color="#b8260f"/><stop offset="1" stop-color="#3a0a04"/></radialGradient><radialGradient id="gK" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#b9bec7"/><stop offset="1" stop-color="#4b4f57"/></radialGradient><filter id="gBl"><feGaussianBlur stdDeviation="3"/></filter></defs>
-<ellipse cx="160" cy="212" rx="140" ry="7" fill="#0003"/><rect x="30" y="196" width="14" height="16" rx="3" fill="#222"/><rect x="276" y="196" width="14" height="16" rx="3" fill="#222"/>
-<rect x="8" y="38" width="304" height="164" rx="22" fill="url(#gB)"/><rect x="8" y="38" width="304" height="14" rx="7" fill="url(#gS)"/>
-<rect x="22" y="56" width="276" height="114" rx="12" fill="#120705"/><rect x="26" y="60" width="268" height="106" rx="10" fill="url(#gC)" class="coal"/>
-<g fill="#ffb347" opacity=".9" filter="url(#gBl)" class="flm"><ellipse cx="70" cy="150" rx="14" ry="22"/><ellipse cx="130" cy="146" rx="12" ry="26"/><ellipse cx="190" cy="150" rx="14" ry="22"/><ellipse cx="250" cy="148" rx="12" ry="24"/></g>
-<g fill="#2b0d06" opacity=".55"><circle cx="50" cy="140" r="7"/><circle cx="96" cy="152" r="8"/><circle cx="160" cy="140" r="6"/><circle cx="220" cy="154" r="8"/><circle cx="272" cy="140" r="7"/></g>
-<g stroke="url(#gS)" stroke-width="5" stroke-linecap="round"><path d="M30 70H290M30 86H290M30 102H290M30 118H290M30 134H290M30 150H290"/></g><g stroke="#0006" stroke-width="2"><path d="M30 73H290M30 89H290M30 105H290M30 121H290M30 137H290M30 153H290"/></g>
-<rect x="8" y="172" width="304" height="30" rx="0" fill="#24262b"/><rect x="8" y="172" width="304" height="3" fill="#555a63"/>
-<g><circle cx="70" cy="187" r="10" fill="url(#gK)"/><circle cx="160" cy="187" r="10" fill="url(#gK)"/><circle cx="250" cy="187" r="10" fill="url(#gK)"/><path d="M70 179v6M160 179v6M250 179v6" stroke="#222" stroke-width="3" stroke-linecap="round"/></g>
-<circle cx="292" cy="45" r="4" fill="#ff4d2e"/><rect x="120" y="22" width="80" height="18" rx="8" fill="url(#gS)"/></svg>
-            <div class="slots" id="ckGrill"></div></div>
-            <div class="app-name">Bếp nướng than</div><div class="rs-row"><button class="ckbtn" data-cook="meat"></button><button class="ckbtn" data-cook="sausage"></button></div></div>
-          <div class="app" data-app="f"><div class="app-art">
-            <svg viewBox="0 0 320 220"><defs><linearGradient id="fS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f959f"/><stop offset=".25" stop-color="#eef1f5"/><stop offset=".5" stop-color="#b9bec7"/><stop offset=".75" stop-color="#f4f6f9"/><stop offset="1" stop-color="#868c96"/></linearGradient><radialGradient id="fO" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#ffefb0"/><stop offset=".6" stop-color="#f0b43c"/><stop offset="1" stop-color="#a8650f"/></radialGradient><pattern id="fM" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#5b5f66" stroke-width="1.2" opacity=".7"/></pattern></defs>
-<ellipse cx="160" cy="214" rx="146" ry="6" fill="#0003"/>
-<rect x="10" y="52" width="300" height="160" rx="18" fill="url(#fS)"/><rect x="10" y="52" width="300" height="10" rx="5" fill="#fff" opacity=".6"/>
-<rect x="24" y="70" width="130" height="102" rx="12" fill="#6a6f78"/><rect x="166" y="70" width="130" height="102" rx="12" fill="#6a6f78"/>
-<rect x="28" y="74" width="122" height="94" rx="10" fill="url(#fO)"/><rect x="170" y="74" width="122" height="94" rx="10" fill="url(#fO)"/>
-<g class="bubbles" fill="#fff8d8"><circle cx="46" cy="150" r="4"/><circle cx="80" cy="158" r="3"/><circle cx="120" cy="148" r="5"/><circle cx="190" cy="156" r="4"/><circle cx="230" cy="146" r="3"/><circle cx="270" cy="156" r="5"/></g>
-<rect x="34" y="80" width="110" height="82" rx="8" fill="url(#fM)" stroke="#4a4e55" stroke-width="3"/><rect x="176" y="80" width="110" height="82" rx="8" fill="url(#fM)" stroke="#4a4e55" stroke-width="3"/>
-<path d="M89 80V30h-10" stroke="#3a3d42" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="62" y="22" width="30" height="12" rx="6" fill="#d23a2a"/><path d="M231 80V30h-10" stroke="#3a3d42" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="204" y="22" width="30" height="12" rx="6" fill="#d23a2a"/>
-<rect x="24" y="180" width="272" height="24" rx="8" fill="#2a2c31"/><rect x="128" y="184" width="64" height="16" rx="4" fill="#0b1a10"/><text x="160" y="197" text-anchor="middle" font-size="13" fill="#5cff8a" font-family="monospace" font-weight="700">180°C</text>
-<circle cx="50" cy="192" r="8" fill="#d8dce2"/><circle cx="270" cy="192" r="8" fill="#d8dce2"/><circle cx="96" cy="192" r="4" fill="#5cff8a"/><circle cx="224" cy="192" r="4" fill="#ff7a2a"/></svg>
-            <div class="slots two" id="ckFry"></div></div>
-            <div class="app-name">Nồi chiên ngập dầu</div><div class="rs-row"><button class="ckbtn" data-cook="fries"></button><button class="ckbtn" data-cook="chicken"></button></div></div>
-          <div class="app" data-app="m"><div class="app-art">
-            <svg viewBox="0 0 320 220"><defs><linearGradient id="mB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d160c"/><stop offset=".2" stop-color="#d8412a"/><stop offset=".55" stop-color="#ef6248"/><stop offset="1" stop-color="#6e130a"/></linearGradient><linearGradient id="mC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#868c96"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#7a808a"/></linearGradient><linearGradient id="mCv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#8a909a"/></linearGradient><radialGradient id="mG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e9ecf0"/><stop offset="1" stop-color="#9aa0aa"/></radialGradient></defs>
-<ellipse cx="160" cy="214" rx="146" ry="6" fill="#0003"/>
-<g transform="translate(84 2)"><rect x="0" y="8" width="26" height="22" rx="3" fill="#fff"/><rect x="2" y="8" width="22" height="5" fill="#7a4a2a"/><rect x="40" y="6" width="26" height="24" rx="3" fill="#fff"/><rect x="42" y="6" width="22" height="5" fill="#7a4a2a"/><rect x="100" y="8" width="26" height="22" rx="3" fill="#fff"/><rect x="102" y="8" width="22" height="5" fill="#7a4a2a"/></g>
-<rect x="14" y="30" width="292" height="10" rx="4" fill="url(#mC)"/>
-<rect x="16" y="40" width="288" height="104" rx="14" fill="url(#mB)"/><rect x="16" y="40" width="288" height="8" fill="#fff" opacity=".25"/>
-<circle cx="64" cy="82" r="22" fill="url(#mC)"/><circle cx="64" cy="82" r="17" fill="url(#mG)"/><path d="M64 82L74 72" stroke="#d23a2a" stroke-width="3" stroke-linecap="round"/><g stroke="#333" stroke-width="1.5"><path d="M52 82h4M72 82h4M64 70v4"/></g>
-<circle cx="256" cy="82" r="22" fill="url(#mC)"/><circle cx="256" cy="82" r="17" fill="url(#mG)"/><path d="M256 82L246 72" stroke="#d23a2a" stroke-width="3" stroke-linecap="round"/>
-<rect x="116" y="60" width="88" height="40" rx="8" fill="#111"/><text x="160" y="78" text-anchor="middle" font-size="11" fill="#5cff8a" font-family="monospace" font-weight="700">JAY CAFÉ</text><text x="160" y="93" text-anchor="middle" font-size="10" fill="#5cff8a" font-family="monospace">93°C  9 bar</text>
-<g fill="url(#mC)"><circle cx="136" cy="122" r="7"/><circle cx="160" cy="122" r="7"/><circle cx="184" cy="122" r="7"/></g>
-<rect x="16" y="140" width="288" height="12" fill="url(#mCv)"/>
-<rect x="80" y="150" width="32" height="18" rx="6" fill="url(#mC)"/><rect x="208" y="150" width="32" height="18" rx="6" fill="url(#mC)"/>
-<path d="M112 160h42" stroke="#1d1d1d" stroke-width="9" stroke-linecap="round"/><path d="M208 160h-42" stroke="#1d1d1d" stroke-width="9" stroke-linecap="round"/>
-<g stroke="#6b3a1f" stroke-width="3" opacity=".85" class="drip"><path d="M92 168v10M100 168v10"/><path d="M220 168v10M228 168v10"/></g>
-<path d="M290 150 q8 30 -6 44" stroke="url(#mC)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<rect x="20" y="200" width="280" height="12" rx="4" fill="url(#mCv)"/><g stroke="#555" stroke-width="2"><path d="M30 204h260"/></g></svg>
-            <div class="slots two m" id="ckMac"></div></div>
-            <div class="app-name">Máy pha cà phê</div><div class="rs-row"><button class="ckbtn" data-cook="coffee"></button><button class="ckbtn" data-cook="tea"></button></div></div>
-          <div class="app" data-app="p"><div class="app-art">
-            <svg viewBox="0 0 320 220"><defs><linearGradient id="pS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d838c"/><stop offset=".3" stop-color="#f6f7f9"/><stop offset=".55" stop-color="#c3c8cf"/><stop offset=".8" stop-color="#eef0f3"/><stop offset="1" stop-color="#6d737c"/></linearGradient><radialGradient id="pB" cx=".45" cy=".45" r=".65"><stop offset="0" stop-color="#e8b86a"/><stop offset=".7" stop-color="#b9772d"/><stop offset="1" stop-color="#7a4a18"/></radialGradient><filter id="pBl"><feGaussianBlur stdDeviation="4"/></filter></defs>
-<g class="steam" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".75" filter="url(#pBl)"><path d="M120 50 q-14 -18 0 -40"/><path d="M160 44 q-14 -18 0 -38"/><path d="M200 50 q-14 -18 0 -40"/></g>
-<rect x="40" y="196" width="240" height="18" rx="6" fill="#2a2c31"/><g class="flm" fill="#4da3ff" opacity=".9"><path d="M70 196q6 -14 12 0zM110 196q6 -16 12 0zM150 196q6 -14 12 0zM190 196q6 -16 12 0zM230 196q6 -14 12 0z"/></g>
-<rect x="22" y="80" width="34" height="14" rx="7" fill="#4a4e55"/><rect x="264" y="80" width="34" height="14" rx="7" fill="#4a4e55"/>
-<path d="M50 66H270V172Q270 194 248 194H72Q50 194 50 172Z" fill="url(#pS)"/>
-<path d="M50 120H270" stroke="#0002" stroke-width="2"/><ellipse cx="160" cy="66" rx="112" ry="20" fill="#8a9098"/><ellipse cx="160" cy="68" rx="104" ry="16" fill="url(#pB)"/>
-<g fill="#fff3c8" opacity=".7"><ellipse cx="118" cy="64" rx="14" ry="4"/><ellipse cx="196" cy="70" rx="10" ry="3"/></g>
-<g transform="translate(140 62)" fill="#6b3418"><path d="M0 -8L3 -2L9 0L3 2L0 8L-3 2L-9 0L-3 -2Z"/></g><circle cx="182" cy="62" r="5" fill="#f2e6c8"/><circle cx="100" cy="72" r="4" fill="#5b8a3a"/>
-<path d="M210 64 L250 6" stroke="#7a5638" stroke-width="9" stroke-linecap="round"/><ellipse cx="206" cy="68" rx="16" ry="6" fill="#7a5638"/></svg>
-            </div>
-            <div class="app-name">Nồi nước dùng phở</div><div class="rs-row"><button class="ckbtn" id="ckBroth"></button></div></div>
-        </div>
-        <div class="tray-row"><div class="tray"><div class="plate" id="ckPlate"></div></div><button class="ckbtn ghost" id="ckTrash">Đổ bỏ khay</button></div>
-        <div class="ckings" id="ckIngs"></div>
-        <div class="ckmenu" id="ckMenu"></div>
-        <p class="meta" style="margin:8px 0 0">Bấm nguyên liệu để cho lên khay. Đồ nướng, đồ chiên, cà phê và trà phải xong (vòng vàng) mới lấy được, để lâu sẽ cháy hoặc nguội. Ráp đủ một món thì bấm vào khách.</p>
+        <div class="ghead2"><h2>Quán ăn của Jay</h2><div class="score"><span>Ngày<b id="ckDay">1</b></span><span>Doanh thu<b id="ckMoney">0</b></span><span>Mục tiêu<b id="ckGoal">60</b></span><span>Còn<b id="ckT">90</b></span><button class="btn sm" id="ckGo">Mở quán</button><button class="btn sm ghost" id="ckFs">Toàn màn hình</button></div></div>
+        <div class="cfw" id="cfw"><div class="cf" id="cf">
+          <div class="cf-shop"><div class="cf-win"></div><div class="cf-win w2"></div><div class="cf-sign">Jay's Kitchen</div><i class="cf-lamp" style="left:120px"></i><i class="cf-lamp" style="left:360px"></i><i class="cf-lamp" style="left:600px"></i><div class="cf-plant"></div></div>
+          <div class="cf-q" id="ckQ"></div>
+          <div class="cf-bar"></div>
+          <div class="cf-coins" id="ckCoins"></div>
+          <div class="cf-top" id="cfTop"></div>
+          <div class="st" style="left:12px;top:362px;width:306px;height:186px" data-st="g">
+            <svg class="art" viewBox="0 0 306 186"><defs><linearGradient id="cgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464d"/><stop offset="1" stop-color="#17181c"/></linearGradient><radialGradient id="cgC" cx=".5" cy=".55" r=".7"><stop offset="0" stop-color="#ffcf73"/><stop offset=".35" stop-color="#ff7425"/><stop offset=".78" stop-color="#b3230d"/><stop offset="1" stop-color="#3a0a04"/></radialGradient><linearGradient id="cgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4f7"/><stop offset="1" stop-color="#8d939c"/></linearGradient><filter id="cgBl"><feGaussianBlur stdDeviation="4"/></filter></defs>
+              <rect x="0" y="0" width="56" height="186" rx="12" fill="#c9ced6"/><rect x="58" y="0" width="248" height="186" rx="16" fill="url(#cgB)"/><rect x="66" y="8" width="232" height="170" rx="10" fill="url(#cgC)" class="coal"/>
+              <g fill="#ffb347" filter="url(#cgBl)" class="flm" opacity=".85"><ellipse cx="100" cy="150" rx="16" ry="22"/><ellipse cx="160" cy="146" rx="14" ry="26"/><ellipse cx="220" cy="150" rx="16" ry="22"/><ellipse cx="275" cy="148" rx="12" ry="22"/><ellipse cx="130" cy="60" rx="12" ry="18"/><ellipse cx="240" cy="60" rx="12" ry="18"/></g>
+              <g stroke="url(#cgS)" stroke-width="5" stroke-linecap="round"><path d="M72 22H292M72 44H292M72 66H292M72 88H292M72 110H292M72 132H292M72 154H292"/></g><g stroke="#0007" stroke-width="2"><path d="M72 25H292M72 47H292M72 69H292M72 91H292M72 113H292M72 135H292M72 157H292"/></g></svg>
+            <div class="piles" id="pG"></div><div class="sl" id="ckGrill"></div></div>
+          <div class="st" style="left:12px;top:558px;width:226px;height:132px" data-st="f">
+            <svg class="art" viewBox="0 0 226 132"><defs><linearGradient id="cfS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f959f"/><stop offset=".3" stop-color="#f1f3f6"/><stop offset=".6" stop-color="#bfc4cc"/><stop offset="1" stop-color="#858b95"/></linearGradient><radialGradient id="cfO" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#ffefb0"/><stop offset=".6" stop-color="#efb13a"/><stop offset="1" stop-color="#a5620e"/></radialGradient><pattern id="cfM" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="#50545b" stroke-width="1.1" opacity=".55"/></pattern></defs>
+              <rect x="0" y="0" width="56" height="132" rx="12" fill="#c9ced6"/><rect x="58" y="0" width="168" height="132" rx="14" fill="url(#cfS)"/>
+              <rect x="64" y="10" width="76" height="104" rx="9" fill="url(#cfO)"/><rect x="144" y="10" width="76" height="104" rx="9" fill="url(#cfO)"/>
+              <g class="bubbles" fill="#fff8d8"><circle cx="78" cy="100" r="3"/><circle cx="104" cy="106" r="4"/><circle cx="126" cy="98" r="3"/><circle cx="160" cy="104" r="4"/><circle cx="186" cy="98" r="3"/><circle cx="208" cy="106" r="3"/></g>
+              <rect x="68" y="14" width="68" height="96" rx="7" fill="url(#cfM)" stroke="#4a4e55" stroke-width="3"/><rect x="148" y="14" width="68" height="96" rx="7" fill="url(#cfM)" stroke="#4a4e55" stroke-width="3"/>
+              <rect x="94" y="116" width="96" height="13" rx="4" fill="#0b1a10"/><text x="142" y="126.5" text-anchor="middle" font-size="10" fill="#5cff8a" font-family="monospace" font-weight="700">180°C</text></svg>
+            <div class="piles" id="pF"></div><div class="sl" id="ckFry"></div></div>
+          <div class="st" style="left:246px;top:558px;width:226px;height:132px" data-st="m">
+            <svg class="art" viewBox="0 0 226 132"><defs><linearGradient id="cmR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d160c"/><stop offset=".25" stop-color="#d8412a"/><stop offset=".6" stop-color="#f0664c"/><stop offset="1" stop-color="#6e130a"/></linearGradient><linearGradient id="cmK" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#868c96"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#7a808a"/></linearGradient></defs>
+              <rect x="0" y="0" width="56" height="132" rx="12" fill="#c9ced6"/><rect x="58" y="0" width="168" height="132" rx="14" fill="#3a2a26"/>
+              <rect x="58" y="0" width="168" height="54" rx="14" fill="url(#cmR)"/><rect x="58" y="44" width="168" height="10" fill="url(#cmK)"/>
+              <circle cx="78" cy="24" r="12" fill="url(#cmK)"/><circle cx="78" cy="24" r="8.5" fill="#f4f6f8"/><path d="M78 24l5-5" stroke="#d23a2a" stroke-width="2.4" stroke-linecap="round"/><circle cx="206" cy="24" r="12" fill="url(#cmK)"/><circle cx="206" cy="24" r="8.5" fill="#f4f6f8"/><path d="M206 24l-5-5" stroke="#d23a2a" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="108" y="10" width="68" height="26" rx="5" fill="#111"/><text x="142" y="27" text-anchor="middle" font-size="10" fill="#5cff8a" font-family="monospace" font-weight="700">JAY CAFÉ</text>
+              <rect x="96" y="54" width="20" height="12" rx="4" fill="url(#cmK)"/><rect x="170" y="54" width="20" height="12" rx="4" fill="url(#cmK)"/>
+              <g stroke="#6b3a1f" stroke-width="2.4" class="drip"><path d="M102 66v12M110 66v12M176 66v12M184 66v12"/></g>
+              <rect x="62" y="122" width="160" height="8" rx="3" fill="url(#cmK)"/></svg>
+            <div class="piles" id="pM"></div><div class="sl" id="ckMac"></div></div>
+          <button class="st pot" id="ckBroth" style="left:480px;top:558px;width:120px;height:132px" aria-label="Múc nước dùng">
+            <svg class="art" viewBox="0 0 120 132"><defs><linearGradient id="cpS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d838c"/><stop offset=".3" stop-color="#f6f7f9"/><stop offset=".6" stop-color="#c3c8cf"/><stop offset="1" stop-color="#6d737c"/></linearGradient><radialGradient id="cpB" cx=".45" cy=".45" r=".65"><stop offset="0" stop-color="#e8b86a"/><stop offset=".7" stop-color="#b9772d"/><stop offset="1" stop-color="#7a4a18"/></radialGradient><filter id="cpBl"><feGaussianBlur stdDeviation="3"/></filter></defs>
+              <rect x="0" y="0" width="120" height="132" rx="14" fill="#c9ced6"/>
+              <g class="steam" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#cpBl)"><path d="M42 36q-8-10 0-24"/><path d="M62 32q-8-10 0-24"/><path d="M82 36q-8-10 0-24"/></g>
+              <rect x="10" y="116" width="100" height="12" rx="4" fill="#2a2c31"/><g class="flm" fill="#4da3ff"><path d="M24 116q4-10 8 0zM46 116q4-12 8 0zM68 116q4-10 8 0zM90 116q4-12 8 0z"/></g>
+              <rect x="4" y="52" width="14" height="8" rx="4" fill="#4a4e55"/><rect x="102" y="52" width="14" height="8" rx="4" fill="#4a4e55"/>
+              <path d="M14 46H106V100Q106 114 92 114H28Q14 114 14 100Z" fill="url(#cpS)"/><ellipse cx="60" cy="46" rx="46" ry="11" fill="#8a9098"/><ellipse cx="60" cy="47" rx="42" ry="8.5" fill="url(#cpB)"/>
+              <path d="M52 44l2-4 2 4 4 1-4 1-2 4-2-4-4-1z" fill="#6b3418"/><path d="M76 46L96 14" stroke="#7a5638" stroke-width="6" stroke-linecap="round"/></svg>
+            <span class="st-lb">Nước dùng</span></button>
+          <button class="st trash" id="ckTrash" style="left:610px;top:572px;width:98px;height:104px" aria-label="Đổ bỏ đĩa đang chọn"><img src="img/f/wastebasket.webp" alt=""><span class="st-lb">Bỏ đĩa</span></button>
+          <div id="ckPlates"></div>
+          <div id="ckIngs"></div>
+          <div class="cf-ov" id="ckOv"></div>
+        </div></div>
+        <p class="meta" style="margin:8px 0 0">Giống Cooking Fever: chạm đồ sống bên cạnh bếp để nấu, chín (vòng vàng) thì chạm để bỏ lên đĩa. Chạm nguyên liệu là tự vào đĩa hợp món. Đĩa xong thì chạm vào đĩa để mang ra cho khách, rồi chạm tiền trên quầy để thu.</p>
       </div>
       <div class="gp" id="gp-tetris">
         <div class="ghead2"><h2>Xếp gạch</h2><div class="score"><span>Điểm<b id="ttS">0</b></span><span>Hàng<b id="ttL">0</b></span><span>Kỷ lục<b id="ttB">0</b></span><button class="btn sm" id="ttGo">Chơi</button></div></div>
@@ -1561,7 +1610,7 @@ function renderGames(){
   if(curGame==='mole')moBuild();
   if(curGame==='pop'&&!$('wrapb').children.length)popNew();
   if(curGame==='stars'&&!game.on)drawIdle();
-  if(curGame==='cook'&&!CK.on&&!CK.over)ckSetup();
+  if(curGame==='cook'){if(!CK.on&&!CK.over)ckSetup();else ckFit()}
   if(curGame==='tetris')ttDraw();
   if(curGame==='mines'&&!MN.g.length)mnNew();
   if(curGame==='sudoku'&&!SD.g.length)sdNew();
@@ -1654,7 +1703,11 @@ const CK_REC={
  goi:{im:'goi',n:'Gỏi cuốn',i:'🌯',p:14,d:6,need:['paper','shrimp','noodle','herb']},
  icecream:{im:'icecream',n:'Kem dâu',i:'🍨',p:10,d:6,need:['cup','cream','straw']},
  cheese2:{im:'burger',n:'Double burger',i:'🍔',p:24,d:7,need:['bun','meat','meat','cheese','tomato']}};
-const CK={on:false,day:lsGet('ckDay',1),money:0,t:90,cust:[null,null,null],plate:[],grill:[null,null,null],fry:[null,null],mac:[null,null],timer:null,spawn:0,served:0,lost:0};
+const CK={on:false,over:false,day:lsGet('ckDay',1),money:0,t:90,cust:[null,null,null,null],coins:[0,0,0,0],coinT:[0,0,0,0],plates:[[],[],[]],sel:-1,grill:[null,null,null,null],fry:[null,null],mac:[null,null],timer:null,spawn:0,served:0,lost:0,H:900};
+const CK_SL={ckGrill:[[70,12,110,78],[184,12,110,78],[70,96,110,78],[184,96,110,78]],ckFry:[[68,14,68,96],[148,14,68,96]],ckMac:[[74,66,64,56],[148,66,64,56]]};
+const CK_PILE={pG:['meat','sausage'],pF:['fries','chicken'],pM:['coffee','tea']};
+const msSub=(a,b)=>{const m={};b.forEach(k=>m[k]=(m[k]||0)+1);return a.every(k=>(m[k]=(m[k]||0)-1)>=0)};
+const msEq=(a,b)=>a.length===b.length&&msSub(a,b);
 const ckRecs=d=>Object.keys(CK_REC).filter(k=>CK_REC[k].d<=d);
 const ckGoal=d=>60+35*(d-1);
 const ckPat=d=>Math.max(16,34-d*1.8);
@@ -1669,55 +1722,95 @@ function ckPerson(c){const r=c.pat/c.max,s=SKIN[c.sk],h=HAIRC[c.hc],sh=SHIRT[c.s
   const steam=md==='angry'?`<path d="M90 40 q6-6 0-12M98 46 q6-6 0-12" stroke="#ff6b6b" stroke-width="3" fill="none" stroke-linecap="round"/>`:'';
   return `<svg class="p" viewBox="0 0 120 150">${hairBack}<path d="M14 150 C14 116 32 102 60 102 C88 102 106 116 106 150Z" fill="${sh}"/><path d="M48 102 L60 118 L72 102" fill="${shade(sh,-30)}"/><rect x="52" y="88" width="16" height="16" rx="6" fill="${shade(s,-12)}"/><ellipse cx="29" cy="68" rx="6" ry="8" fill="${s}"/><ellipse cx="91" cy="68" rx="6" ry="8" fill="${s}"/><ellipse cx="60" cy="64" rx="31" ry="32" fill="${s}"/>${md==='angry'?`<ellipse cx="60" cy="64" rx="31" ry="32" fill="#ff4040" opacity=".18"/>`:''}${hairFront}${brows}${eyes}${glasses}<ellipse cx="42" cy="76" rx="5" ry="3" fill="#ff8fa8" opacity=".55"/><ellipse cx="78" cy="76" rx="5" ry="3" fill="#ff8fa8" opacity=".55"/>${mouth}${steam}</svg>`}
 function ckHeart(r){const col=r>.55?'#2fb39e':r>.3?'#ffb84d':'#e2405a';return `<svg class="heart" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#fff"/><circle cx="18" cy="18" r="13" fill="none" stroke="#eee" stroke-width="4"/><circle cx="18" cy="18" r="13" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="${81.7*r} 82" transform="rotate(-90 18 18)" stroke-linecap="round"/><path d="M18 24 C10 18 12 12 15.5 12.5 C17 12.7 18 14 18 14 C18 14 19 12.7 20.5 12.5 C24 12 26 18 18 24Z" fill="${col}"/></svg>`}
-function ckStation(arr,el){const box=$(el);if(box.children.length!==arr.length)box.innerHTML=arr.map((_,i)=>`<button data-slot="${el}:${i}"></button>`).join('');
+const ckUnl=k=>Math.min(...Object.values(CK_REC).filter(r=>r.need.includes(k)).map(r=>r.d));
+const ckPending=()=>CK.cust.flatMap(c=>c?c.orders.filter(o=>!o.done).map(o=>o.r):[]);
+const ckMatch=p=>p.length?Object.keys(CK_REC).find(r=>CK_REC[r].d<=CK.day&&msEq(p,CK_REC[r].need)):null;
+function ckPlace(k){const recs=ckRecs(CK.day),pend=ckPending(),P=CK.plates;const fit=(p,l)=>l.some(r=>msSub([...p,k],CK_REC[r].need));
+  const ord=[];if(CK.sel>=0)ord.push(CK.sel);
+  P.forEach((p,i)=>{if(p.length&&fit(p,pend))ord.push(i)});P.forEach((p,i)=>{if(p.length&&fit(p,recs))ord.push(i)});P.forEach((p,i)=>{if(!p.length)ord.push(i)});
+  for(const i of ord){if(fit(P[i],recs)){P[i].push(k);return true}}return false}
+function ckStation(arr,el){const box=$(el);if(box.children.length!==arr.length)box.innerHTML=CK_SL[el].map(([x,y,w,h],i)=>`<button data-slot="${el}:${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></button>`).join('');
   const m=el==='ckMac';
   arr.forEach((g,i)=>{const btn=box.children[i];if(!g){if(btn.dataset.k!==''){btn.dataset.k='';btn.className='';btn.innerHTML='';btn.setAttribute('aria-label','Ô trống')}return}
     const c=CK_COOK[g.k],a=(now()-g.t0)/1000;const st=a<c.t?'cook':a<c.burn?'ready':'burnt';const key=g.k+g.t0+st;
-    if(btn.dataset.k!==key){btn.dataset.k=key;btn.className=st;btn.setAttribute('aria-label',`${CK_ING[g.k][1]} ${st==='ready'?(m?'đã xong':'đã chín')+', bấm để lấy':st==='burnt'?(m?'nguội rồi':'bị cháy')+', bấm để bỏ':'đang làm'}`);
-      btn.innerHTML=`${FI(st==='cook'?c.raw:g.k)}<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="#0004" stroke-width="3"/><circle cx="18" cy="18" r="16" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 101"/></svg>`}
-    const ring=btn.querySelector('svg.ring circle:last-child');if(ring)ring.setAttribute('stroke-dasharray',`${Math.min(1,a/c.t)*100.5} 101`)})}
+    if(btn.dataset.k!==key){btn.dataset.k=key;btn.className=st;btn.setAttribute('aria-label',`${CK_ING[g.k][1]} ${st==='ready'?(m?'đã xong':'đã chín')+', chạm để bỏ lên đĩa':st==='burnt'?(m?'nguội rồi':'bị cháy')+', chạm để bỏ':'đang làm'}`);
+      btn.innerHTML=`${FI(st==='cook'?c.raw:g.k)}<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#0006" stroke="#fff6" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#ff8a3d" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 95"/></svg>`}
+    const ring=btn.querySelector('svg.ring circle:last-child');if(ring)ring.setAttribute('stroke-dasharray',st==='cook'?`${a/c.t*94.3} 95`:st==='ready'?`${(1-(a-c.t)/(c.burn-c.t))*94.3} 95`:'0 95')})}
+const CKL={w:{W:720,sh:310,st:{g:[12,362],f:[12,558],m:[246,558],ckBroth:[480,558],ckTrash:[610,572]},pl:[[330,378],[458,378],[586,378]],by:704,bn:8},
+  p:{W:480,sh:270,st:{g:[87,322],f:[10,690],m:[244,690],ckBroth:[110,832],ckTrash:[290,846]},pl:[[26,520],[180,520],[334,520]],by:976,bn:5}};
+CK.L=CKL.w;
+function ckLayout(){const L=$('cfw').clientWidth<600?CKL.p:CKL.w;if(CK.L===L&&$('cf').dataset.l)return;CK.L=L;const cf=$('cf');cf.dataset.l=L===CKL.p?'p':'w';cf.style.width=L.W+'px';
+  ['.cf-shop','.cf-q','.cf-bar','.cf-coins','.cf-top'].forEach(q=>cf.querySelector(q).style.width=L.W+'px');
+  cf.querySelector('.cf-shop').style.height=cf.querySelector('.cf-q').style.height=L.sh+'px';cf.querySelector('.cf-bar').style.top=L.sh-14+'px';cf.querySelector('.cf-coins').style.top=L.sh-20+'px';cf.querySelector('.cf-top').style.top=L.sh+42+'px';
+  cf.querySelectorAll('.st').forEach(e=>{const k=e.dataset.st||e.id,[x,y]=L.st[k];e.style.left=x+'px';e.style.top=y+'px'});
+  $('ckQ').innerHTML='';$('ckCoins').innerHTML='';$('ckPlates').innerHTML='';CK.plates.forEach((_,i)=>0)}
+const PL_OFF=[[34,34],[12,16],[56,16],[12,54],[56,54],[34,4]];
 function ckRender(){
   $('ckDay').textContent=CK.day;$('ckMoney').textContent=CK.money;$('ckGoal').textContent=ckGoal(CK.day);$('ckT').textContent=Math.max(0,Math.ceil(CK.t));
-  if(!CK.over){const q=$('ckQ');if(q.children.length!==3||q.querySelector('.ckover'))q.innerHTML='<div></div><div></div><div></div>';
-    CK.cust.forEach((c,i)=>{const slot=q.children[i];const r=c?c.pat/c.max:0;const md=!c?'':r>.55?'a':r>.3?'b':r>.12?'c':'d';const key=c?c.id+':'+c.orders.map(o=>o.done?1:0).join('')+':'+md:'';
-      if(slot.dataset.k!==key){slot.dataset.k=key;slot.className='';slot.innerHTML=c?`<button class="guest${c.shown?' still':''}" data-c="${i}" aria-label="Khách gọi ${c.orders.map(o=>CK_REC[o.r].n).join(', ')}"><div class="order">${c.orders.map(o=>`<span class="dish${o.done?' done':''}">${FI(CK_REC[o.r].im)}<small>${CK_REC[o.r].n}</small></span>`).join('')}${ckHeart(r)}</div>${ckPerson(c)}</button>`:'<div class="slot-empty"></div>';if(c)c.shown=1}
-      else if(c){const ring=slot.querySelector('.heart circle:nth-of-type(3)');if(ring)ring.setAttribute('stroke-dasharray',`${81.7*r} 82`)}})}
-  ckStation(CK.grill,'ckGrill');ckStation(CK.fry,'ckFry');ckStation(CK.mac,'ckMac');
-  {const pl=$('ckPlate'),pk=CK.plate.join();if(pl.dataset.k!==pk){pl.dataset.k=pk;pl.innerHTML=CK.plate.length?CK.plate.map(k=>FI(k)).join(''):'<span class="meta" style="font-size:13px">Khay trống</span>'}}
+  const q=$('ckQ');if(q.children.length!==4)q.innerHTML=[0,1,2,3].map(i=>`<div class="cf-spot" style="left:${i*CK.L.W/4}px;width:${CK.L.W/4}px"></div>`).join('');
+  CK.cust.forEach((c,i)=>{const slot=q.children[i];const r=c?c.pat/c.max:0;const md=!c?'':r>.55?'a':r>.3?'b':r>.12?'c':'d';const key=c?c.id+':'+c.orders.map(o=>o.done?1:0).join('')+':'+md:'';
+    if(slot.dataset.k!==key){slot.dataset.k=key;slot.innerHTML=c?`<button class="guest${c.shown?' still':''}" data-c="${i}" aria-label="Khách gọi ${c.orders.map(o=>CK_REC[o.r].n).join(', ')}"><div class="order">${c.orders.map(o=>`<span class="dish${o.done?' done':''}">${FI(CK_REC[o.r].im)}<small>${CK_REC[o.r].n}</small></span>`).join('')}${ckHeart(r)}</div>${ckPerson(c)}</button>`:'';if(c)c.shown=1}
+    else if(c){const ring=slot.querySelector('.heart circle:nth-of-type(3)');if(ring)ring.setAttribute('stroke-dasharray',`${81.7*r} 82`)}});
+  ['ckGrill','ckFry','ckMac'].forEach(el=>ckStation(CK[CK_EL[el]],el));
+  const pw=$('ckPlates');if(pw.children.length!==3)pw.innerHTML=[0,1,2].map(i=>`<button class="cf-plate" data-p="${i}" style="left:${CK.L.pl[i][0]}px;top:${CK.L.pl[i][1]}px"></button>`).join('');
+  CK.plates.forEach((p,i)=>{const b=pw.children[i],key=p.join()+'|'+(CK.sel===i);if(b.dataset.k===key)return;b.dataset.k=key;b.classList.toggle('sel',CK.sel===i);const r=ckMatch(p);
+    b.setAttribute('aria-label',r?`Đĩa ${CK_REC[r].n} xong, chạm để mang ra`:p.length?'Đĩa đang ráp':'Đĩa trống');
+    b.innerHTML=`<div class="dishw">${r?FI(CK_REC[r].im,'full')+FI('sparkles','spk'):p.map((k,j)=>`<img class="ing" src="img/f/${k}.webp" alt="" style="left:${PL_OFF[j][0]}px;top:${PL_OFF[j][1]}px">`).join('')}</div><span class="pl-lb${r?' ok':''}">${r?CK_REC[r].n+' ✓':p.length?'Đang ráp…':CK.sel===i?'Đang chọn':'Đĩa trống'}</span>`});
+  const cw=$('ckCoins');if(cw.children.length!==4)cw.innerHTML=[0,1,2,3].map(i=>`<button class="cf-coin" data-coin="${i}" style="left:${i*CK.L.W/4+(CK.L.W/4-110)/2}px" hidden></button>`).join('');
+  CK.coins.forEach((v,i)=>{const b=cw.children[i];const key=String(v);if(b.dataset.k===key)return;b.dataset.k=key;b.hidden=!v;b.setAttribute('aria-label',`Thu ${v} xu`);b.innerHTML=v?FI('coin').repeat(Math.min(4,1+(v/8|0)))+`<b>+${v}</b>`:''});
 }
-function ckSetup(){const recs=ckRecs(CK.day);const ings=[...new Set(recs.flatMap(r=>CK_REC[r].need))].filter(k=>!CK_COOK[k]&&k!=='broth');
-  $('ckIngs').innerHTML=ings.map(k=>`<button data-i="${k}">${FI(k)}${CK_ING[k][1]}</button>`).join('');
-  $('ckMenu').innerHTML='<b>Thực đơn hôm nay</b>'+recs.map(r=>`<div class="ckr">${FI(CK_REC[r].im,'rci')}<div><strong>${CK_REC[r].n}</strong><em>${CK_REC[r].p} xu</em><span>${CK_REC[r].need.map(k=>FI(k,'mi')).join('')}</span></div></div>`).join('');
-  const unl=k=>Math.min(...Object.values(CK_REC).filter(r=>r.need.includes(k)).map(r=>r.d));
-  [...document.querySelectorAll('[data-cook]'),$('ckBroth')].forEach(b=>{const k=b.dataset.cook||'broth',d=unl(k),lock=d>CK.day;b.disabled=lock;b.classList.toggle('lock',lock);const lb=k==='broth'?'Múc nước dùng':CK_COOK[k].lb;b.innerHTML=FI(k==='broth'?'broth':CK_COOK[k].raw)+(lock?`🔒 Ngày ${d}`:lb)});
-  document.querySelectorAll('#gp-cook .app').forEach(a=>{a.classList.toggle('locked',[...a.querySelectorAll('.ckbtn')].every(b=>b.disabled))});
-  ckRender()}
-function ckNewGuest(){const recs=ckRecs(CK.day);const n=CK.day>=3&&Math.random()<Math.min(.45,.12*CK.day)?2:1;const orders=[];for(let i=0;i<n;i++)orders.push({r:recs[Math.random()*recs.length|0],done:false});const mx=ckPat(CK.day)*(n===2?1.6:1);
+function ckFit(){const w=$('cfw'),cf=$('cf');const fs=document.fullscreenElement===w;if(!fs&&!w.offsetParent)return;const W=fs?innerWidth:w.clientWidth,Hh=fs?innerHeight:Math.max(innerHeight-30,560);const s=CK.L===CKL.p&&!fs?W/CK.L.W:Math.min(W/CK.L.W,Hh/CK.H);
+  cf.style.height=CK.H+'px';cf.style.transform=`scale(${s})`;cf.style.left=Math.max(0,(W-CK.L.W*s)/2)+'px';cf.style.top=fs?Math.max(0,(innerHeight-CK.H*s)/2)+'px':'0px';if(!fs)w.style.height=CK.H*s+'px'}
+function ckOv(html){const o=$('ckOv');o.classList.toggle('on',!!html);o.innerHTML=html?`<div class="cf-card">${html}</div>`:''}
+function ckSetup(){ckLayout();const recs=ckRecs(CK.day);const need=new Set(recs.flatMap(r=>CK_REC[r].need));
+  const ings=[...need].filter(k=>!CK_COOK[k]&&k!=='broth');
+  $('ckIngs').innerHTML=ings.map((k,i)=>`<button class="cf-bin" data-i="${k}" style="left:${(CK.L.W-CK.L.bn*88+4)/2+(i%CK.L.bn)*88}px;top:${CK.L.by+(i/CK.L.bn|0)*92}px" aria-label="${CK_ING[k][1]}">${FI(k)}<span>${CK_ING[k][1]}</span></button>`).join('');
+  CK.H=CK.L.by+Math.ceil(ings.length/CK.L.bn)*92+8;
+  Object.entries(CK_PILE).forEach(([id,ks])=>{const on=ks.filter(k=>need.has(k));$(id).innerHTML=on.map(k=>`<button data-cook="${k}" aria-label="${CK_COOK[k].lb}">${FI(CK_COOK[k].raw)}</button>`).join('');$(id).parentElement.classList.toggle('off',!on.length)});
+  $('ckBroth').classList.toggle('off',!need.has('broth'));
+  if(!CK.on&&!CK.over)ckOv(`<h3>Ngày ${CK.day}</h3><p>Kiếm <b>${ckGoal(CK.day)} xu</b> trong 90 giây</p><div class="rl">${recs.map(r=>FI(CK_REC[r].im)).join('')}</div><button class="big" data-go>Mở quán</button>`);
+  ckRender();ckFit()}
+function ckNewGuest(){const recs=ckRecs(CK.day);const n=CK.day>=3&&Math.random()<Math.min(.45,.12*CK.day)?2:1;const orders=[];for(let i=0;i<n;i++)orders.push({r:recs[Math.random()*recs.length|0],done:false});const mx=ckPat(CK.day)*1.5*(n===2?1.6:1);
   return{id:uid(),orders,pat:mx,max:mx,sk:Math.random()*5|0,hc:Math.random()*7|0,hs:Math.random()*6|0,sc:Math.random()*8|0,gl:Math.random()<.25}}
-function ckStart(){Object.assign(CK,{on:true,over:false,money:0,t:90,cust:[null,null,null],plate:[],grill:[null,null,null],fry:[null,null],mac:[null,null],spawn:1,served:0,lost:0});$('ckGo').textContent='Đang mở';ckSetup();clearInterval(CK.timer);let last=now();
+function ckPop(x,y,t){const d=document.createElement('div');d.className='cf-pop';d.style.left=x+'px';d.style.top=y+'px';d.textContent=t;$('cf').append(d);setTimeout(()=>d.remove(),1000)}
+function ckCollect(i){const v=CK.coins[i];if(!v)return;CK.money+=v;CK.coins[i]=0;ckPop(i*CK.L.W/4+CK.L.W/8-20,CK.L.sh-60,'+'+v);blip(1200,.06,'triangle');ckRender()}
+function ckStart(){if(CK.on)return;Object.assign(CK,{on:true,over:false,money:0,t:90,cust:[null,null,null,null],coins:[0,0,0,0],coinT:[0,0,0,0],plates:[[],[],[]],sel:-1,grill:[null,null,null,null],fry:[null,null],mac:[null,null],spawn:.5,served:0,lost:0});
+  $('ckGo').textContent='Đang mở';ckSetup();ckOv('');clearInterval(CK.timer);let last=now();
   CK.timer=setInterval(()=>{const n=now(),dt=(n-last)/1000;last=n;CK.t-=dt;CK.spawn-=dt;
     CK.cust.forEach((c,i)=>{if(!c)return;c.pat-=dt;if(c.pat<=0){CK.cust[i]=null;CK.lost++;blip(200,.2,'sawtooth',.06)}});
-    if(CK.spawn<=0){const free=CK.cust.map((c,i)=>c?-1:i).filter(i=>i>=0);if(free.length&&CK.t>5)CK.cust[free[Math.random()*free.length|0]]=ckNewGuest();CK.spawn=Math.max(2.4,6.2-CK.day*.45)+Math.random()*2}
+    CK.coins.forEach((v,i)=>{if(v&&n-CK.coinT[i]>6000)ckCollect(i)});
+    if(CK.spawn<=0){const free=CK.cust.map((c,i)=>!c&&!CK.coins[i]?i:-1).filter(i=>i>=0);if(free.length&&CK.t>8)CK.cust[free[Math.random()*free.length|0]]=ckNewGuest();CK.spawn=Math.max(2.6,7-CK.day*.45)+Math.random()*2}
     if(CK.t<=0)ckEnd();else ckRender()},120)}
-function ckEnd(){clearInterval(CK.timer);CK.on=false;CK.over=true;$('ckGo').textContent='Mở quán';const g=ckGoal(CK.day),ok=CK.money>=g,coins=Math.floor(CK.money/8);const stars=CK.money>=g*1.5?3:CK.money>=g*1.2?2:ok?1:0;
-  const prevDay=CK.day;if(ok){CK.day++;lsSet('ckDay',CK.day)}setBest('cook',CK.money);const newR=ok?Object.keys(CK_REC).filter(k=>CK_REC[k].d===CK.day).map(k=>CK_REC[k].i+' '+CK_REC[k].n):[];
-  $('ckQ').insertAdjacentHTML('beforeend',`<div class="ckover"><h3>${ok?'Đóng quán · Ngày '+prevDay:'Hết giờ rồi'}</h3><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div>Doanh thu ${CK.money} / ${g} · phục vụ ${CK.served} khách · ${CK.lost} khách bỏ về</div><div>${ok?(newR.length?'Ngày mai có món mới: '+newR.join(', '):'Ngày mai khách đông hơn, chuẩn bị nhé'):'Chưa đạt chỉ tiêu, thử lại nha'}</div></div>`);
+function ckEnd(){clearInterval(CK.timer);CK.coins.forEach((v,i)=>{CK.money+=v;CK.coins[i]=0});CK.on=false;CK.over=true;$('ckGo').textContent='Mở quán';ckRender();
+  const g=ckGoal(CK.day),ok=CK.money>=g,coins=Math.floor(CK.money/8);const stars=CK.money>=g*1.5?3:CK.money>=g*1.2?2:ok?1:0;
+  const prevDay=CK.day;if(ok){CK.day++;lsSet('ckDay',CK.day)}setBest('cook',CK.money);const newR=ok?Object.keys(CK_REC).filter(k=>CK_REC[k].d===CK.day):[];
+  ckOv(`<h3>${ok?'Xong ngày '+prevDay+'!':'Hết giờ rồi'}</h3><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p>Doanh thu <b>${CK.money}</b> / ${g} xu</p><p class="meta">Phục vụ ${CK.served} khách · ${CK.lost} khách bỏ về</p>${newR.length?`<p>Món mới mở khóa:</p><div class="rl">${newR.map(r=>FI(CK_REC[r].im)).join('')}</div>`:''}<button class="big" data-go>${ok?'Sang ngày '+CK.day:'Chơi lại'}</button>`);
   chime();award(coins,`Quán đóng cửa: +${coins} xu cho ${pet.name}`)}
-$('ckGo').onclick=()=>{if(!CK.on)ckStart()};
-document.querySelectorAll('[data-cook]').forEach(b=>b.onclick=()=>{if(!CK.on)return;const k=b.dataset.cook,arr=CK[CK_ARR[CK_COOK[k].st]];const i=arr.indexOf(null);if(i<0){toast(CK_COOK[k].st==='m'?'Máy đang bận cả 2 vòi':'Hết chỗ trên bếp rồi');return}arr[i]={k,t0:now()};blip(300,.08,'square',.05);ckRender()});
-function ckTake(e){const b=e.target.closest('[data-slot]');if(!b||!CK.on)return;const[el,i]=b.dataset.slot.split(':');const arr=CK[CK_EL[el]],g=arr[i];if(!g)return;const c=CK_COOK[g.k],a=(now()-g.t0)/1000,m=c.st==='m';if(a<c.t){toast(m?'Đang pha, chờ chút':'Chưa chín');return}if(a>=c.burn){arr[i]=null;toast(m?'Nguội mất rồi, pha ly khác nha':'Cháy mất rồi');ckRender();return}if(CK.plate.length>=6){toast('Khay đầy');return}arr[i]=null;CK.plate.push(g.k);blip(700,.06);ckRender()}
-['ckGrill','ckFry','ckMac'].forEach(id=>$(id).addEventListener('pointerdown',ckTake));
-document.querySelectorAll('[data-cook]').forEach(b=>{const c=CK_COOK[b.dataset.cook];b.innerHTML=FI(c.raw)+c.lb});
-$('ckBroth').innerHTML=FI('broth')+'Múc nước dùng';
-$('ckBroth').onclick=()=>{if(!CK.on)return;if(CK.plate.length>=6){toast('Khay đầy');return}CK.plate.push('broth');blip(420,.08,'sine');ckRender()};
-$('ckIngs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||!CK.on)return;if(CK.plate.length>=6){toast('Khay đầy');return}CK.plate.push(b.dataset.i);blip(520,.04);ckRender()};
-$('ckTrash').onclick=()=>{CK.plate=[];ckRender()};
-$('ckQ').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-c]');if(!b||!CK.on)return;const i=+b.dataset.c,c=CK.cust[i];if(!c)return;
-  if(!CK.plate.length){toast('Khay đang trống');return}
-  const got=[...CK.plate].sort().join();const o=c.orders.find(o=>!o.done&&[...CK_REC[o.r].need].sort().join()===got);
-  if(o){o.done=true;CK.plate=[];const left=c.orders.some(x=>!x.done);let earn=CK_REC[o.r].p;if(!left){earn+=Math.ceil(6*c.pat/c.max)*c.orders.length;CK.served++;CK.cust[i]=null}CK.money+=earn;blip(880,.1,'triangle');ckRender();
-    const slot=$('ckQ').children[i];if(slot){const s=document.createElement('div');s.className='pop';s.textContent='+'+earn;slot.style.position='relative';slot.append(s);setTimeout(()=>s.remove(),1100)}}
-  else{c.pat=Math.max(.5,c.pat-c.max*.25);CK.plate=[];toast('Sai món rồi, khách hơi bực');blip(180,.2,'sawtooth',.06);ckRender()}});
+function ckPlateTap(i){const p=CK.plates[i];const r=ckMatch(p);
+  if(!r){CK.sel=CK.sel===i?-1:i;ckRender();if(p.length&&CK.sel===i)toast('Đã chọn đĩa này, nguyên liệu sẽ vào đây trước');return}
+  let best=-1,bv=9;CK.cust.forEach((c,j)=>{if(c&&c.orders.some(o=>!o.done&&o.r===r)&&c.pat/c.max<bv){bv=c.pat/c.max;best=j}});
+  if(best<0){toast('Chưa có khách gọi '+CK_REC[r].n);return}
+  const c=CK.cust[best];c.orders.find(o=>!o.done&&o.r===r).done=true;CK.plates[i]=[];if(CK.sel===i)CK.sel=-1;
+  let earn=CK_REC[r].p;blip(880,.1,'triangle');
+  if(!c.orders.some(o=>!o.done)){earn+=Math.ceil(6*c.pat/c.max)*c.orders.length;CK.served++;CK.cust[best]=null}
+  CK.coins[best]+=earn;CK.coinT[best]=now();ckRender()}
+function ckTake(t){const[el,i]=t.dataset.slot.split(':');const arr=CK[CK_EL[el]],g=arr[i];if(!g)return;const c=CK_COOK[g.k],a=(now()-g.t0)/1000,m=c.st==='m';
+  if(a<c.t){toast(m?'Đang pha, chờ chút':'Chưa chín');return}if(a>=c.burn){arr[i]=null;toast(m?'Nguội mất rồi':'Cháy mất rồi');ckRender();return}
+  if(!ckPlace(g.k)){toast('Không có đĩa nào cần '+CK_ING[g.k][1].toLowerCase());return}arr[i]=null;blip(700,.06);ckRender()}
+$('cf').addEventListener('pointerdown',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go!==undefined){e.preventDefault();ckStart();return}
+  if(!CK.on)return;
+  if(t.dataset.cook){const k=t.dataset.cook,arr=CK[CK_ARR[CK_COOK[k].st]];const i=arr.indexOf(null);if(i<0){toast(CK_COOK[k].st==='m'?'Máy đang bận cả 2 vòi':'Hết chỗ trên bếp rồi');return}arr[i]={k,t0:now()};blip(300,.08,'square',.05);ckRender()}
+  else if(t.dataset.slot)ckTake(t);
+  else if(t.dataset.i){if(ckPlace(t.dataset.i)){blip(520,.04);ckRender()}else toast('Không có đĩa nào hợp với '+CK_ING[t.dataset.i][1].toLowerCase())}
+  else if(t.dataset.p!==undefined)ckPlateTap(+t.dataset.p);
+  else if(t.dataset.coin!==undefined)ckCollect(+t.dataset.coin);
+  else if(t.id==='ckBroth'){if(ckPlace('broth')){blip(420,.08,'sine');ckRender()}else toast('Chưa có tô nào cần nước dùng')}
+  else if(t.id==='ckTrash'){const i=CK.sel>=0?CK.sel:CK.plates.findIndex(p=>p.length);if(i>=0){CK.plates[i]=[];CK.sel=-1;blip(160,.1,'sawtooth',.05);ckRender()}}});
+$('ckGo').onclick=()=>ckStart();
+if(!$('cfw').requestFullscreen)$('ckFs').hidden=true;
+$('ckFs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else $('cfw').requestFullscreen().catch(()=>{})};
+addEventListener('resize',()=>{const L=CK.L;ckLayout();if(L!==CK.L){if(!CK.on&&!CK.over)ckSetup();else{ckSetup();ckOv(CK.on?'':$('ckOv').innerHTML.replace(/^<div class="cf-card">|<\/div>$/g,''))}}else ckFit()});document.addEventListener('fullscreenchange',()=>{$('ckFs').textContent=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình';ckFit()});
 
 /* ---------- XẾP GẠCH ---------- */
 const TT={W:10,H:20,b:null,p:null,nx:null,s:0,l:0,on:false,t:null,sp:600};
